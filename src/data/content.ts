@@ -9,6 +9,7 @@ export type BriefChannel =
 export interface DioramaStop {
   id: string;
   stageNumber: string;
+  shortLabel: string;
   label: string;
   title: string;
   description: string;
@@ -96,18 +97,20 @@ export const DIORAMA_STOPS: DioramaStop[] = [
   {
     id: 'brief',
     stageNumber: '01',
+    shortLabel: 'BRIEF',
     label: 'THE BRIEF',
     title: 'Make your advertising move with us.',
     description:
       'We help businesses to co-create memorable experiences that scale their solutions to a wider audience.',
     ctaLabel: 'Make that Move',
     actionType: 'brief',
-    cameraPos: [0, 3.2, 8.6],
-    lookAt: [0, 1.45, 0],
+    cameraPos: [0, 2.8, 8.2],
+    lookAt: [0, 1.35, 0],
   },
   {
     id: 'broadcast',
     stageNumber: '02',
+    shortLabel: 'BROADCAST',
     label: 'TV, RADIO & PRODUCTION',
     title: 'TV, Radio & Production',
     description:
@@ -116,12 +119,13 @@ export const DIORAMA_STOPS: DioramaStop[] = [
     actionType: 'scroll',
     targetId: 'services',
     preselectChannels: ['TV', 'Radio'],
-    cameraPos: [15.5, 4.1, -1.6],
-    lookAt: [16, 1.9, -10],
+    cameraPos: [15.5, 3.8, -1.8],
+    lookAt: [16, 1.85, -10],
   },
   {
     id: 'ooh',
     stageNumber: '03',
+    shortLabel: 'OUT OF HOME',
     label: 'OUT OF HOME & ON GROUND',
     title: 'Out of Home & On Ground',
     description:
@@ -130,12 +134,13 @@ export const DIORAMA_STOPS: DioramaStop[] = [
     actionType: 'scroll',
     targetId: 'case-studies',
     preselectChannels: ['OOH / Billboards', 'Branding'],
-    cameraPos: [27.2, 3.5, 6.2],
-    lookAt: [32.2, 1.85, -2.2],
+    cameraPos: [28.2, 3.4, 5.8],
+    lookAt: [32, 1.75, -2],
   },
   {
     id: 'digital',
     stageNumber: '04',
+    shortLabel: 'SCALE',
     label: 'DIGITAL & ROI SCALE',
     title: 'Digital & ROI Scale',
     description:
@@ -143,8 +148,8 @@ export const DIORAMA_STOPS: DioramaStop[] = [
     ctaLabel: 'Start Your Campaign Brief',
     actionType: 'brief',
     preselectChannels: ['Digital', 'Consultancy'],
-    cameraPos: [45.5, 5.4, -4.2],
-    lookAt: [48.2, 2.1, -14],
+    cameraPos: [45.6, 5.0, -4.6],
+    lookAt: [48, 2.1, -14],
   },
 ];
 

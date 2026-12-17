@@ -23,25 +23,24 @@ export function Footer({ onOpenBrief }: FooterProps) {
     <footer className="bg-[#07101E] text-white border-t border-white/10">
       <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
         {/* Top CTA Banner */}
-        <div className="rounded-3xl border border-[#E5B94C]/25 bg-[#0E1B30] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div className="border border-white/15 bg-[#0E1B30] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E5B94C]">
-              Ready When You Are
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E5B94C]">
+              READY WHEN YOU ARE
             </span>
-            <h2 className="mt-3 font-serif text-3xl sm:text-5xl leading-tight text-white">
-              Let&apos;s build your next{' '}
-              <span className="italic text-[#E5B94C]">category-defining</span>{' '}
-              campaign.
+            <h2 className="mt-3 font-serif text-3xl sm:text-5xl leading-[1.04] tracking-[-0.02em] text-white">
+              Let&apos;s build your next category-defining campaign
+              <span className="text-[#E5B94C]">.</span>
             </h2>
           </div>
 
           <button
             type="button"
             onClick={onOpenBrief}
-            className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-[#E5B94C] px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#07101E] hover:bg-[#F5D67B] hover:shadow-gold transition-all"
+            className="inline-flex shrink-0 items-center gap-3 rounded-none bg-[#E5B94C] px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#07101E] hover:bg-[#F5D67B] transition-colors"
           >
             <span>Make that Move</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
@@ -55,14 +54,14 @@ export function Footer({ onOpenBrief }: FooterProps) {
             </p>
 
             {subscribed ? (
-              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E5B94C]/40 bg-[#E5B94C]/10 px-4 py-2.5 text-xs font-medium text-[#F5D67B]">
+              <div className="mt-4 inline-flex items-center gap-2 border border-[#E5B94C]/40 bg-[#E5B94C]/10 px-4 py-2.5 text-xs font-medium text-[#F5D67B]">
                 <CheckCircle2 className="h-4 w-4" />
                 <span>You&apos;re on the Destiny Dispatch list.</span>
               </div>
             ) : (
               <form
                 onSubmit={handleSubscribe}
-                className="mt-4 flex flex-col sm:flex-row gap-2.5 max-w-md"
+                className="mt-4 flex flex-col sm:flex-row gap-2 max-w-md"
               >
                 <label htmlFor="newsletter-email" className="sr-only">
                   Email address
@@ -74,11 +73,11 @@ export function Footer({ onOpenBrief }: FooterProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your work email"
-                  className="flex-1 rounded-full border border-white/15 bg-[#0E1B30] px-5 py-3 text-sm text-white placeholder:text-[#64748B] focus:border-[#E5B94C] focus:outline-none"
+                  className="flex-1 rounded-none border border-white/15 bg-[#0E1B30] px-4 py-3 text-sm text-white placeholder:text-[#64748B] focus:border-[#E5B94C] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E5B94C] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#07101E] hover:bg-[#F5D67B] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-none bg-[#E5B94C] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#07101E] hover:bg-[#F5D67B] transition-colors"
                 >
                   <span>Subscribe</span>
                 </button>
@@ -88,7 +87,7 @@ export function Footer({ onOpenBrief }: FooterProps) {
 
           {/* Navigation Links */}
           <div className="md:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E5B94C]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E5B94C]">
               Agency
             </p>
             <ul className="mt-5 space-y-3 text-sm text-[#94A3B8]">
@@ -122,7 +121,7 @@ export function Footer({ onOpenBrief }: FooterProps) {
 
           {/* Office & Direct Contact */}
           <div className="md:col-span-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E5B94C]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E5B94C]">
               Nairobi Studio
             </p>
             <ul className="mt-5 space-y-4 text-sm text-[#CBD5E1]">
@@ -154,7 +153,7 @@ export function Footer({ onOpenBrief }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Destiny Advertising on X (Twitter)"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0E1B30] px-4 py-2 text-xs font-medium text-[#CBD5E1] hover:border-[#E5B94C] hover:text-[#F5D67B] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-none border border-white/15 bg-[#0E1B30] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#CBD5E1] hover:border-[#E5B94C] hover:text-[#F5D67B] transition-colors"
                 >
                   <svg
                     viewBox="0 0 24 24"

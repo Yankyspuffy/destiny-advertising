@@ -34,16 +34,14 @@ export function CaseStudyModal({
           aria-modal="true"
           aria-labelledby="case-study-modal-title"
         >
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#07101E]/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#07101E]/80 backdrop-blur-sm"
           />
 
-          {/* Slide-over Panel */}
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -53,12 +51,12 @@ export function CaseStudyModal({
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-6">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E5B94C]">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-[#E5B94C]">
                   {study.accentLabel}
                 </span>
                 <h3
                   id="case-study-modal-title"
-                  className="mt-2 font-serif text-4xl sm:text-5xl text-white"
+                  className="mt-2 font-serif text-4xl sm:text-5xl tracking-[-0.02em] text-white"
                 >
                   {study.client}
                 </h3>
@@ -76,20 +74,20 @@ export function CaseStudyModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study details"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0E1B30] text-white hover:border-[#E5B94C] hover:text-[#E5B94C] transition-colors"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-white/15 bg-[#0E1B30] text-white hover:border-[#E5B94C] hover:text-[#E5B94C] transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-2">
-              {study.categories.map((cat) => (
-                <span
-                  key={cat}
-                  className="rounded-full border border-[#E5B94C]/35 bg-[#E5B94C]/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F5D67B]"
-                >
-                  {cat}
-                </span>
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F5D67B]">
+              {study.categories.map((cat, idx) => (
+                <React.Fragment key={cat}>
+                  <span>{cat}</span>
+                  {idx < study.categories.length - 1 && (
+                    <span className="text-white/25">/</span>
+                  )}
+                </React.Fragment>
               ))}
             </div>
 
@@ -98,11 +96,11 @@ export function CaseStudyModal({
             </p>
 
             {/* Outcomes Grid */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-px bg-white/10 border border-white/10">
               {study.outcomes.map((outcome) => (
                 <div
                   key={outcome.metric}
-                  className="rounded-2xl border border-white/10 bg-[#0E1B30] p-4"
+                  className="bg-[#0E1B30] p-4"
                 >
                   <p className="font-serif text-2xl text-[#F5D67B]">{outcome.metric}</p>
                   <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
@@ -114,20 +112,20 @@ export function CaseStudyModal({
 
             {/* Challenge & Approach */}
             <div className="mt-8 space-y-6">
-              <div className="rounded-2xl border border-white/10 bg-[#0E1B30]/60 p-6">
-                <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E5B94C]">
+              <div className="border-l-2 border-[#E5B94C] pl-5 py-1">
+                <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E5B94C]">
                   The Market Challenge
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#CBD5E1]">
                   {study.challenge}
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-[#0E1B30]/60 p-6">
-                <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E5B94C]">
+              <div className="border-l-2 border-white/20 pl-5 py-1">
+                <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E5B94C]">
                   Destiny Strategic Approach
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#CBD5E1]">
                   {study.approach}
                 </p>
               </div>
@@ -135,7 +133,7 @@ export function CaseStudyModal({
 
             {/* Deliverables */}
             <div className="mt-8">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#94A3B8]">
+              <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#94A3B8]">
                 Scope &amp; Deliverables
               </h4>
               <ul className="mt-4 space-y-3">
@@ -155,10 +153,10 @@ export function CaseStudyModal({
               <button
                 type="button"
                 onClick={() => onOpenBrief(study.briefChannels)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#E5B94C] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#07101E] transition-all hover:bg-[#F5D67B]"
+                className="inline-flex items-center gap-2.5 rounded-none bg-[#E5B94C] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#07101E] transition-colors hover:bg-[#F5D67B]"
               >
                 <span>Brief a Similar Campaign</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </motion.div>

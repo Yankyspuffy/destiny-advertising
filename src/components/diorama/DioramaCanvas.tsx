@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import * as THREE from 'three';
 import { Canvas } from '@react-three/fiber';
 import { DestinyScene } from './DestinyScene';
 
@@ -25,9 +26,7 @@ class CanvasErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="absolute inset-0 bg-[#07101E] bg-architectural-grid flex items-center justify-center">
-          <div className="h-64 w-64 rounded-full border border-[#E5B94C]/30 bg-[#0E1B30]/60 blur-2xl" />
-        </div>
+        <div className="absolute inset-0 bg-[#07101E] bg-architectural-grid" />
       );
     }
     return this.props.children;
@@ -43,11 +42,13 @@ export default function DioramaCanvas({
       <Canvas
         dpr={[1, 1.5]}
         shadows
-        camera={{ fov: 42, near: 0.1, far: 160, position: [0, 3.2, 8.6] }}
+        camera={{ fov: 40, near: 0.1, far: 140, position: [-2.2, 2.8, 8.2] }}
         gl={{
           antialias: true,
           powerPreference: 'high-performance',
           alpha: false,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.15,
         }}
         className="h-full w-full"
       >
