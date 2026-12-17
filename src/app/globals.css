@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #07101E;
+    color: #ffffff;
+  }
+
+  ::selection {
+    background-color: #E5B94C;
+    color: #07101E;
+  }
+}
+
+/* Refined minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07101E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2E4A;
+  border-radius: 9999px;
+  border: 2px solid #07101E;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E5B94C;
+}
+
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(229, 185, 76, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 185, 76, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-architectural-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(10, 22, 40, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 22, 40, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
