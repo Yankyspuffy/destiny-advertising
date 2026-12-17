@@ -5,7 +5,7 @@ import { BriefChannel } from '@/data/content';
 import { Preloader } from '@/components/Preloader';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
-import { CampaignReel } from '@/components/CampaignReel';
+import { CinemaScrollSection } from '@/components/CinemaScrollSection';
 import { KineticMarquee } from '@/components/KineticMarquee';
 import { CaseStudies } from '@/components/CaseStudies';
 import { ServicesSection } from '@/components/ServicesSection';
@@ -34,8 +34,8 @@ export default function HomePage() {
       {/* Full-Bleed Cinematic Editorial Hero */}
       <Hero onOpenBrief={handleOpenBrief} ready={preloaderDone} />
 
-      {/* 400vh Sticky Scroll-Driven Campaign Reel */}
-      <CampaignReel onOpenBrief={handleOpenBrief} />
+      {/* 400vh Sticky Scroll-Scrubbed Cinema WebP Sequence */}
+      <CinemaScrollSection onOpenBrief={handleOpenBrief} />
 
       {/* Velocity-Reactive Kinetic Typography Marquee */}
       <KineticMarquee />
