@@ -4,6 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { DestinyLogo } from './DestinyLogo';
+import { MagneticButton } from './MagneticButton';
+import { useSmoothScroll } from './SmoothScrollProvider';
 
 interface NavbarProps {
   onOpenBrief: () => void;
@@ -20,6 +22,7 @@ const NAV_LINKS = [
 export function Navbar({ onOpenBrief }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollTo } = useSmoothScroll();
 
   useEffect(() => {
     const onScroll = () => {
@@ -32,10 +35,7 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
 
   const handleLinkClick = (href: string) => {
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollTo(href);
   };
 
   return (
@@ -53,7 +53,7 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
             aria-label="Destiny Advertising Home"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              scrollTo(0);
             }}
           >
             <DestinyLogo variant="dark" />
@@ -76,14 +76,16 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
           </nav>
 
           <div className="flex h-full items-center gap-3">
-            <button
-              type="button"
-              onClick={onOpenBrief}
-              className="hidden sm:inline-flex items-center gap-2 rounded-none bg-[#E5B94C] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#07101E] transition-colors hover:bg-[#F5D67B]"
-            >
-              <span>MAKE THAT MOVE</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </button>
+            <MagneticButton className="hidden sm:inline-block" strength={0.22}>
+              <button
+                type="button"
+                onClick={onOpenBrief}
+                className="inline-flex items-center gap-2 rounded-none bg-[#E5B94C] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#07101E] transition-colors hover:bg-[#F5D67B]"
+              >
+                <span>MAKE THAT MOVE</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+            </MagneticButton>
 
             <button
               type="button"
@@ -104,7 +106,7 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 top-[72px] z-30 border-b border-white/10 bg-[#07101E]/95 backdrop-blur-2xl px-6 py-8 md:hidden"
+            className="fixed inset-x-0 top-[72px] z-30 border-b border-white/10 bg-[#06090F]/95 backdrop-blur-2xl px-6 py-8 md:hidden"
           >
             <div className="flex flex-col gap-5">
               {NAV_LINKS.map((link) => (

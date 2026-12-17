@@ -3,11 +3,10 @@
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import {
-  MotionValue,
+  AnimatePresence,
   motion,
   useMotionValueEvent,
   useScroll,
-  useTransform,
 } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import {
@@ -15,152 +14,18 @@ import {
   CAMPAIGN_REEL_STOPS,
   CampaignReelStop,
 } from '@/data/content';
+import { useSmoothScroll } from './SmoothScrollProvider';
 
 interface CampaignReelProps {
   onOpenBrief: (channels?: BriefChannel[]) => void;
 }
 
-interface ReelSlideProps {
-  stop: CampaignReelStop;
-  index: number;
-  total: number;
-  scrollYProgress: MotionValue<number>;
-  isActive: boolean;
-  onAction: (stop: CampaignReelStop) => void;
-}
-
-function ReelSlide({
-  stop,
-  index,
-  total,
-  scrollYProgress,
-  isActive,
-  onAction,
-}: ReelSlideProps) {
-  const step = 1 / (total - 1);
-  const center = index * step;
-
-  const opacityInput =
-    index === 0
-      ? [0, step * 0.65, step * 0.98]
-      : index === total - 1
-      ? [center - step * 0.95, center - step * 0.55, 1]
-      : [center - step * 0.92, center - step * 0.52, center + step * 0.52, center + step * 0.92];
-
-  const opacityOutput =
-    index === 0
-      ? [1, 1, 0]
-      : index === total - 1
-      ? [0, 1, 1]
-      : [0, 1, 1, 0];
-
-  const opacity = useTransform(scrollYProgress, opacityInput, opacityOutput);
-
-  const scaleStart = Math.max(0, center - step);
-  const scaleEnd = Math.min(1, center + step * 0.4);
-  const imageScale = useTransform(scrollYProgress, [scaleStart, scaleEnd], [1.08, 1]);
-
-  const textY = useTransform(
-    scrollYProgress,
-    [Math.max(0, center - step * 0.8), center, Math.min(1, center + step * 0.8)],
-    [index === 0 ? 0 : 28, 0, index === total - 1 ? 0 : -24]
-  );
-
-  return (
-    <motion.div
-      style={{ opacity }}
-      aria-hidden={!isActive}
-      className={`absolute inset-0 flex items-center ${
-        isActive ? 'pointer-events-auto z-10' : 'pointer-events-none z-0'
-      }`}
-    >
-      <div className="mx-auto w-full max-w-7xl px-6 lg:px-10 pt-16 pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Split-Screen Editorial Typography */}
-          <motion.div style={{ y: textY }} className="lg:col-span-5">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E5B94C]">
-              {stop.eyebrow}
-            </span>
-
-            <h2 className="mt-5 font-serif text-4xl sm:text-5xl lg:text-[3.6rem] leading-[1.0] tracking-[-0.025em] text-white">
-              {stop.title}
-            </h2>
-
-            <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#CBD5E1]">
-              {stop.description}
-            </p>
-
-            {/* Clean Architectural Deliverables */}
-            <ul className="mt-6 space-y-2 border-l border-[#E5B94C]/40 pl-4">
-              {stop.deliverables.map((item) => (
-                <li
-                  key={item}
-                  className="text-xs font-medium uppercase tracking-[0.14em] text-[#94A3B8]"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => onAction(stop)}
-                className="group relative inline-flex items-center gap-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5D67B] transition-colors hover:text-white"
-              >
-                <span>{stop.ctaLabel}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#E5B94C]" />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-px bg-[#E5B94C]/60 transition-colors group-hover:bg-[#E5B94C]"
-                />
-              </button>
-            </div>
-          </motion.div>
-
-          {/* Right: Large Framed Editorial Visual + Live Metric Callout */}
-          <div className="lg:col-span-7">
-            <div className="relative h-[38vh] sm:h-[48vh] lg:h-[62vh] w-full overflow-hidden border border-white/15 bg-[#0A0F1A]">
-              <motion.div style={{ scale: imageScale }} className="relative h-full w-full">
-                <Image
-                  src={stop.imageUrl}
-                  alt={stop.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover object-center contrast-110 brightness-90"
-                />
-              </motion.div>
-
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/20 to-transparent"
-              />
-
-              {/* Architectural Metric Callout */}
-              <div className="absolute bottom-0 inset-x-0 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-t border-white/10 bg-[#06090F]/70 backdrop-blur-md">
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#94A3B8]">
-                    CAMPAIGN ARCHITECTURE
-                  </p>
-                  <p className="mt-1 font-sans text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#E5B94C]">
-                    {stop.metricValue}
-                  </p>
-                </div>
-                <p className="text-xs sm:text-sm text-[#E2E8F0] sm:text-right max-w-xs">
-                  {stop.metricLabel}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
+const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function CampaignReel({ onOpenBrief }: CampaignReelProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeStop, setActiveStop] = useState(0);
+  const { scrollTo } = useSmoothScroll();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -181,7 +46,7 @@ export function CampaignReel({ onOpenBrief }: CampaignReelProps) {
     const sectionTop = window.scrollY + el.getBoundingClientRect().top;
     const scrollable = el.offsetHeight - window.innerHeight;
     const targetY = sectionTop + (index / (CAMPAIGN_REEL_STOPS.length - 1)) * scrollable;
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
+    scrollTo(targetY);
   };
 
   const handleStopAction = (stop: CampaignReelStop) => {
@@ -190,15 +55,11 @@ export function CampaignReel({ onOpenBrief }: CampaignReelProps) {
       return;
     }
     if (stop.targetId) {
-      const target = document.getElementById(stop.targetId);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      scrollTo(`#${stop.targetId}`);
     }
   };
 
-  const skipToWork = () => {
-    const target = document.getElementById('case-studies');
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
-  };
+  const currentStop = CAMPAIGN_REEL_STOPS[activeStop];
 
   return (
     <section
@@ -207,29 +68,109 @@ export function CampaignReel({ onOpenBrief }: CampaignReelProps) {
       className="relative h-[400vh] bg-[#06090F] border-t border-white/10"
       aria-label="Scroll-Driven Campaign Reel"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
         {/* Subtle Film Grain */}
         <div
           aria-hidden="true"
           className="film-grain pointer-events-none absolute -inset-10 opacity-[0.04] mix-blend-overlay"
         />
 
-        {/* Layered Scroll-Driven Editorial Slides */}
-        {CAMPAIGN_REEL_STOPS.map((stop, index) => (
-          <ReelSlide
-            key={stop.id}
-            stop={stop}
-            index={index}
-            total={CAMPAIGN_REEL_STOPS.length}
-            scrollYProgress={scrollYProgress}
-            isActive={activeStop === index}
-            onAction={handleStopAction}
-          />
-        ))}
+        {/* Single Active Slide via AnimatePresence mode="wait" (zero overlapping text) */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-10 pt-14 pb-20">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentStop.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+            >
+              {/* Left: Split-Screen Editorial Typography */}
+              <div className="lg:col-span-5">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E5B94C]">
+                  {currentStop.eyebrow}
+                </span>
+
+                <h2 className="mt-5 font-serif text-4xl sm:text-5xl lg:text-[3.6rem] leading-[1.0] tracking-[-0.025em] text-white">
+                  {currentStop.title}
+                </h2>
+
+                <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#CBD5E1]">
+                  {currentStop.description}
+                </p>
+
+                <ul className="mt-6 space-y-2 border-l border-[#E5B94C]/40 pl-4">
+                  {currentStop.deliverables.map((item) => (
+                    <li
+                      key={item}
+                      className="text-xs font-medium uppercase tracking-[0.14em] text-[#94A3B8]"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-8">
+                  <button
+                    type="button"
+                    onClick={() => handleStopAction(currentStop)}
+                    className="group relative inline-flex items-center gap-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5D67B] transition-colors hover:text-white"
+                  >
+                    <span>{currentStop.ctaLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#E5B94C]" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-px bg-[#E5B94C]/60 transition-colors group-hover:bg-[#E5B94C]"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              {/* Right: Large Framed Editorial Visual + Live Metric Callout */}
+              <div className="lg:col-span-7">
+                <div className="relative h-[38vh] sm:h-[48vh] lg:h-[62vh] w-full overflow-hidden border border-white/15 bg-[#0A0F1A]">
+                  <motion.div
+                    initial={{ scale: 1.08 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
+                    className="relative h-full w-full"
+                  >
+                    <Image
+                      src={currentStop.imageUrl}
+                      alt={currentStop.imageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover object-center contrast-110 brightness-90"
+                    />
+                  </motion.div>
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/20 to-transparent"
+                  />
+
+                  <div className="absolute bottom-0 inset-x-0 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-t border-white/10 bg-[#06090F]/75 backdrop-blur-md">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#94A3B8]">
+                        CAMPAIGN ARCHITECTURE
+                      </p>
+                      <p className="mt-1 font-sans text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#E5B94C]">
+                        {currentStop.metricValue}
+                      </p>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#E2E8F0] sm:text-right max-w-xs">
+                      {currentStop.metricLabel}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
         {/* High-Contrast Bottom Progress Bar */}
         <div className="absolute inset-x-0 bottom-0 z-20 bg-[#06090F]/80 backdrop-blur-md border-t border-white/10">
-          {/* Continuous Gold Progress Line */}
           <motion.div
             style={{ scaleX: scrollYProgress }}
             className="h-[2px] w-full origin-left bg-[#E5B94C]"
@@ -267,7 +208,7 @@ export function CampaignReel({ onOpenBrief }: CampaignReelProps) {
 
             <button
               type="button"
-              onClick={skipToWork}
+              onClick={() => scrollTo('#case-studies')}
               className="hidden md:inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70 hover:text-[#E5B94C] transition-colors"
             >
               <span>SKIP TO WORK</span>

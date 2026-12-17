@@ -1,9 +1,20 @@
 'use client';
 
-import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import Image from 'next/image';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useSpring,
+} from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { BriefChannel, CAPABILITY_TABS, SERVICES } from '@/data/content';
+import {
+  BriefChannel,
+  CAPABILITY_TABS,
+  SERVICES,
+  ServicePillar,
+} from '@/data/content';
 import { TextReveal } from './Reveal';
 
 interface ServicesSectionProps {
@@ -11,8 +22,22 @@ interface ServicesSectionProps {
 }
 
 export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
-  const [hoveredId, setHoveredId] = useState<string | null>(SERVICES[0].id);
+  const [hoveredPillar, setHoveredPillar] = useState<ServicePillar | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(SERVICES[0].id);
   const [activeTabId, setActiveTabId] = useState(CAPABILITY_TABS[0].id);
+
+  const listRef = useRef<HTMLDivElement>(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const previewX = useSpring(mouseX, { stiffness: 260, damping: 26, mass: 0.5 });
+  const previewY = useSpring(mouseY, { stiffness: 260, damping: 26, mass: 0.5 });
+
+  const handleListMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = listRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  };
 
   const activeTab =
     CAPABILITY_TABS.find((t) => t.id === activeTabId) ?? CAPABILITY_TABS[0];
@@ -24,7 +49,7 @@ export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between border-b border-white/15 pb-12">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between border-b border-white/10 pb-12">
           <div className="max-w-3xl">
             <TextReveal>
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#E5B94C]">
@@ -46,19 +71,66 @@ export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
           </TextReveal>
         </div>
 
-        {/* Pentagram / Instrument-Style Interactive List Rows */}
-        <div className="mt-12 border-b border-white/15">
+        {/* Full-Width Architectural List with Cursor-Following Floating Preview */}
+        <div
+          ref={listRef}
+          onMouseMove={handleListMouseMove}
+          onMouseLeave={() => setHoveredPillar(null)}
+          className="relative mt-12 border-b border-white/10"
+        >
+          {/* Floating Tilted Editorial Image Preview (Desktop Hover Only, pointer-events-none) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 hidden lg:block overflow-visible"
+          >
+            <AnimatePresence>
+              {hoveredPillar && (
+                <motion.div
+                  key={hoveredPillar.id}
+                  style={{
+                    x: previewX,
+                    y: previewY,
+                  }}
+                  initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
+                  animate={{ opacity: 1, scale: 1, rotate: -3 }}
+                  exit={{ opacity: 0, scale: 0.88, rotate: -6 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-none absolute -top-28 left-8 h-56 w-80 overflow-hidden border border-[#E5B94C]/40 bg-[#0A101A] shadow-2xl"
+                >
+                  <Image
+                    src={hoveredPillar.previewImage}
+                    alt={hoveredPillar.previewAlt}
+                    fill
+                    sizes="320px"
+                    className="object-cover contrast-110 brightness-90"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#06090F]/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5D67B]">
+                    <span>{hoveredPillar.number}</span>
+                    <span>{hoveredPillar.title}</span>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
           {SERVICES.map((pillar) => {
-            const isExpanded = hoveredId === pillar.id;
+            const isHovered = hoveredPillar?.id === pillar.id;
+            const isDimmed = hoveredPillar !== null && !isHovered;
+            const isExpanded = expandedId === pillar.id;
+
             return (
               <div
                 key={pillar.id}
-                onMouseEnter={() => setHoveredId(pillar.id)}
+                onMouseEnter={() => {
+                  setHoveredPillar(pillar);
+                  setExpandedId(pillar.id);
+                }}
                 onClick={() =>
-                  setHoveredId((prev) => (prev === pillar.id ? null : pillar.id))
+                  setExpandedId((prev) => (prev === pillar.id ? null : pillar.id))
                 }
-                className={`group cursor-pointer border-t border-white/15 transition-colors duration-300 ${
-                  isExpanded ? 'bg-[#0C121E]' : 'hover:bg-[#0A101A]'
+                className={`group relative z-10 cursor-pointer border-t border-white/10 transition-all duration-300 ${
+                  isDimmed ? 'lg:opacity-35' : 'opacity-100'
                 }`}
               >
                 <div className="px-2 sm:px-6 py-7 sm:py-9">
@@ -66,14 +138,14 @@ export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
                     <div className="flex items-baseline gap-6 sm:gap-12">
                       <span
                         className={`font-mono text-xs sm:text-sm font-semibold tracking-[0.2em] transition-colors duration-300 ${
-                          isExpanded ? 'text-[#E5B94C]' : 'text-[#64748B]'
+                          isHovered || isExpanded ? 'text-[#E5B94C]' : 'text-[#64748B]'
                         }`}
                       >
                         {pillar.number}
                       </span>
                       <h3
-                        className={`font-sans font-bold text-2xl sm:text-4xl lg:text-5xl tracking-[-0.025em] transition-colors duration-300 ${
-                          isExpanded ? 'text-[#E5B94C]' : 'text-white'
+                        className={`font-sans font-bold text-3xl md:text-5xl tracking-[-0.03em] transition-colors duration-300 ${
+                          isHovered || isExpanded ? 'text-[#E5B94C]' : 'text-white'
                         }`}
                       >
                         {pillar.title}
@@ -86,7 +158,7 @@ export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
                       </span>
                       <span
                         className={`inline-flex h-10 w-10 items-center justify-center border transition-all duration-300 ${
-                          isExpanded
+                          isHovered || isExpanded
                             ? 'border-[#E5B94C] bg-[#E5B94C] text-[#06090F] rotate-45'
                             : 'border-white/15 text-white/70'
                         }`}
@@ -96,7 +168,7 @@ export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
                     </div>
                   </div>
 
-                  {/* Smooth Hover/Tap Expansion */}
+                  {/* Smooth Description Expansion */}
                   <AnimatePresence initial={false}>
                     {isExpanded && (
                       <motion.div
@@ -166,7 +238,6 @@ export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
             </p>
           </div>
 
-          {/* Sharp Architectural Underline Tabs */}
           <div
             className="mt-8 flex flex-wrap gap-6 border-b border-white/10"
             role="tablist"
@@ -200,7 +271,6 @@ export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
             })}
           </div>
 
-          {/* Active Tab Content */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab.id}

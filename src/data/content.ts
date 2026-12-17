@@ -48,6 +48,8 @@ export interface ServicePillar {
   description: string;
   highlights: string[];
   briefChannel: BriefChannel;
+  previewImage: string;
+  previewAlt: string;
 }
 
 export interface CapabilityTab {
@@ -261,6 +263,9 @@ export const SERVICES: ServicePillar[] = [
       'End-to-end TV campaigns, media planning and buying, optimized placement, negotiation, and ROI analysis.',
     highlights: ['Media Planning & Buying', 'Rate Negotiation', 'ROI Analysis'],
     briefChannel: 'TV',
+    previewImage:
+      'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1800&q=85',
+    previewAlt: 'Broadcast television production and control desk',
   },
   {
     id: 'radio',
@@ -270,6 +275,9 @@ export const SERVICES: ServicePillar[] = [
       'Targeted radio campaigns across channels, backed by data, strong media relationships, performance tracking, and transparent billing.',
     highlights: ['Data-Backed Channels', 'Performance Tracking', 'Transparent Billing'],
     briefChannel: 'Radio',
+    previewImage:
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85',
+    previewAlt: 'Regional reach across Kenya rural and urban corridors',
   },
   {
     id: 'digital',
@@ -279,6 +287,9 @@ export const SERVICES: ServicePillar[] = [
       'Social media, SEM, display ads, creative content, and conversion-focused analytics.',
     highlights: ['SEM & Display Ads', 'Creative Content', 'Conversion Analytics'],
     briefChannel: 'Digital',
+    previewImage:
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85',
+    previewAlt: 'Conversion-focused digital performance telemetry',
   },
   {
     id: 'ooh',
@@ -288,6 +299,9 @@ export const SERVICES: ServicePillar[] = [
       'Billboards, roadshows, branded experiences, smart location strategy, and post-campaign impact tracking.',
     highlights: ['Billboards & Roadshows', 'Smart Location Strategy', 'Impact Tracking'],
     briefChannel: 'OOH / Billboards',
+    previewImage:
+      'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1800&q=85',
+    previewAlt: 'Metropolitan transit corridors and outdoor sightlines',
   },
   {
     id: 'branding',
@@ -297,6 +311,9 @@ export const SERVICES: ServicePillar[] = [
       'Compelling visuals, immersive events, collateral design, and consistent on-ground touchpoints.',
     highlights: ['Compelling Visuals', 'Collateral Design', 'Immersive Events'],
     briefChannel: 'Branding',
+    previewImage:
+      'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=80',
+    previewAlt: 'Architectural brand identity and design craft',
   },
   {
     id: 'consultancy',
@@ -306,6 +323,9 @@ export const SERVICES: ServicePillar[] = [
       'Market entry strategies, capacity building, and digital transformation.',
     highlights: ['Market Entry', 'Capacity Building', 'Digital Transformation'],
     briefChannel: 'Consultancy',
+    previewImage:
+      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
+    previewAlt: 'Executive market strategy and leadership consultancy',
   },
 ];
 

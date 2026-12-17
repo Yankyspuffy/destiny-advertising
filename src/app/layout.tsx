@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
+import { CustomCursor } from '@/components/CustomCursor';
 
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
@@ -50,7 +52,10 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${plusJakartaSans.variable}`}
     >
       <body className="bg-[#06090F] text-white font-sans antialiased overflow-x-clip">
-        {children}
+        <SmoothScrollProvider>
+          <CustomCursor />
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   );

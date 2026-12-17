@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { PROCESS_STEPS } from '@/data/content';
 import { TextReveal } from './Reveal';
+import { MagneticButton } from './MagneticButton';
 
 interface ProcessSectionProps {
   onOpenBrief: () => void;
@@ -142,14 +143,16 @@ export function ProcessSection({ onOpenBrief }: ProcessSectionProps) {
                   &ldquo;{currentStep.description}&rdquo;
                 </h4>
                 <div className="mt-7">
-                  <button
-                    type="button"
-                    onClick={onOpenBrief}
-                    className="inline-flex items-center gap-3 rounded-none bg-[#E5B94C] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#06090F] hover:bg-[#F5D67B] transition-colors"
-                  >
-                    <span>Begin Stage 01: Your Brief</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                  <MagneticButton>
+                    <button
+                      type="button"
+                      onClick={onOpenBrief}
+                      className="inline-flex items-center gap-3 rounded-none bg-[#E5B94C] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#06090F] hover:bg-[#F5D67B] transition-colors"
+                    >
+                      <span>Begin Stage 01: Your Brief</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </MagneticButton>
                 </div>
               </div>
 

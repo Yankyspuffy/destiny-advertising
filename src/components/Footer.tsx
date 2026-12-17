@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
 import { DestinyLogo } from './DestinyLogo';
+import { MagneticButton } from './MagneticButton';
 
 interface FooterProps {
   onOpenBrief: () => void;
@@ -34,14 +35,16 @@ export function Footer({ onOpenBrief }: FooterProps) {
             </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenBrief}
-            className="inline-flex shrink-0 items-center gap-3 rounded-none bg-[#E5B94C] px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#07101E] hover:bg-[#F5D67B] transition-colors"
-          >
-            <span>Make that Move</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+          <MagneticButton>
+            <button
+              type="button"
+              onClick={onOpenBrief}
+              className="inline-flex shrink-0 items-center gap-3 rounded-none bg-[#E5B94C] px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#07101E] hover:bg-[#F5D67B] transition-colors"
+            >
+              <span>Make that Move</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </MagneticButton>
         </div>
 
         {/* Main Footer Grid */}

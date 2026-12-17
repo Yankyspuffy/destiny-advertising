@@ -4,6 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { TextReveal } from './Reveal';
+import { MagneticButton } from './MagneticButton';
 
 interface CultureSectionProps {
   onOpenBrief: () => void;
@@ -55,14 +56,16 @@ export function CultureSection({ onOpenBrief }: CultureSectionProps) {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <button
-                type="button"
-                onClick={onOpenBrief}
-                className="inline-flex items-center gap-3 rounded-none bg-[#E5B94C] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#06090F] hover:bg-[#F5D67B] transition-colors"
-              >
-                <span>Sit With Our Team</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+              <MagneticButton>
+                <button
+                  type="button"
+                  onClick={onOpenBrief}
+                  className="inline-flex items-center gap-3 rounded-none bg-[#E5B94C] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#06090F] hover:bg-[#F5D67B] transition-colors"
+                >
+                  <span>Sit With Our Team</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </MagneticButton>
 
               <span className="inline-flex items-center gap-2 text-xs text-[#CBD5E1]">
                 <MapPin className="h-3.5 w-3.5 text-[#E5B94C]" />
