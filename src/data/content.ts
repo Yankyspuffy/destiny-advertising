@@ -6,19 +6,22 @@ export type BriefChannel =
   | 'Branding'
   | 'Consultancy';
 
-export interface DioramaStop {
+export interface CampaignReelStop {
   id: string;
   stageNumber: string;
   shortLabel: string;
-  label: string;
+  eyebrow: string;
   title: string;
   description: string;
+  metricValue: string;
+  metricLabel: string;
+  deliverables: string[];
+  imageUrl: string;
+  imageAlt: string;
   ctaLabel: string;
   actionType: 'brief' | 'scroll';
   targetId?: string;
   preselectChannels?: BriefChannel[];
-  cameraPos: [number, number, number];
-  lookAt: [number, number, number];
 }
 
 export interface CaseStudy {
@@ -34,7 +37,8 @@ export interface CaseStudy {
   deliverables: string[];
   outcomes: { metric: string; label: string }[];
   briefChannels: BriefChannel[];
-  visualMotif: 'apollo' | 'sunking';
+  imageUrl: string;
+  imageAlt: string;
 }
 
 export interface ServicePillar {
@@ -43,7 +47,6 @@ export interface ServicePillar {
   title: string;
   description: string;
   highlights: string[];
-  iconName: 'tv' | 'radio' | 'globe' | 'signpost' | 'sparkles' | 'compass';
   briefChannel: BriefChannel;
 }
 
@@ -77,6 +80,9 @@ export interface InsightArticle {
   paragraphs: string[];
 }
 
+export const HERO_IMAGE_URL =
+  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85';
+
 export const BRIEF_CHANNELS: BriefChannel[] = [
   'TV',
   'Radio',
@@ -93,63 +99,95 @@ export const TIMELINES = [
   'Annual Retainer / 2026–2027',
 ];
 
-export const DIORAMA_STOPS: DioramaStop[] = [
+export const CAMPAIGN_REEL_STOPS: CampaignReelStop[] = [
   {
     id: 'brief',
     stageNumber: '01',
     shortLabel: 'BRIEF',
-    label: 'THE BRIEF',
-    title: 'Make your advertising move with us.',
+    eyebrow: '01 / THE BRIEF',
+    title: 'Strategy, market positioning & audience insight.',
     description:
-      'We help businesses to co-create memorable experiences that scale their solutions to a wider audience.',
-    ctaLabel: 'Make that Move',
+      'Every high-performing campaign begins with commercial honesty. We synchronize your revenue numbers, cultural nuance, and regional audience behavior into one sharp strategic brief.',
+    metricValue: '01 · STRATEGY',
+    metricLabel: 'Synchronized Briefs & Go-To-Market Rationales',
+    deliverables: [
+      'Commercial & audience alignment',
+      'Category & competitor intelligence',
+      'Integrated channel architecture',
+    ],
+    imageUrl:
+      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=85',
+    imageAlt: 'Minimalist architectural creative strategy studio',
+    ctaLabel: 'Start Your Campaign Brief',
     actionType: 'brief',
-    cameraPos: [0, 2.8, 8.2],
-    lookAt: [0, 1.35, 0],
   },
   {
     id: 'broadcast',
     stageNumber: '02',
     shortLabel: 'BROADCAST',
-    label: 'TV, RADIO & PRODUCTION',
-    title: 'TV, Radio & Production',
+    eyebrow: '02 / TV & RADIO',
+    title: 'National broadcast dominance & media buying.',
     description:
-      'End-to-end TV & Radio campaigns backed by data, strong media relationships, and optimal airtime placement.',
-    ctaLabel: 'Explore Broadcast Pillars',
+      'End-to-end TV and Radio campaigns backed by audience data, deep Kenyan media house relationships, precision rate negotiation, and prime daypart airtime placement.',
+    metricValue: '40+ COUNTIES',
+    metricLabel: 'Swahili, English & Vernacular Broadcast Footprint',
+    deliverables: [
+      'TV & Radio media planning & buying',
+      'Prime daypart & rate negotiation',
+      'Spot compliance & transparent billing',
+    ],
+    imageUrl:
+      'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1800&q=85',
+    imageAlt: 'Broadcast and audio production studio console',
+    ctaLabel: 'Explore Broadcast Capabilities',
     actionType: 'scroll',
     targetId: 'services',
     preselectChannels: ['TV', 'Radio'],
-    cameraPos: [15.5, 3.8, -1.8],
-    lookAt: [16, 1.85, -10],
   },
   {
     id: 'ooh',
     stageNumber: '03',
     shortLabel: 'OUT OF HOME',
-    label: 'OUT OF HOME & ON GROUND',
-    title: 'Out of Home & On Ground',
+    eyebrow: '03 / OUT OF HOME & ON GROUND',
+    title: 'Nairobi billboards, roadshows & physical activations.',
     description:
-      'Billboards, roadshows, and immersive on-ground activations engineered for maximum recall across Kenya.',
-    ctaLabel: 'View Field Case Studies',
+      'Commanding outdoor sightlines along high-velocity Kenyan transit corridors paired with energetic roadshows and branded experiences engineered for unmistakable recall.',
+    metricValue: 'HIGH RECALL',
+    metricLabel: 'Smart Location Mapping & Field Activations',
+    deliverables: [
+      'Highway & urban billboard placements',
+      'Mobile roadshow convoys & demos',
+      'Spatial & environmental brand design',
+    ],
+    imageUrl:
+      'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1800&q=85',
+    imageAlt: 'Nocturnal metropolitan highway and illuminated urban corridors',
+    ctaLabel: 'Inspect Field Case Studies',
     actionType: 'scroll',
     targetId: 'case-studies',
     preselectChannels: ['OOH / Billboards', 'Branding'],
-    cameraPos: [28.2, 3.4, 5.8],
-    lookAt: [32, 1.75, -2],
   },
   {
     id: 'digital',
     stageNumber: '04',
     shortLabel: 'SCALE',
-    label: 'DIGITAL & ROI SCALE',
-    title: 'Digital & ROI Scale',
+    eyebrow: '04 / DIGITAL & ROI',
+    title: 'Full-funnel performance, live tracking & measurable scale.',
     description:
-      'Full-funnel digital marketing, live monitoring, and transparent post-campaign ROI measurement.',
-    ctaLabel: 'Start Your Campaign Brief',
+      'Social, SEM, display, and conversion-focused analytics unified with continuous post-campaign monitoring—turning every shilling of media spend into verifiable ROI.',
+    metricValue: '100% VERIFIED',
+    metricLabel: 'Live Monitoring & Post-Campaign ROI Attribution',
+    deliverables: [
+      'SEM, SEO & conversion tracking',
+      'Cross-channel attribution dashboards',
+      'Post-campaign ROI measurement',
+    ],
+    imageUrl:
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85',
+    imageAlt: 'High-contrast performance analytics and telemetry display',
+    ctaLabel: 'Brief a Full-Funnel Campaign',
     actionType: 'brief',
     preselectChannels: ['Digital', 'Consultancy'],
-    cameraPos: [45.6, 5.0, -4.6],
-    lookAt: [48, 2.1, -14],
   },
 ];
 
@@ -179,7 +217,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       { metric: '100%', label: 'Transparent Spot Logs & Media Billing' },
     ],
     briefChannels: ['Radio', 'Consultancy'],
-    visualMotif: 'apollo',
+    imageUrl:
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85',
+    imageAlt: 'Golden-hour agricultural farmland across Kenya',
   },
   {
     id: 'sun-king',
@@ -206,7 +246,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       { metric: 'Unified', label: 'Cohesive Visual Identity Across All Touchpoints' },
     ],
     briefChannels: ['OOH / Billboards', 'Branding'],
-    visualMotif: 'sunking',
+    imageUrl:
+      'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=85',
+    imageAlt: 'High-contrast solar energy array under warm sunlight',
   },
 ];
 
@@ -218,7 +260,6 @@ export const SERVICES: ServicePillar[] = [
     description:
       'End-to-end TV campaigns, media planning and buying, optimized placement, negotiation, and ROI analysis.',
     highlights: ['Media Planning & Buying', 'Rate Negotiation', 'ROI Analysis'],
-    iconName: 'tv',
     briefChannel: 'TV',
   },
   {
@@ -228,7 +269,6 @@ export const SERVICES: ServicePillar[] = [
     description:
       'Targeted radio campaigns across channels, backed by data, strong media relationships, performance tracking, and transparent billing.',
     highlights: ['Data-Backed Channels', 'Performance Tracking', 'Transparent Billing'],
-    iconName: 'radio',
     briefChannel: 'Radio',
   },
   {
@@ -238,7 +278,6 @@ export const SERVICES: ServicePillar[] = [
     description:
       'Social media, SEM, display ads, creative content, and conversion-focused analytics.',
     highlights: ['SEM & Display Ads', 'Creative Content', 'Conversion Analytics'],
-    iconName: 'globe',
     briefChannel: 'Digital',
   },
   {
@@ -248,7 +287,6 @@ export const SERVICES: ServicePillar[] = [
     description:
       'Billboards, roadshows, branded experiences, smart location strategy, and post-campaign impact tracking.',
     highlights: ['Billboards & Roadshows', 'Smart Location Strategy', 'Impact Tracking'],
-    iconName: 'signpost',
     briefChannel: 'OOH / Billboards',
   },
   {
@@ -258,7 +296,6 @@ export const SERVICES: ServicePillar[] = [
     description:
       'Compelling visuals, immersive events, collateral design, and consistent on-ground touchpoints.',
     highlights: ['Compelling Visuals', 'Collateral Design', 'Immersive Events'],
-    iconName: 'sparkles',
     briefChannel: 'Branding',
   },
   {
@@ -268,7 +305,6 @@ export const SERVICES: ServicePillar[] = [
     description:
       'Market entry strategies, capacity building, and digital transformation.',
     highlights: ['Market Entry', 'Capacity Building', 'Digital Transformation'],
-    iconName: 'compass',
     briefChannel: 'Consultancy',
   },
 ];
@@ -395,7 +431,7 @@ export const CAPABILITY_TABS: CapabilityTab[] = [
       {
         name: 'Mock-ups & Renders',
         detail:
-          'Photorealistic 3D previews of billboards, activation booths, and branded fleets prior to fabrication.',
+          'Photorealistic previews of billboards, activation booths, and branded fleets prior to fabrication.',
       },
       {
         name: 'Branding Collateral',
@@ -452,7 +488,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     clientTouchpoint: 'Creative & Media Rationale Workshop',
     deliverables: [
       'Strategic rationale & media schedule',
-      'Creative concepts, storyboards & 3D mock-ups',
+      'Creative concepts, storyboards & visual mock-ups',
       'Transparent rate-card & placement plan',
     ],
   },

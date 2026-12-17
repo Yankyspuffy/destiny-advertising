@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, MapPin } from 'lucide-react';
+import { TextReveal } from './Reveal';
 
 interface CultureSectionProps {
   onOpenBrief: () => void;
@@ -30,18 +31,22 @@ export function CultureSection({ onOpenBrief }: CultureSectionProps) {
   return (
     <section
       id="culture"
-      className="relative bg-[#0E1B30] text-white py-24 sm:py-32 border-t border-white/10 overflow-hidden"
+      className="relative bg-[#0B101B] text-white py-24 sm:py-36 border-t border-white/10 overflow-hidden"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-[#E5B94C]">
-              05 — STUDIO &amp; CULTURE
-            </span>
-            <h2 className="mt-4 font-serif text-4xl sm:text-6xl leading-[1.0] tracking-[-0.025em] text-white">
-              Strategy-led, creatively fearless, built in Nairobi
-              <span className="text-[#E5B94C]">.</span>
-            </h2>
+            <TextReveal>
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#E5B94C]">
+                05 — STUDIO &amp; CULTURE
+              </span>
+            </TextReveal>
+            <TextReveal delay={0.08}>
+              <h2 className="mt-4 font-serif text-4xl sm:text-6xl leading-[0.98] tracking-[-0.03em] text-white">
+                Strategy-led, creatively fearless, built in Nairobi
+                <span className="text-[#E5B94C]">.</span>
+              </h2>
+            </TextReveal>
             <p className="mt-6 text-base leading-relaxed text-[#CBD5E1]">
               At Destiny Advertising Limited, we don&apos;t separate big-picture
               media intelligence from bold creative execution. Our team blends
@@ -53,7 +58,7 @@ export function CultureSection({ onOpenBrief }: CultureSectionProps) {
               <button
                 type="button"
                 onClick={onOpenBrief}
-                className="inline-flex items-center gap-3 rounded-none bg-[#E5B94C] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#07101E] hover:bg-[#F5D67B] transition-colors"
+                className="inline-flex items-center gap-3 rounded-none bg-[#E5B94C] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#06090F] hover:bg-[#F5D67B] transition-colors"
               >
                 <span>Sit With Our Team</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -66,15 +71,15 @@ export function CultureSection({ onOpenBrief }: CultureSectionProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-6 divide-y divide-white/10 border border-white/10 bg-[#07101E]">
+          <div className="lg:col-span-6 divide-y divide-white/10 border border-white/10 bg-[#06090F]">
             {CULTURE_PILLARS.map((pillar, idx) => (
               <motion.div
                 key={pillar.num}
                 initial={{ opacity: 0, x: 16 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="p-6 sm:p-7 hover:bg-[#0E1B30]/70 transition-colors"
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="p-6 sm:p-7 hover:bg-[#0B101B] transition-colors"
               >
                 <div className="flex items-start gap-5">
                   <span className="font-mono text-sm font-semibold text-[#E5B94C] mt-1">

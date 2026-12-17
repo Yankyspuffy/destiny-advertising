@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { PROCESS_STEPS } from '@/data/content';
+import { TextReveal } from './Reveal';
 
 interface ProcessSectionProps {
   onOpenBrief: () => void;
@@ -16,19 +17,23 @@ export function ProcessSection({ onOpenBrief }: ProcessSectionProps) {
   return (
     <section
       id="process"
-      className="relative bg-[#0E1B30] text-white py-24 sm:py-32 border-y border-white/10"
+      className="relative bg-[#0B101B] text-white py-24 sm:py-36 border-y border-white/10"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-[#E5B94C]">
-              03 — OUR 3-STEP PROCESS
-            </span>
-            <h2 className="mt-4 font-serif text-4xl sm:text-6xl leading-[1.0] tracking-[-0.025em] text-white">
-              From candid conversation to market launch
-              <span className="text-[#E5B94C]">.</span>
-            </h2>
+          <div className="max-w-3xl">
+            <TextReveal>
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#E5B94C]">
+                03 — OUR 3-STEP PROCESS
+              </span>
+            </TextReveal>
+            <TextReveal delay={0.08}>
+              <h2 className="mt-4 font-serif text-4xl sm:text-6xl lg:text-7xl leading-[0.96] tracking-[-0.03em] text-white">
+                From candid conversation to market launch
+                <span className="text-[#E5B94C]">.</span>
+              </h2>
+            </TextReveal>
           </div>
 
           <div className="flex items-center gap-2">
@@ -40,7 +45,7 @@ export function ProcessSection({ onOpenBrief }: ProcessSectionProps) {
                 )
               }
               aria-label="Previous process step"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/15 bg-[#07101E] text-white hover:border-[#E5B94C] hover:text-[#E5B94C] transition-colors"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/15 bg-[#06090F] text-white hover:border-[#E5B94C] hover:text-[#E5B94C] transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -50,7 +55,7 @@ export function ProcessSection({ onOpenBrief }: ProcessSectionProps) {
                 setActiveIndex((prev) => (prev + 1) % PROCESS_STEPS.length)
               }
               aria-label="Next process step"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/15 bg-[#07101E] text-white hover:border-[#E5B94C] hover:text-[#E5B94C] transition-colors"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/15 bg-[#06090F] text-white hover:border-[#E5B94C] hover:text-[#E5B94C] transition-colors"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -82,8 +87,8 @@ export function ProcessSection({ onOpenBrief }: ProcessSectionProps) {
                   onClick={() => setActiveIndex(idx)}
                   className={`group text-left border p-6 transition-all duration-300 ${
                     isActive
-                      ? 'border-[#E5B94C] bg-[#07101E]'
-                      : 'border-white/10 bg-[#07101E]/55 hover:border-white/30'
+                      ? 'border-[#E5B94C] bg-[#06090F]'
+                      : 'border-white/10 bg-[#06090F]/55 hover:border-white/30'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -118,7 +123,7 @@ export function ProcessSection({ onOpenBrief }: ProcessSectionProps) {
         </div>
 
         {/* Active Step Spotlight Panel */}
-        <div className="mt-8 border border-[#E5B94C]/30 bg-[#07101E] p-7 sm:p-10">
+        <div className="mt-8 border border-[#E5B94C]/30 bg-[#06090F] p-7 sm:p-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentStep.number}
@@ -140,7 +145,7 @@ export function ProcessSection({ onOpenBrief }: ProcessSectionProps) {
                   <button
                     type="button"
                     onClick={onOpenBrief}
-                    className="inline-flex items-center gap-3 rounded-none bg-[#E5B94C] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#07101E] hover:bg-[#F5D67B] transition-colors"
+                    className="inline-flex items-center gap-3 rounded-none bg-[#E5B94C] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#06090F] hover:bg-[#F5D67B] transition-colors"
                   >
                     <span>Begin Stage 01: Your Brief</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -148,7 +153,7 @@ export function ProcessSection({ onOpenBrief }: ProcessSectionProps) {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 border border-white/10 bg-[#0E1B30]/75 p-6">
+              <div className="lg:col-span-5 border border-white/10 bg-[#0B101B] p-6">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#94A3B8]">
                   Key Stage Deliverables
                 </p>

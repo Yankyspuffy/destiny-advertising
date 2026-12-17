@@ -5,13 +5,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #07101E;
+    background-color: #06090F;
     color: #ffffff;
   }
 
   ::selection {
     background-color: #E5B94C;
-    color: #07101E;
+    color: #06090F;
   }
 }
 
@@ -21,29 +21,29 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #07101E;
+  background: #06090F;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E2E4A;
+  background: #1B2538;
   border-radius: 9999px;
-  border: 2px solid #07101E;
+  border: 2px solid #06090F;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #E5B94C;
 }
 
-.bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(229, 185, 76, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(229, 185, 76, 0.06) 1px, transparent 1px);
-  background-size: 64px 64px;
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 1.5%); }
+  40% { transform: translate(1.5%, -2%); }
+  60% { transform: translate(-1%, -1.5%); }
+  80% { transform: translate(2%, 1%); }
 }
 
-.bg-architectural-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(10, 22, 40, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 22, 40, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: grainShift 7s steps(8) infinite;
 }

@@ -12,7 +12,7 @@ const instrumentSerif = Instrument_Serif({
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600', '700', '800'],
   variable: '--font-sans',
   display: 'swap',
 });
@@ -49,7 +49,7 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSerif.variable} ${plusJakartaSans.variable}`}
     >
-      <body className="bg-[#07101E] text-white font-sans antialiased overflow-x-hidden">
+      <body className="bg-[#06090F] text-white font-sans antialiased overflow-x-clip">
         {children}
       </body>
     </html>

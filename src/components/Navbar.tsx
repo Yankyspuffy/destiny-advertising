@@ -43,8 +43,8 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
       <header
         className={`fixed top-0 inset-x-0 z-40 h-[72px] border-b border-white/10 transition-colors duration-500 ${
           scrolled
-            ? 'bg-[#07101E]/90 backdrop-blur-xl'
-            : 'bg-[#07101E]/35 backdrop-blur-md'
+            ? 'bg-[#06090F]/92 backdrop-blur-xl'
+            : 'bg-[#06090F]/35 backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6 lg:px-10">

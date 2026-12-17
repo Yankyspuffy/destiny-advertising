@@ -2,45 +2,16 @@
 
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  ArrowUpRight,
-  Compass,
-  Globe,
-  Radio,
-  Signpost,
-  Sparkles,
-  Tv,
-} from 'lucide-react';
-import {
-  BriefChannel,
-  CAPABILITY_TABS,
-  SERVICES,
-  ServicePillar,
-} from '@/data/content';
+import { ArrowUpRight } from 'lucide-react';
+import { BriefChannel, CAPABILITY_TABS, SERVICES } from '@/data/content';
+import { TextReveal } from './Reveal';
 
 interface ServicesSectionProps {
   onOpenBrief: (channels?: BriefChannel[]) => void;
 }
 
-function ServiceIcon({ name }: { name: ServicePillar['iconName'] }) {
-  const cls = 'h-5 w-5 text-[#E5B94C]';
-  switch (name) {
-    case 'tv':
-      return <Tv className={cls} />;
-    case 'radio':
-      return <Radio className={cls} />;
-    case 'globe':
-      return <Globe className={cls} />;
-    case 'signpost':
-      return <Signpost className={cls} />;
-    case 'sparkles':
-      return <Sparkles className={cls} />;
-    case 'compass':
-      return <Compass className={cls} />;
-  }
-}
-
 export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
+  const [hoveredId, setHoveredId] = useState<string | null>(SERVICES[0].id);
   const [activeTabId, setActiveTabId] = useState(CAPABILITY_TABS[0].id);
 
   const activeTab =
@@ -49,89 +20,145 @@ export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="relative bg-[#07101E] text-white py-24 sm:py-32"
+      className="relative bg-[#06090F] text-white py-24 sm:py-36"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between border-b border-white/10 pb-12">
-          <div className="max-w-2xl">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-[#E5B94C]">
-              02 — SERVICES &amp; CAPABILITIES
-            </span>
-            <h2 className="mt-4 font-serif text-4xl sm:text-6xl leading-[1.0] tracking-[-0.025em] text-white">
-              Six core pillars. One synchronized growth engine
-              <span className="text-[#E5B94C]">.</span>
-            </h2>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between border-b border-white/15 pb-12">
+          <div className="max-w-3xl">
+            <TextReveal>
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#E5B94C]">
+                02 — SERVICES &amp; CAPABILITIES
+              </span>
+            </TextReveal>
+            <TextReveal delay={0.08}>
+              <h2 className="mt-4 font-serif text-4xl sm:text-6xl lg:text-7xl leading-[0.96] tracking-[-0.03em] text-white">
+                Six core pillars. One synchronized growth engine
+                <span className="text-[#E5B94C]">.</span>
+              </h2>
+            </TextReveal>
           </div>
-          <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#94A3B8]">
-            Every channel works harder when media buying, experiential activations,
-            creative craft, and post-campaign analytics share one strategic spine.
-          </p>
+          <TextReveal delay={0.14}>
+            <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#94A3B8]">
+              Every channel works harder when media buying, experiential activations,
+              creative craft, and post-campaign analytics share one strategic spine.
+            </p>
+          </TextReveal>
         </div>
 
-        {/* 6 Core Pillars Architectural Grid */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 border border-white/10">
-          {SERVICES.map((pillar, index) => (
-            <motion.div
-              key={pillar.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: index * 0.05 }}
-              className="group relative bg-[#07101E] p-7 sm:p-8 transition-colors duration-300 hover:bg-[#0E1B30] flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <ServiceIcon name={pillar.iconName} />
-                  <span className="font-mono text-[11px] font-medium tracking-[0.22em] text-[#64748B] group-hover:text-[#E5B94C] transition-colors">
-                    {pillar.number}
-                  </span>
-                </div>
+        {/* Pentagram / Instrument-Style Interactive List Rows */}
+        <div className="mt-12 border-b border-white/15">
+          {SERVICES.map((pillar) => {
+            const isExpanded = hoveredId === pillar.id;
+            return (
+              <div
+                key={pillar.id}
+                onMouseEnter={() => setHoveredId(pillar.id)}
+                onClick={() =>
+                  setHoveredId((prev) => (prev === pillar.id ? null : pillar.id))
+                }
+                className={`group cursor-pointer border-t border-white/15 transition-colors duration-300 ${
+                  isExpanded ? 'bg-[#0C121E]' : 'hover:bg-[#0A101A]'
+                }`}
+              >
+                <div className="px-2 sm:px-6 py-7 sm:py-9">
+                  <div className="flex items-center justify-between gap-6">
+                    <div className="flex items-baseline gap-6 sm:gap-12">
+                      <span
+                        className={`font-mono text-xs sm:text-sm font-semibold tracking-[0.2em] transition-colors duration-300 ${
+                          isExpanded ? 'text-[#E5B94C]' : 'text-[#64748B]'
+                        }`}
+                      >
+                        {pillar.number}
+                      </span>
+                      <h3
+                        className={`font-sans font-bold text-2xl sm:text-4xl lg:text-5xl tracking-[-0.025em] transition-colors duration-300 ${
+                          isExpanded ? 'text-[#E5B94C]' : 'text-white'
+                        }`}
+                      >
+                        {pillar.title}
+                      </h3>
+                    </div>
 
-                <h3 className="mt-6 font-serif text-3xl tracking-[-0.015em] text-white">
-                  {pillar.title}
-                </h3>
+                    <div className="flex items-center gap-4">
+                      <span className="hidden md:inline font-mono text-[11px] uppercase tracking-[0.2em] text-[#94A3B8]">
+                        {pillar.highlights[0]}
+                      </span>
+                      <span
+                        className={`inline-flex h-10 w-10 items-center justify-center border transition-all duration-300 ${
+                          isExpanded
+                            ? 'border-[#E5B94C] bg-[#E5B94C] text-[#06090F] rotate-45'
+                            : 'border-white/15 text-white/70'
+                        }`}
+                      >
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
-                  {pillar.description}
-                </p>
+                  {/* Smooth Hover/Tap Expansion */}
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        key="content"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pt-6 sm:pl-[4.75rem] grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+                          <div className="lg:col-span-7">
+                            <p className="text-base sm:text-lg leading-relaxed text-[#E2E8F0]">
+                              {pillar.description}
+                            </p>
+                            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em] text-[#94A3B8]">
+                              {pillar.highlights.map((tag, idx) => (
+                                <React.Fragment key={tag}>
+                                  <span>{tag}</span>
+                                  {idx < pillar.highlights.length - 1 && (
+                                    <span className="text-[#E5B94C]">·</span>
+                                  )}
+                                </React.Fragment>
+                              ))}
+                            </div>
+                          </div>
 
-                <div className="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
-                  {pillar.highlights.map((tag, i) => (
-                    <React.Fragment key={tag}>
-                      <span>{tag}</span>
-                      {i < pillar.highlights.length - 1 && (
-                        <span className="text-white/20">·</span>
-                      )}
-                    </React.Fragment>
-                  ))}
+                          <div className="lg:col-span-5 flex lg:justify-end">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onOpenBrief([pillar.briefChannel]);
+                              }}
+                              className="inline-flex items-center gap-2.5 rounded-none border border-[#E5B94C] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E5B94C] transition-colors hover:bg-[#E5B94C] hover:text-[#06090F]"
+                            >
+                              <span>Include in Brief</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
-
-              <div className="mt-8 pt-4 border-t border-white/10">
-                <button
-                  type="button"
-                  onClick={() => onOpenBrief([pillar.briefChannel])}
-                  className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E5B94C] hover:text-[#F5D67B] transition-colors"
-                >
-                  <span>Include in Brief</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Interactive Capabilities Matrix Tabs */}
-        <div className="mt-24 border border-white/10 bg-[#0E1B30]/50 p-6 sm:p-10">
+        <div className="mt-24 border border-white/15 bg-[#0A101A] p-6 sm:p-10">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E5B94C]">
                 CAPABILITIES MATRIX
               </span>
-              <h3 className="mt-2 font-serif text-3xl sm:text-4xl tracking-[-0.02em] text-white">
-                End-to-end execution across six disciplines
-              </h3>
+              <TextReveal delay={0.05}>
+                <h3 className="mt-2 font-serif text-3xl sm:text-4xl tracking-[-0.02em] text-white">
+                  End-to-end execution across six disciplines
+                </h3>
+              </TextReveal>
             </div>
             <p className="max-w-md text-xs sm:text-sm text-[#94A3B8]">
               Select a discipline below to inspect every specialized capability inside
@@ -191,7 +218,7 @@ export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
                 {activeTab.items.map((item, idx) => (
                   <div
                     key={item.name}
-                    className="border border-white/10 bg-[#07101E] p-5 hover:border-[#E5B94C]/50 transition-colors"
+                    className="border border-white/10 bg-[#06090F] p-5 hover:border-[#E5B94C]/50 transition-colors"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#E5B94C]">

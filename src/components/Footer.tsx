@@ -20,10 +20,10 @@ export function Footer({ onOpenBrief }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#07101E] text-white border-t border-white/10">
+    <footer className="bg-[#06090F] text-white border-t border-white/10">
       <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
         {/* Top CTA Banner */}
-        <div className="border border-white/15 bg-[#0E1B30] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div className="border border-white/15 bg-[#0B101B] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-2xl">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E5B94C]">
               READY WHEN YOU ARE

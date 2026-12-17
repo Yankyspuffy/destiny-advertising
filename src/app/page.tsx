@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import { BriefChannel } from '@/data/content';
 import { Navbar } from '@/components/Navbar';
-import { ScrollDiorama } from '@/components/diorama/ScrollDiorama';
+import { Hero } from '@/components/Hero';
+import { CampaignReel } from '@/components/CampaignReel';
 import { CaseStudies } from '@/components/CaseStudies';
 import { ServicesSection } from '@/components/ServicesSection';
 import { ProcessSection } from '@/components/ProcessSection';
@@ -22,28 +23,31 @@ export default function HomePage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#07101E] text-white">
+    <main className="min-h-screen bg-[#06090F] text-white">
       <Navbar onOpenBrief={() => handleOpenBrief()} />
 
-      {/* Signature 400vh Sticky 3D Scroll Diorama */}
-      <ScrollDiorama onOpenBrief={handleOpenBrief} />
+      {/* Full-Bleed Cinematic Editorial Hero */}
+      <Hero onOpenBrief={handleOpenBrief} />
 
-      {/* Warm Alabaster Editorial Case Studies */}
+      {/* 400vh Sticky Scroll-Driven Campaign Reel */}
+      <CampaignReel onOpenBrief={handleOpenBrief} />
+
+      {/* Warm Alabaster Full-Width Editorial Case Studies */}
       <CaseStudies onOpenBrief={handleOpenBrief} />
 
-      {/* Deep Navy 6 Core Pillars & Capabilities Matrix */}
+      {/* Deep Obsidian Pentagram-Style Services & Capabilities Matrix */}
       <ServicesSection onOpenBrief={handleOpenBrief} />
 
-      {/* Slate Navy 3-Step Process Stepper */}
+      {/* Elevated Obsidian 3-Step Process Stepper */}
       <ProcessSection onOpenBrief={() => handleOpenBrief()} />
 
       {/* Warm Alabaster Insights / Editorial Desk */}
       <InsightsSection onOpenBrief={() => handleOpenBrief()} />
 
-      {/* Slate Navy Culture & Kilimani Studio */}
+      {/* Studio Culture & Kilimani Office */}
       <CultureSection onOpenBrief={() => handleOpenBrief()} />
 
-      {/* Deep Navy Footer & Newsletter */}
+      {/* Deep Obsidian Footer & Newsletter */}
       <Footer onOpenBrief={() => handleOpenBrief()} />
 
       {/* Interactive "Make That Move" Campaign Brief Drawer */}

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { INSIGHTS, InsightArticle } from '@/data/content';
 import { InsightDrawer } from './InsightDrawer';
+import { TextReveal } from './Reveal';
 
 interface InsightsSectionProps {
   onOpenBrief: () => void;
@@ -18,25 +19,31 @@ export function InsightsSection({ onOpenBrief }: InsightsSectionProps) {
   return (
     <section
       id="insights"
-      className="relative bg-[#F7F6F2] text-[#0A1628] py-24 sm:py-32"
+      className="relative bg-[#F7F6F2] text-[#0A1628] py-24 sm:py-36"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between border-b border-[#0A1628]/12 pb-12">
-          <div className="max-w-2xl">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-[#9A7218]">
-              04 — INSIGHTS &amp; EDITORIAL DESK
-            </span>
-            <h2 className="mt-4 font-serif text-4xl sm:text-6xl leading-[1.0] tracking-[-0.025em] text-[#0A1628]">
-              Sharp perspectives on media &amp; growth
-              <span className="text-[#9A7218]">.</span>
-            </h2>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between border-b border-[#0A1628]/15 pb-12">
+          <div className="max-w-3xl">
+            <TextReveal>
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#9A7218]">
+                04 — INSIGHTS &amp; EDITORIAL DESK
+              </span>
+            </TextReveal>
+            <TextReveal delay={0.08}>
+              <h2 className="mt-4 font-serif text-4xl sm:text-6xl lg:text-7xl leading-[0.96] tracking-[-0.03em] text-[#0A1628]">
+                Sharp perspectives on media &amp; growth
+                <span className="text-[#9A7218]">.</span>
+              </h2>
+            </TextReveal>
           </div>
 
-          <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#475569]">
-            Field-tested thinking from our strategy, media buying, and creative
-            teams in Nairobi.
-          </p>
+          <TextReveal delay={0.14}>
+            <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#475569]">
+              Field-tested thinking from our strategy, media buying, and creative
+              teams in Nairobi.
+            </p>
+          </TextReveal>
         </div>
 
         {/* 3 Architectural Article Cards */}
@@ -44,10 +51,10 @@ export function InsightsSection({ onOpenBrief }: InsightsSectionProps) {
           {INSIGHTS.map((article, idx) => (
             <motion.article
               key={article.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => setSelectedArticle(article)}
               role="button"
               tabIndex={0}
@@ -57,7 +64,7 @@ export function InsightsSection({ onOpenBrief }: InsightsSectionProps) {
                   setSelectedArticle(article);
                 }
               }}
-              className="group cursor-pointer rounded-sm border border-[#0A1628]/12 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#0A1628] flex flex-col justify-between"
+              className="group cursor-pointer rounded-none border border-[#0A1628]/15 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#0A1628] flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#64748B]">
