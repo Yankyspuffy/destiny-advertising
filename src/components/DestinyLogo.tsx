@@ -3,64 +3,52 @@
 import React from 'react';
 
 interface DestinyLogoProps {
-  variant?: 'dark' | 'light';
+  variant?: 'light' | 'dark';
   className?: string;
 }
 
-export function DestinyLogo({ variant = 'dark', className = '' }: DestinyLogoProps) {
-  const isLight = variant === 'light';
+export function DestinyLogo({ variant = 'light', className = '' }: DestinyLogoProps) {
+  const isDarkSurface = variant === 'dark';
 
   return (
     <div className={`inline-flex items-center gap-3 select-none ${className}`}>
       <svg
-        width="38"
-        height="38"
-        viewBox="0 0 44 44"
+        width="34"
+        height="34"
+        viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className="shrink-0"
       >
-        <defs>
-          <linearGradient id="destiny-gold-grad" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#F5D67B" />
-            <stop offset="55%" stopColor="#E5B94C" />
-            <stop offset="100%" stopColor="#B88622" />
-          </linearGradient>
-        </defs>
-        {/* Architectural outer frame */}
         <rect
-          x="2"
-          y="2"
-          width="40"
-          height="40"
-          rx="10"
-          fill={isLight ? '#07101E' : '#0E1B30'}
-          stroke="url(#destiny-gold-grad)"
-          strokeWidth="1.4"
+          x="0.5"
+          y="0.5"
+          width="35"
+          height="35"
+          rx="2"
+          fill={isDarkSurface ? '#10203A' : '#0A1628'}
+          stroke="#D4A73C"
+          strokeOpacity="0.6"
         />
-        {/* Left architectural pillar of the D */}
+        {/* Vertical Pillar of the D */}
+        <path d="M10 9H13.8V27H10V9Z" fill="#D4A73C" />
+        {/* Sculpted D Arc */}
         <path
-          d="M13 11.5H17.5V32.5H13V11.5Z"
-          fill="url(#destiny-gold-grad)"
+          d="M15.6 9H18.8C24.2 9 27.6 12.6 27.6 18C27.6 23.4 24.2 27 18.8 27H15.6V23.4H18.5C21.8 23.4 23.8 21.3 23.8 18C23.8 14.7 21.8 12.6 18.5 12.6H15.6V9Z"
+          fill="#D4A73C"
         />
-        {/* Sculpted D arc */}
-        <path
-          d="M19.5 11.5H23.2C29.4 11.5 33.5 15.6 33.5 22C33.5 28.4 29.4 32.5 23.2 32.5H19.5V28.3H22.8C26.7 28.3 29.1 25.8 29.1 22C29.1 18.2 26.7 15.7 22.8 15.7H19.5V11.5Z"
-          fill="url(#destiny-gold-grad)"
-        />
-        {/* Crown accent dot */}
-        <circle cx="15.25" cy="8.2" r="1.35" fill="#F5D67B" />
       </svg>
+
       <div className="flex flex-col leading-none">
         <span
-          className={`text-sm font-semibold tracking-[0.26em] uppercase ${
-            isLight ? 'text-[#0A1628]' : 'text-white'
+          className={`text-sm font-extrabold tracking-[0.22em] uppercase ${
+            isDarkSurface ? 'text-white' : 'text-[#0A1628]'
           }`}
         >
           DESTINY
         </span>
-        <span className="mt-1 text-[9px] font-medium tracking-[0.34em] uppercase text-[#E5B94C]">
+        <span className="mt-1 font-mono text-[9px] font-medium tracking-[0.28em] uppercase text-[#D4A73C]">
           ADVERTISING
         </span>
       </div>

@@ -9,21 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {
-        navy: '#07101E',
-        'slate-navy': '#0E1B30',
-        alabaster: '#F7F6F2',
-        gold: '#E5B94C',
-        champagne: '#F5D67B',
-        ink: '#0A1628',
-        muted: '#94A3B8',
-      },
-      boxShadow: {
-        gold: '0 0 40px -10px rgba(229, 185, 76, 0.35)',
-        'gold-sm': '0 0 20px -6px rgba(229, 185, 76, 0.3)',
+        paper: '#F6F5F0',
+        navy: '#0A1628',
+        'navy-elevated': '#10203A',
+        gold: '#D4A73C',
+        'gold-hover': '#E2BA57',
+        'muted-light': '#525E70',
+        'muted-dark': '#9BA8BC',
       },
     },
   },
