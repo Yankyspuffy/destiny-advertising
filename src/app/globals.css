@@ -4,63 +4,28 @@
 
 @layer base {
   html {
-    background-color: #F6F5F0;
-    color: #0A1628;
+    background-color: #F5F4EF;
+    color: #08111F;
   }
 
   ::selection {
-    background-color: #D4A73C;
-    color: #0A1628;
+    background-color: #C99E38;
+    color: #08111F;
   }
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A1628;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #233758;
-  border: 2px solid #0A1628;
+  background: rgba(148, 160, 178, 0.35);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4A73C;
-}
-
-@keyframes marqueeScroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 36s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-@keyframes broadcastTicker {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-broadcast-ticker {
-  display: flex;
-  width: max-content;
-  animation: broadcastTicker 18s linear infinite;
+  background: #C99E38;
 }

@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { BriefPrefill, INSIGHTS, InsightArticle } from '@/data/content';
+import { INSIGHTS, InsightArticle } from '@/data/content';
 import { InsightDrawer } from './InsightDrawer';
 
 interface InsightsSectionProps {
-  onOpenBrief: (prefill?: BriefPrefill) => void;
+  onOpenBrief: (channels?: string[]) => void;
 }
 
 export function InsightsSection({ onOpenBrief }: InsightsSectionProps) {
@@ -17,50 +17,31 @@ export function InsightsSection({ onOpenBrief }: InsightsSectionProps) {
   return (
     <section
       id="insights"
-      className="bg-[#F6F5F0] text-[#0A1628] py-16 md:py-20"
+      className="py-24 md:py-32"
     >
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#525E70]">
-              04 / INSIGHTS
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[0.96] text-[#0A1628]">
-              Thinking from the strategy desk
-              <span className="text-[#D4A73C]">.</span>
-            </h2>
-          </div>
+      <div className="mx-auto max-w-[1380px] px-6 md:px-12">
+        <h2 className="text-3xl md:text-5xl font-medium tracking-[-0.03em] text-[#08111F]">
+          Insights.
+        </h2>
 
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#525E70]">
-            EDITORIAL ARCHIVE · NAIROBI
-          </span>
-        </div>
-
-        {/* 3 Clean Editorial List Rows */}
-        <div className="border-t border-[#0A1628]/15 mt-8">
+        <div className="border-t border-[#08111F]/12 mt-12">
           {INSIGHTS.map((article) => (
             <button
               key={article.id}
               type="button"
               onClick={() => setSelectedArticle(article)}
-              className="group w-full border-b border-[#0A1628]/15 py-6 md:py-7 px-1 text-left grid grid-cols-1 md:grid-cols-12 gap-4 items-center transition-colors hover:bg-white/70"
+              className="group w-full border-b border-[#08111F]/12 py-7 md:py-9 text-left flex flex-col md:flex-row md:items-baseline justify-between gap-3 md:gap-8"
             >
-              <span className="md:col-span-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[#525E70]">
-                {article.date}
-              </span>
-
-              <span className="md:col-span-7 text-lg sm:text-2xl font-bold tracking-[-0.02em] text-[#0A1628] group-hover:text-[#D4A73C] transition-colors">
+              <span className="text-xl md:text-2xl font-normal tracking-[-0.02em] text-[#08111F] transition-transform duration-300 ease-out group-hover:translate-x-[6px]">
                 {article.title}
               </span>
 
-              <span className="md:col-span-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[#525E70]">
-                {article.tag}
-              </span>
-
-              <span className="md:col-span-1 flex md:justify-end items-center gap-1 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-[#0A1628] group-hover:text-[#D4A73C]">
-                <span>READ</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </span>
+              <div className="flex items-center justify-between md:justify-end gap-6 shrink-0">
+                <span className="text-xs md:text-sm text-[#5E6673]">
+                  {article.meta}
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-[#08111F]/50 group-hover:text-[#08111F] transition-colors" />
+              </div>
             </button>
           ))}
         </div>

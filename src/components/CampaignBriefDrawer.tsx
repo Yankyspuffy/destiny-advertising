@@ -2,27 +2,27 @@
 
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, CheckCircle2, MessageCircle, Send, X } from 'lucide-react';
-import { BRIEF_CHANNELS, BriefPrefill, TIMELINES } from '@/data/content';
+import { ArrowRight, Check, X } from 'lucide-react';
+import { BRIEF_CHANNELS, TIMELINES } from '@/data/content';
 import { useSmoothScroll } from './SmoothScrollProvider';
 
 interface CampaignBriefDrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  prefill?: BriefPrefill;
+  initialChannels?: string[];
 }
 
 export function CampaignBriefDrawer({
   isOpen,
   onClose,
-  prefill,
+  initialChannels = [],
 }: CampaignBriefDrawerProps) {
-  const [brandName, setBrandName] = useState('');
-  const [headline, setHeadline] = useState('');
+  const [organization, setOrganization] = useState('');
+  const [objective, setObjective] = useState('');
   const [selectedChannels, setSelectedChannels] = useState<string[]>([]);
   const [timeline, setTimeline] = useState<string>(TIMELINES[1]);
-  const [contactName, setContactName] = useState('');
-  const [contactInfo, setContactInfo] = useState('');
+  const [name, setName] = useState('');
+  const [contact, setContact] = useState('');
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
   const { setLocked } = useSmoothScroll();
@@ -30,15 +30,13 @@ export function CampaignBriefDrawer({
   useEffect(() => {
     setLocked(isOpen);
     if (isOpen) {
-      setBrandName(prefill?.brandName ?? '');
-      setHeadline(prefill?.headline ?? '');
-      setSelectedChannels(prefill?.channels ?? []);
+      setSelectedChannels(initialChannels);
       setSubmittedRef(null);
     }
     return () => {
       setLocked(false);
     };
-  }, [isOpen, prefill, setLocked]);
+  }, [isOpen, initialChannels, setLocked]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -59,21 +57,19 @@ export function CampaignBriefDrawer({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const refId = `DA-${Math.floor(100000 + Math.random() * 900000)}`;
-    setSubmittedRef(refId);
+    const ref = `DA-${Math.floor(100000 + Math.random() * 900000)}`;
+    setSubmittedRef(ref);
   };
 
-  const whatsappMessage = encodeURIComponent(
-    `Hello Destiny Advertising! I'd like to launch a campaign brief.\n` +
-      `Brand: ${brandName || 'N/A'}\n` +
-      `Headline / Objective: ${headline || 'N/A'}\n` +
+  const whatsappText = encodeURIComponent(
+    `Hello Destiny Advertising,\n` +
+      `Organization: ${organization || 'N/A'}\n` +
+      `Objective: ${objective || 'N/A'}\n` +
       `Channels: ${
-        selectedChannels.length > 0 ? selectedChannels.join(', ') : 'TBD'
+        selectedChannels.length > 0 ? selectedChannels.join(', ') : 'General'
       }\n` +
       `Timeline: ${timeline}\n` +
-      `Contact: ${contactName || 'Prospective Client'}${
-        contactInfo ? ` (${contactInfo})` : ''
-      }`
+      `Name: ${name || 'Prospective Partner'}${contact ? ` (${contact})` : ''}`
   );
 
   return (
@@ -89,151 +85,121 @@ export function CampaignBriefDrawer({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0A1628]/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#08111F]/65 backdrop-blur-sm"
           />
 
           <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 32, stiffness: 300 }}
-            className="relative z-10 h-full w-full max-w-lg overflow-y-auto bg-[#F6F5F0] text-[#0A1628] border-l border-[#0A1628]/15 p-6 sm:p-8 shadow-2xl"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 h-full w-full max-w-lg overflow-y-auto bg-white text-[#08111F] p-8 sm:p-10 shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#0A1628]/14 pb-5">
+            <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#08111F]/10">
               <div>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4A73C]">
-                  CAMPAIGN BRIEF DESK
-                </span>
+                <p className="text-xs text-[#C99E38] font-medium">
+                  Destiny Advertising · Nairobi
+                </p>
                 <h2
                   id="brief-drawer-title"
-                  className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0A1628]"
+                  className="mt-1.5 text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[#08111F]"
                 >
-                  Make that Move<span className="text-[#D4A73C]">.</span>
+                  Start a conversation.
                 </h2>
-                <p className="mt-1 text-xs sm:text-sm text-[#525E70]">
-                  Share your objectives. Our Kilimani team responds within one
-                  business day.
-                </p>
               </div>
 
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close campaign brief drawer"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-[#0A1628]/20 bg-white text-[#0A1628] hover:border-[#0A1628]"
+                className="inline-flex h-10 w-10 items-center justify-center text-[#08111F]/70 hover:text-[#08111F] transition-colors"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
             {submittedRef ? (
-              <div className="mt-8 border border-[#0A1628]/15 bg-white p-7">
-                <div className="inline-flex h-11 w-11 items-center justify-center bg-[#0A1628] text-[#D4A73C]">
-                  <CheckCircle2 className="h-6 w-6" />
-                </div>
-
-                <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4A73C]">
-                  BRIEF LOGGED · REF {submittedRef}
+              <div className="mt-10 space-y-6">
+                <p className="font-mono text-xs text-[#C99E38]">
+                  Reference {submittedRef}
                 </p>
-                <h3 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-[#0A1628]">
-                  Thank you, {contactName || 'Partner'}.
+                <h3 className="text-2xl font-medium tracking-[-0.02em] text-[#08111F]">
+                  Thank you, {name || 'Partner'}.
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#525E70]">
-                  We&apos;ve captured your brief for{' '}
-                  <strong className="text-[#0A1628]">
-                    {brandName || 'your brand'}
-                  </strong>
-                  {selectedChannels.length > 0
-                    ? ` across ${selectedChannels.join(', ')}`
-                    : ''}
-                  . Send it directly via WhatsApp below for immediate priority
-                  scheduling.
+                <p className="text-[15px] leading-relaxed text-[#5E6673]">
+                  We have received your campaign brief for{' '}
+                  <span className="text-[#08111F] font-medium">
+                    {organization || 'your organization'}
+                  </span>
+                  . Our Kilimani strategy desk will reach out shortly, or you can
+                  continue directly via WhatsApp below.
                 </p>
 
-                <div className="mt-6 space-y-2 border-t border-[#0A1628]/12 pt-4 font-mono text-xs text-[#525E70]">
-                  <div className="flex justify-between gap-4">
-                    <span>BRAND:</span>
-                    <span className="text-[#0A1628] font-semibold">
-                      {brandName || '—'}
-                    </span>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <span>TIMELINE:</span>
-                    <span className="text-[#0A1628] font-semibold">
-                      {timeline}
-                    </span>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <span>CONTACT:</span>
-                    <span className="text-[#0A1628] font-semibold">
-                      {contactInfo}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-7 flex flex-col gap-3">
+                <div className="pt-4 flex flex-col gap-3">
                   <a
-                    href={`https://wa.me/254700029360?text=${whatsappMessage}`}
+                    href={`https://wa.me/254700029360?text=${whatsappText}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-none bg-[#0A1628] hover:bg-[#D4A73C] hover:text-[#0A1628] px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors"
+                    className="inline-flex items-center justify-center gap-2 bg-[#08111F] text-[#F5F4EF] hover:bg-[#C99E38] hover:text-[#08111F] px-6 py-3.5 text-sm font-medium transition-colors"
                   >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>SEND BRIEF VIA WHATSAPP</span>
+                    <span>Send via WhatsApp</span>
+                    <ArrowRight className="h-4 w-4" />
                   </a>
+
                   <button
                     type="button"
                     onClick={onClose}
-                    className="inline-flex w-full items-center justify-center rounded-none border border-[#0A1628]/20 bg-[#F6F5F0] px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0A1628] hover:border-[#0A1628]"
+                    className="inline-flex items-center justify-center border border-[#08111F]/20 px-6 py-3 text-sm font-medium text-[#08111F] hover:border-[#08111F] transition-colors"
                   >
-                    RETURN TO SITE
+                    Return to site
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+              <form onSubmit={handleSubmit} className="mt-8 space-y-6">
                 <div>
                   <label
-                    htmlFor="brief-brand-name"
-                    className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#525E70]"
+                    htmlFor="brief-org"
+                    className="block text-xs text-[#5E6673] mb-2"
                   >
-                    Brand / Organization Name *
+                    Brand / Organization *
                   </label>
                   <input
-                    id="brief-brand-name"
+                    id="brief-org"
                     type="text"
                     required
-                    value={brandName}
-                    onChange={(e) => setBrandName(e.target.value)}
-                    placeholder="e.g. iPulse24 / Apollo Agriculture"
-                    className="mt-1.5 w-full rounded-none border border-[#0A1628]/20 bg-white px-3.5 py-2.5 text-sm font-medium text-[#0A1628] placeholder:text-[#525E70]/60 focus:border-[#0A1628] focus:outline-none"
+                    value={organization}
+                    onChange={(e) => setOrganization(e.target.value)}
+                    placeholder="Your company or organization"
+                    className="w-full border border-[#08111F]/18 bg-[#F5F4EF]/40 px-4 py-3 text-sm text-[#08111F] placeholder:text-[#5E6673]/60 focus:border-[#08111F] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
-                    htmlFor="brief-headline"
-                    className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#525E70]"
+                    htmlFor="brief-objective"
+                    className="block text-xs text-[#5E6673] mb-2"
                   >
-                    Campaign Headline / Objective *
+                    Campaign Objective *
                   </label>
                   <textarea
-                    id="brief-headline"
-                    rows={2}
+                    id="brief-objective"
+                    rows={3}
                     required
-                    value={headline}
-                    onChange={(e) => setHeadline(e.target.value)}
-                    placeholder="What do you want to accomplish across Kenya?"
-                    className="mt-1.5 w-full rounded-none border border-[#0A1628]/20 bg-white px-3.5 py-2.5 text-sm text-[#0A1628] placeholder:text-[#525E70]/60 focus:border-[#0A1628] focus:outline-none"
+                    value={objective}
+                    onChange={(e) => setObjective(e.target.value)}
+                    placeholder="Tell us what you want to accomplish"
+                    className="w-full border border-[#08111F]/18 bg-[#F5F4EF]/40 px-4 py-3 text-sm text-[#08111F] placeholder:text-[#5E6673]/60 focus:border-[#08111F] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#525E70]">
-                    Select Channels
+                  <span className="block text-xs text-[#5E6673] mb-2.5">
+                    Channels
                   </span>
-                  <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {BRIEF_CHANNELS.map((channel) => {
                       const active = selectedChannels.includes(channel);
                       return (
@@ -241,16 +207,14 @@ export function CampaignBriefDrawer({
                           key={channel}
                           type="button"
                           onClick={() => toggleChannel(channel)}
-                          className={`flex items-center justify-between gap-2 rounded-none border px-3 py-2.5 text-left text-xs font-semibold transition-colors ${
+                          className={`flex items-center justify-between gap-2 border px-3.5 py-2.5 text-left text-xs font-medium transition-colors ${
                             active
-                              ? 'border-[#0A1628] bg-[#0A1628] text-white'
-                              : 'border-[#0A1628]/18 bg-white text-[#0A1628] hover:border-[#0A1628]'
+                              ? 'border-[#08111F] bg-[#08111F] text-[#F5F4EF]'
+                              : 'border-[#08111F]/15 bg-white text-[#08111F] hover:border-[#08111F]'
                           }`}
                         >
                           <span className="truncate">{channel}</span>
-                          {active && (
-                            <Check className="h-3.5 w-3.5 shrink-0 text-[#D4A73C]" />
-                          )}
+                          {active && <Check className="h-3.5 w-3.5 shrink-0 text-[#C99E38]" />}
                         </button>
                       );
                     })}
@@ -258,10 +222,10 @@ export function CampaignBriefDrawer({
                 </div>
 
                 <div>
-                  <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#525E70]">
-                    Target Launch Timeline
+                  <span className="block text-xs text-[#5E6673] mb-2.5">
+                    Target Timeline
                   </span>
-                  <div className="mt-2 grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     {TIMELINES.map((option) => {
                       const active = timeline === option;
                       return (
@@ -269,10 +233,10 @@ export function CampaignBriefDrawer({
                           key={option}
                           type="button"
                           onClick={() => setTimeline(option)}
-                          className={`rounded-none border px-2.5 py-2.5 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors ${
+                          className={`border px-2.5 py-2.5 text-center text-xs font-medium transition-colors ${
                             active
-                              ? 'border-[#0A1628] bg-[#0A1628] text-[#D4A73C]'
-                              : 'border-[#0A1628]/18 bg-white text-[#0A1628] hover:border-[#0A1628]'
+                              ? 'border-[#08111F] bg-[#08111F] text-[#F5F4EF]'
+                              : 'border-[#08111F]/15 bg-white text-[#08111F] hover:border-[#08111F]'
                           }`}
                         >
                           {option}
@@ -282,60 +246,59 @@ export function CampaignBriefDrawer({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
-                      htmlFor="brief-contact-name"
-                      className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#525E70]"
+                      htmlFor="brief-name"
+                      className="block text-xs text-[#5E6673] mb-2"
                     >
-                      Your Name *
+                      Name *
                     </label>
                     <input
-                      id="brief-contact-name"
+                      id="brief-name"
                       type="text"
                       required
-                      value={contactName}
-                      onChange={(e) => setContactName(e.target.value)}
-                      placeholder="Amina Wanjiku"
-                      className="mt-1.5 w-full rounded-none border border-[#0A1628]/20 bg-white px-3.5 py-2.5 text-sm text-[#0A1628] placeholder:text-[#525E70]/60 focus:border-[#0A1628] focus:outline-none"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name"
+                      className="w-full border border-[#08111F]/18 bg-[#F5F4EF]/40 px-4 py-3 text-sm text-[#08111F] placeholder:text-[#5E6673]/60 focus:border-[#08111F] focus:outline-none"
                     />
                   </div>
                   <div>
                     <label
-                      htmlFor="brief-contact-info"
-                      className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#525E70]"
+                      htmlFor="brief-contact"
+                      className="block text-xs text-[#5E6673] mb-2"
                     >
-                      Work Email or Phone *
+                      Email / Phone *
                     </label>
                     <input
-                      id="brief-contact-info"
+                      id="brief-contact"
                       type="text"
                       required
-                      value={contactInfo}
-                      onChange={(e) => setContactInfo(e.target.value)}
-                      placeholder="amina@brand.co.ke"
-                      className="mt-1.5 w-full rounded-none border border-[#0A1628]/20 bg-white px-3.5 py-2.5 text-sm text-[#0A1628] placeholder:text-[#525E70]/60 focus:border-[#0A1628] focus:outline-none"
+                      value={contact}
+                      onChange={(e) => setContact(e.target.value)}
+                      placeholder="you@company.co.ke"
+                      className="w-full border border-[#08111F]/18 bg-[#F5F4EF]/40 px-4 py-3 text-sm text-[#08111F] placeholder:text-[#5E6673]/60 focus:border-[#08111F] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                <div className="pt-2 space-y-2.5">
+                <div className="pt-2 flex flex-col gap-3">
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-none bg-[#0A1628] hover:bg-[#D4A73C] hover:text-[#0A1628] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#08111F] text-[#F5F4EF] hover:bg-[#C99E38] hover:text-[#08111F] px-6 py-3.5 text-sm font-medium transition-colors"
                   >
-                    <Send className="h-3.5 w-3.5" />
-                    <span>SUBMIT CAMPAIGN BRIEF</span>
+                    <span>Submit brief</span>
+                    <ArrowRight className="h-4 w-4" />
                   </button>
 
                   <a
-                    href={`https://wa.me/254700029360?text=${whatsappMessage}`}
+                    href={`https://wa.me/254700029360?text=${whatsappText}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-none border border-[#0A1628]/20 bg-white hover:border-[#0A1628] px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0A1628] transition-colors"
+                    className="w-full inline-flex items-center justify-center border border-[#08111F]/18 px-6 py-3 text-xs font-medium text-[#08111F] hover:border-[#08111F] transition-colors"
                   >
-                    <MessageCircle className="h-4 w-4 text-emerald-600" />
-                    <span>WHATSAPP DIRECT (+254 700 029 360)</span>
+                    WhatsApp direct (+254 700 029 360)
                   </a>
                 </div>
               </form>

@@ -1,21 +1,22 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, MapPin, X } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
 import { CaseStudy } from '@/data/content';
 import { useSmoothScroll } from './SmoothScrollProvider';
 
 interface CaseStudyModalProps {
   study: CaseStudy | null;
   onClose: () => void;
-  onBuildSimilar: (channels: string[]) => void;
+  onStartSimilar: (channels: string[]) => void;
 }
 
 export function CaseStudyModal({
   study,
   onClose,
-  onBuildSimilar,
+  onStartSimilar,
 }: CaseStudyModalProps) {
   const { setLocked } = useSmoothScroll();
 
@@ -45,117 +46,74 @@ export function CaseStudyModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0A1628]/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#08111F]/70 backdrop-blur-sm"
           />
 
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 32, stiffness: 300 }}
-            className="relative z-10 h-full w-full max-w-2xl overflow-y-auto bg-[#0A1628] text-white border-l border-white/12 p-6 sm:p-10 shadow-2xl"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 h-full w-full max-w-xl overflow-y-auto bg-[#F5F4EF] text-[#08111F] p-8 sm:p-12 shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/12 pb-6">
+            <div className="flex items-start justify-between gap-4 pb-8 border-b border-[#08111F]/10">
               <div>
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#D4A73C]">
-                  {study.ribbon}
-                </span>
+                <p className="text-xs text-[#5E6673]">{study.region}</p>
                 <h3
                   id="case-study-modal-title"
-                  className="mt-2 text-3xl sm:text-5xl font-bold tracking-[-0.035em] text-white"
+                  className="mt-2 text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#08111F]"
                 >
                   {study.client}
                 </h3>
-                <div className="mt-3 flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#9BA8BC]">
-                  <span>{study.sector}</span>
-                  <span>·</span>
-                  <span className="inline-flex items-center gap-1 text-white">
-                    <MapPin className="h-3.5 w-3.5 text-[#D4A73C]" />
-                    {study.region}
-                  </span>
-                </div>
               </div>
 
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close case study details"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-white/15 bg-[#10203A] text-white hover:border-[#D4A73C] hover:text-[#D4A73C] transition-colors"
+                aria-label="Close case study"
+                className="inline-flex h-10 w-10 items-center justify-center text-[#08111F]/70 hover:text-[#08111F] transition-colors"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4A73C]">
-              {study.categories.join(' · ')}
+            <div className="mt-8 relative aspect-[16/10] w-full overflow-hidden bg-[#08111F]">
+              <Image
+                src={study.imageUrl}
+                alt={study.imageAlt}
+                fill
+                sizes="(max-width: 768px) 100vw, 576px"
+                className="object-cover object-center"
+              />
             </div>
 
-            <p className="mt-5 text-base leading-relaxed text-[#E2E8F0]">
+            <p className="mt-8 text-xs font-mono uppercase tracking-[0.12em] text-[#C99E38]">
+              {study.disciplines}
+            </p>
+
+            <p className="mt-4 text-base sm:text-lg leading-[1.7] text-[#08111F]">
               {study.summary}
             </p>
 
-            {/* Outcomes Strip */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-px bg-white/12 border border-white/12">
-              {study.outcomes.map((outcome) => (
-                <div key={outcome.metric} className="bg-[#10203A] p-4">
-                  <p className="font-bold text-xl text-[#D4A73C]">
-                    {outcome.metric}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#9BA8BC]">
-                    {outcome.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Challenge & Strategic Move */}
-            <div className="mt-8 space-y-6">
-              <div className="border-l-2 border-[#D4A73C] pl-5 py-1">
-                <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D4A73C]">
-                  CHALLENGE
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
-                  {study.challenge}
-                </p>
-              </div>
-
-              <div className="border-l-2 border-white/25 pl-5 py-1">
-                <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D4A73C]">
-                  STRATEGIC MOVE
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
-                  {study.approach}
-                </p>
-              </div>
-            </div>
-
-            {/* Channels Deployed */}
-            <div className="mt-8">
-              <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9BA8BC]">
-                CHANNELS DEPLOYED
-              </h4>
-              <ul className="mt-4 space-y-3">
-                {study.deliverables.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-[#E2E8F0]">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D4A73C] mt-0.5" />
-                    <span>{item}</span>
-                  </li>
+            <div className="mt-10 pt-8 border-t border-[#08111F]/10">
+              <p className="text-xs text-[#5E6673] mb-3">Channels deployed</p>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[#08111F]">
+                {study.channels.map((channel) => (
+                  <span key={channel}>{channel}</span>
                 ))}
-              </ul>
+              </div>
             </div>
 
-            <div className="mt-10 pt-6 border-t border-white/12 flex flex-wrap items-center justify-between gap-4">
-              <span className="font-mono text-xs text-[#9BA8BC]">
-                Deploy a similar channel architecture
-              </span>
+            <div className="mt-12 pt-8 border-t border-[#08111F]/10">
               <button
                 type="button"
-                onClick={() => onBuildSimilar(study.briefChannels)}
-                className="inline-flex items-center gap-2 rounded-none bg-[#D4A73C] hover:bg-[#E2BA57] px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0A1628] transition-colors"
+                onClick={() => onStartSimilar(study.channels)}
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#08111F] border-b border-[#08111F]/35 pb-1 hover:border-[#08111F] transition-colors"
               >
-                <span>BUILD A SIMILAR CAMPAIGN</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <span>Start a similar brief</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </motion.div>

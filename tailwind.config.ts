@@ -10,16 +10,15 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {
-        paper: '#F6F5F0',
-        navy: '#0A1628',
-        'navy-elevated': '#10203A',
-        gold: '#D4A73C',
-        'gold-hover': '#E2BA57',
-        'muted-light': '#525E70',
-        'muted-dark': '#9BA8BC',
+        alabaster: '#F5F4EF',
+        navy: '#08111F',
+        gold: '#C99E38',
+        'muted-light': '#5E6673',
+        'muted-dark': '#94A0B2',
       },
     },
   },

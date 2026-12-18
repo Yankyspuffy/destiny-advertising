@@ -7,36 +7,22 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="bg-[#F6F5F0] text-[#0A1628] py-16 md:py-20"
+      className="py-24 md:py-32"
     >
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <div className="max-w-3xl">
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#525E70]">
-            03 / HOW WE MOVE
-          </span>
-          <h2 className="mt-3 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] leading-[0.96] text-[#0A1628]">
-            From raw brief to national execution
-            <span className="text-[#D4A73C]">.</span>
-          </h2>
-        </div>
+      <div className="mx-auto max-w-[1380px] px-6 md:px-12">
+        <h2 className="text-3xl md:text-5xl font-medium tracking-[-0.03em] text-[#08111F]">
+          How we work.
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[#0A1628]/15 divide-y md:divide-y-0 md:divide-x divide-[#0A1628]/15 mt-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16 mt-16">
           {PROCESS_STEPS.map((step) => (
-            <div
-              key={step.number}
-              className="hover:bg-white transition-colors p-8 md:p-10 flex flex-col justify-between"
-            >
-              <div>
-                <span className="font-mono text-4xl md:text-5xl font-semibold tracking-[-0.04em] text-[#D4A73C]">
-                  {step.number}
-                </span>
-                <h3 className="mt-6 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0A1628]">
-                  {step.number} / {step.title}
-                </h3>
-                <p className="mt-4 text-base leading-relaxed text-[#525E70]">
-                  {step.description}
-                </p>
-              </div>
+            <div key={step.number}>
+              <p className="font-mono text-xs text-[#C99E38] tracking-[0.06em]">
+                {step.number} — {step.title}
+              </p>
+              <p className="mt-5 text-[15px] md:text-[17px] leading-[1.65] text-[#5E6673]">
+                {step.description}
+              </p>
             </div>
           ))}
         </div>

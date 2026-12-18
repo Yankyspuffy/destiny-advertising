@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
-import { BriefPrefill } from '@/data/content';
+import React, { useRef, useState } from 'react';
+import { useInView } from 'framer-motion';
 import { Navbar } from './Navbar';
-import { CampaignSimulatorHero } from './CampaignSimulatorHero';
-import { ServiceTicker } from './ServiceTicker';
+import { EditorialHero } from './EditorialHero';
 import { CaseStudies } from './CaseStudies';
 import { ServicesSection } from './ServicesSection';
 import { ProcessSection } from './ProcessSection';
@@ -15,40 +14,50 @@ import { CampaignBriefDrawer } from './CampaignBriefDrawer';
 
 export function DestinyPageClient() {
   const [briefOpen, setBriefOpen] = useState(false);
-  const [briefPrefill, setBriefPrefill] = useState<BriefPrefill | undefined>(
-    undefined
-  );
+  const [initialChannels, setInitialChannels] = useState<string[]>([]);
 
-  const handleOpenBrief = (prefill?: BriefPrefill) => {
-    setBriefPrefill(prefill);
+  const darkZoneRef = useRef<HTMLDivElement>(null);
+  const isDarkCanvas = useInView(darkZoneRef, {
+    margin: '-25% 0px -25% 0px',
+  });
+
+  const handleOpenBrief = (channels?: string[]) => {
+    setInitialChannels(channels ?? []);
     setBriefOpen(true);
   };
 
   return (
-    <main className="min-h-screen bg-[#F6F5F0] text-[#0A1628]">
-      <Navbar onOpenBrief={() => handleOpenBrief()} />
+    <div
+      className={`min-h-screen transition-colors duration-700 ease-out ${
+        isDarkCanvas
+          ? 'bg-[#08111F] text-[#F5F4EF]'
+          : 'bg-[#F5F4EF] text-[#08111F]'
+      }`}
+    >
+      <Navbar isDark={isDarkCanvas} onOpenBrief={() => handleOpenBrief()} />
 
-      <CampaignSimulatorHero onLaunchBrief={handleOpenBrief} />
+      <main>
+        <EditorialHero onOpenBrief={() => handleOpenBrief()} />
 
-      <ServiceTicker />
+        {/* Dark Cinema Canvas Zone: Selected Work + Capabilities */}
+        <div ref={darkZoneRef}>
+          <CaseStudies onOpenBrief={handleOpenBrief} />
+          <ServicesSection onOpenBrief={handleOpenBrief} />
+        </div>
 
-      <CaseStudies onOpenBrief={handleOpenBrief} />
-
-      <ServicesSection onOpenBrief={handleOpenBrief} />
-
-      <ProcessSection />
-
-      <CultureSection />
-
-      <InsightsSection onOpenBrief={handleOpenBrief} />
+        {/* Returns smoothly to Warm Alabaster Canvas */}
+        <ProcessSection />
+        <CultureSection />
+        <InsightsSection onOpenBrief={handleOpenBrief} />
+      </main>
 
       <Footer onOpenBrief={() => handleOpenBrief()} />
 
       <CampaignBriefDrawer
         isOpen={briefOpen}
         onClose={() => setBriefOpen(false)}
-        prefill={briefPrefill}
+        initialChannels={initialChannels}
       />
-    </main>
+    </div>
   );
 }

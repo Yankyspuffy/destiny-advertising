@@ -2,12 +2,11 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
-import { BriefPrefill, CASE_STUDIES, CaseStudy } from '@/data/content';
+import { CASE_STUDIES, CaseStudy } from '@/data/content';
 import { CaseStudyModal } from './CaseStudyModal';
 
 interface CaseStudiesProps {
-  onOpenBrief: (prefill?: BriefPrefill) => void;
+  onOpenBrief: (channels?: string[]) => void;
 }
 
 export function CaseStudies({ onOpenBrief }: CaseStudiesProps) {
@@ -16,34 +15,29 @@ export function CaseStudies({ onOpenBrief }: CaseStudiesProps) {
   return (
     <section
       id="work"
-      className="bg-[#F6F5F0] text-[#0A1628] py-16 md:py-22"
+      className="py-24 md:py-36"
     >
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        {/* 12-Col Swiss Header Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 border-b border-[#0A1628]/14">
+      <div className="mx-auto max-w-[1380px] px-6 md:px-12">
+        {/* Minimal Editorial Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#525E70]">
-              01 / SELECTED WORK
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] leading-[0.96] text-[#0A1628]">
-              Campaigns built for recall &amp; scale
-              <span className="text-[#D4A73C]">.</span>
+            <h2 className="text-3xl md:text-5xl font-medium tracking-[-0.03em] text-[#F5F4EF]">
+              Selected work.
             </h2>
           </div>
 
           <div className="lg:col-span-5">
-            <p className="text-base leading-relaxed text-[#525E70]">
-              We work to inspire them and produce work that is bold, memorable and
-              relevant. Work that elevates the brand experience and gets our
-              clients talked about.
+            <p className="text-[15px] md:text-[17px] leading-[1.6] text-[#94A0B2]">
+              Work that elevates the brand experience and gets our clients talked
+              about.
             </p>
           </div>
         </div>
 
-        {/* Asymmetric 2-Column Editorial Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-10 items-stretch">
-          {CASE_STUDIES.map((study, idx) => {
-            const isLead = idx === 0;
+        {/* Museum-Grade Asymmetric 2-Column Gallery (All 6 Real Clients) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-20 md:gap-y-28 mt-16 md:mt-24">
+          {CASE_STUDIES.map((study, index) => {
+            const isStaggered = index % 2 === 1;
             return (
               <article
                 key={study.id}
@@ -56,57 +50,29 @@ export function CaseStudies({ onOpenBrief }: CaseStudiesProps) {
                     setSelectedStudy(study);
                   }
                 }}
-                className={`group cursor-pointer border border-[#0A1628]/14 bg-white flex flex-col justify-between transition-colors hover:border-[#0A1628] ${
-                  isLead ? 'lg:col-span-7' : 'lg:col-span-5'
+                className={`group cursor-pointer ${
+                  isStaggered ? 'md:mt-24' : ''
                 }`}
               >
-                <div>
-                  {/* High-Contrast Photography Frame */}
-                  <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-[#0A1628]">
-                    <Image
-                      src={study.imageUrl}
-                      alt={study.imageAlt}
-                      fill
-                      className="object-cover object-center contrast-110 group-hover:scale-[1.03] transition-transform duration-700"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#0A1628]/85 via-[#0A1628]/25 to-transparent"
-                    />
-
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] uppercase text-white/90">
-                      <span>CASE 0{idx + 1}</span>
-                      <span className="text-[#D4A73C]">{study.region}</span>
-                    </div>
-
-                    {/* Bottom Metric Ribbon */}
-                    <div className="absolute bottom-0 inset-x-0 px-5 py-3 bg-[#0A1628]/80 border-t border-white/15 flex items-center justify-between gap-4">
-                      <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#D4A73C]">
-                        {study.ribbon}
-                      </span>
-                      <ArrowUpRight className="h-4 w-4 text-white shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </div>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="p-6 md:p-8">
-                    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#525E70]">
-                      {study.categories.join(' · ')}
-                    </p>
-
-                    <h3 className="mt-2.5 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0A1628] group-hover:text-[#D4A73C] transition-colors">
-                      {study.client}
-                    </h3>
-
-                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#525E70]">
-                      {study.summary}
-                    </p>
-                  </div>
+                {/* 1. Edge-to-Edge Photograph (Zero Overlaid Text or Pills) */}
+                <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#0E1A2D]">
+                  <Image
+                    src={study.imageUrl}
+                    alt={study.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-center brightness-[0.9] contrast-[1.04] group-hover:scale-[1.04] transition-transform duration-700 ease-out"
+                  />
                 </div>
 
-                <div className="px-6 md:px-8 pb-6 pt-4 border-t border-[#0A1628]/10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-[#0A1628]">
-                  <span>OPEN CASE STUDY</span>
-                  <span className="text-[#D4A73C]">↗</span>
+                {/* 2 & 3. Client Name + Muted Discipline Line */}
+                <div className="pt-5 flex items-baseline justify-between gap-4">
+                  <h3 className="text-xl md:text-2xl font-medium tracking-[-0.02em] text-[#F5F4EF] group-hover:text-[#C99E38] transition-colors duration-300">
+                    {study.client}
+                  </h3>
+                  <span className="text-xs md:text-sm text-[#94A0B2] text-right">
+                    {study.disciplines}
+                  </span>
                 </div>
               </article>
             );
@@ -117,13 +83,9 @@ export function CaseStudies({ onOpenBrief }: CaseStudiesProps) {
       <CaseStudyModal
         study={selectedStudy}
         onClose={() => setSelectedStudy(null)}
-        onBuildSimilar={(channels) => {
-          const current = selectedStudy;
+        onStartSimilar={(channels) => {
           setSelectedStudy(null);
-          onOpenBrief({
-            brandName: current ? `${current.client} Benchmark` : undefined,
-            channels,
-          });
+          onOpenBrief(channels);
         }}
       />
     </section>
