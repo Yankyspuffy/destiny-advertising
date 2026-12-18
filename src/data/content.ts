@@ -15,6 +15,8 @@ export interface ServicePillar {
   title: string;
   description: string;
   channelName: string;
+  previewImage: string;
+  previewAlt: string;
 }
 
 export interface CapabilityColumn {
@@ -131,6 +133,9 @@ export const SERVICES: ServicePillar[] = [
     description:
       'From media planning and buying to ROI analysis, we manage end-to-end TV campaigns. Our strength lies in strategic implementation, optimized placement, and delivering value through negotiation and measurement.',
     channelName: 'TV Advertising',
+    previewImage:
+      'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80',
+    previewAlt: 'Broadcast television production studio',
   },
   {
     id: 'radio',
@@ -139,6 +144,9 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We plan and execute targeted radio campaigns across channels—backed by data, strong media relationships, and performance tracking. Expect smart strategy, efficient buying, and transparent billing.',
     channelName: 'Radio Advertising',
+    previewImage:
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+    previewAlt: 'Nationwide Kenyan radio audience reach',
   },
   {
     id: 'digital',
@@ -147,6 +155,9 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We blend social media, SEM, and display ads with creative content and analytics. From strategy to conversion, we drive results across the digital ecosystem—measuring everything that matters.',
     channelName: 'Digital Marketing',
+    previewImage:
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+    previewAlt: 'Digital campaign performance analytics',
   },
   {
     id: 'ooh',
@@ -155,6 +166,9 @@ export const SERVICES: ServicePillar[] = [
     description:
       "Whether it's billboards, roadshows, or branded experiences, we bring outdoor campaigns to life. We combine creative execution with smart location strategy and post-campaign impact tracking.",
     channelName: 'Out of Home & On Ground',
+    previewImage:
+      'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=80',
+    previewAlt: 'Illuminated metropolitan corridors and outdoor media',
   },
   {
     id: 'branding',
@@ -163,6 +177,9 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We develop brands through compelling visuals, immersive events, and consistent touchpoints. From collateral design to on-ground experiences—we make your brand unforgettable.',
     channelName: 'Branding',
+    previewImage:
+      'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=80',
+    previewAlt: 'Editorial brand identity and visual systems',
   },
   {
     id: 'consultancy',
@@ -171,6 +188,9 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We partner with brands to align goals with execution—from market entry strategies to capacity building and digital transformation. Our insights turn ambition into action.',
     channelName: 'Consultancy',
+    previewImage:
+      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
+    previewAlt: 'Executive brand and market entry consultancy',
   },
 ];
 

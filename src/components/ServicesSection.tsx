@@ -1,9 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import Image from 'next/image';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useSpring,
+} from 'framer-motion';
 import { ArrowRight, Minus, Plus } from 'lucide-react';
-import { CAPABILITY_COLUMNS, SERVICES } from '@/data/content';
+import { CAPABILITY_COLUMNS, SERVICES, ServicePillar } from '@/data/content';
 
 interface ServicesSectionProps {
   onOpenBrief: (channels?: string[]) => void;
@@ -11,7 +17,23 @@ interface ServicesSectionProps {
 
 export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [hoveredService, setHoveredService] = useState<ServicePillar | null>(
+    null
+  );
   const [indexOpen, setIndexOpen] = useState(false);
+
+  const listRef = useRef<HTMLDivElement>(null);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const previewX = useSpring(rawX, { stiffness: 240, damping: 26 });
+  const previewY = useSpring(rawY, { stiffness: 240, damping: 26 });
+
+  const handleListMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = listRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    rawX.set(e.clientX - rect.left);
+    rawY.set(e.clientY - rect.top);
+  };
 
   return (
     <section
@@ -34,14 +56,48 @@ export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
           </div>
         </div>
 
-        {/* 6 Clean Accordion Rows */}
-        <div className="mt-16 border-t border-white/10">
+        {/* 6 Clean Accordion Rows with Cursor-Following Hover Thumbnail */}
+        <div
+          ref={listRef}
+          onMouseMove={handleListMouseMove}
+          onMouseLeave={() => setHoveredService(null)}
+          className="relative mt-16 border-t border-white/10"
+        >
+          {/* Floating Softly Tilted Editorial Preview (Desktop Hover Only) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden lg:block absolute inset-0 z-20 overflow-visible"
+          >
+            <AnimatePresence>
+              {hoveredService && (
+                <motion.div
+                  key={hoveredService.id}
+                  style={{ x: previewX, y: previewY }}
+                  initial={{ opacity: 0, scale: 0.88, rotate: -6 }}
+                  animate={{ opacity: 1, scale: 1, rotate: -3 }}
+                  exit={{ opacity: 0, scale: 0.9, rotate: -5 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-none absolute -top-[85px] left-10 h-[170px] w-[260px] overflow-hidden bg-[#0E1A2D] shadow-2xl border border-white/15"
+                >
+                  <Image
+                    src={hoveredService.previewImage}
+                    alt={hoveredService.previewAlt}
+                    fill
+                    sizes="260px"
+                    className="object-cover brightness-[0.88] contrast-[1.06]"
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
           {SERVICES.map((service) => {
             const isOpen = openId === service.id;
             return (
               <div
                 key={service.id}
-                className="border-b border-white/10"
+                onMouseEnter={() => setHoveredService(service)}
+                className="relative z-10 border-b border-white/10"
               >
                 <button
                   type="button"

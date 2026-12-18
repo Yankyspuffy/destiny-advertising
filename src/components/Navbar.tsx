@@ -2,8 +2,14 @@
 
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from 'framer-motion';
 import { DestinyLogo } from './DestinyLogo';
+import { Magnetic } from './Magnetic';
 import { useSmoothScroll } from './SmoothScrollProvider';
 
 interface NavbarProps {
@@ -20,20 +26,31 @@ const NAV_LINKS = [
 
 export function Navbar({ isDark = false, onOpenBrief }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const { scrollY } = useScroll();
   const { scrollTo, setLocked } = useSmoothScroll();
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setScrolled(latest > 24);
+
+    if (mobileOpen || latest < 120) {
+      setHidden(false);
+      return;
+    }
+
+    if (latest > prev + 4) {
+      setHidden(true);
+    } else if (latest < prev - 4) {
+      setHidden(false);
+    }
+  });
 
   useEffect(() => {
     setLocked(mobileOpen);
+    if (mobileOpen) setHidden(false);
     return () => setLocked(false);
   }, [mobileOpen, setLocked]);
 
@@ -44,7 +61,9 @@ export function Navbar({ isDark = false, onOpenBrief }: NavbarProps) {
 
   return (
     <>
-      <header
+      <motion.header
+        animate={{ y: hidden ? '-100%' : '0%' }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 inset-x-0 z-40 h-20 transition-colors duration-500 ${
           scrolled
             ? isDark
@@ -85,18 +104,20 @@ export function Navbar({ isDark = false, onOpenBrief }: NavbarProps) {
               ))}
             </nav>
 
-            <button
-              type="button"
-              onClick={onOpenBrief}
-              className={`group inline-flex items-center gap-1.5 text-[13px] font-medium pb-0.5 border-b transition-colors duration-300 ${
-                isDark
-                  ? 'text-[#F5F4EF] border-[#F5F4EF]/30 hover:border-[#C99E38] hover:text-[#C99E38]'
-                  : 'text-[#08111F] border-[#08111F]/30 hover:border-[#08111F]'
-              }`}
-            >
-              <span>Get in Touch</span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+            <Magnetic>
+              <button
+                type="button"
+                onClick={onOpenBrief}
+                className={`group inline-flex items-center gap-1.5 text-[13px] font-medium pb-0.5 border-b transition-colors duration-300 ${
+                  isDark
+                    ? 'text-[#F5F4EF] border-[#F5F4EF]/30 hover:border-[#C99E38] hover:text-[#C99E38]'
+                    : 'text-[#08111F] border-[#08111F]/30 hover:border-[#08111F]'
+                }`}
+              >
+                <span>Get in Touch</span>
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </button>
+            </Magnetic>
           </div>
 
           <button
@@ -109,7 +130,7 @@ export function Navbar({ isDark = false, onOpenBrief }: NavbarProps) {
             {mobileOpen ? 'Close' : 'Menu'}
           </button>
         </div>
-      </header>
+      </motion.header>
 
       <AnimatePresence>
         {mobileOpen && (

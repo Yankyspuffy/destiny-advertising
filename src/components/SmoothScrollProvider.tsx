@@ -8,6 +8,7 @@ import React, {
   useRef,
 } from 'react';
 import Lenis from 'lenis';
+import { MotionConfig } from 'framer-motion';
 
 interface SmoothScrollContextValue {
   scrollTo: (target: string | number | HTMLElement) => void;
@@ -91,8 +92,10 @@ export function SmoothScrollProvider({
   }, []);
 
   return (
-    <SmoothScrollContext.Provider value={{ scrollTo, setLocked }}>
-      {children}
-    </SmoothScrollContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <SmoothScrollContext.Provider value={{ scrollTo, setLocked }}>
+        {children}
+      </SmoothScrollContext.Provider>
+    </MotionConfig>
   );
 }

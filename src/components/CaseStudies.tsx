@@ -1,7 +1,14 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { CASE_STUDIES, CaseStudy } from '@/data/content';
 import { CaseStudyModal } from './CaseStudyModal';
 
@@ -11,12 +18,60 @@ interface CaseStudiesProps {
 
 export function CaseStudies({ onOpenBrief }: CaseStudiesProps) {
   const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
+  const [hoveringImage, setHoveringImage] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Dual-speed editorial parallax for right-column cards on md+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const rightColY = useTransform(scrollYProgress, [0, 1], [40, -40]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    setIsDesktop(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // Desktop "VIEW CASE ↗" cursor tracking inside section
+  const rawX = useMotionValue(-100);
+  const rawY = useMotionValue(-100);
+  const cursorX = useSpring(rawX, { stiffness: 300, damping: 28 });
+  const cursorY = useSpring(rawY, { stiffness: 300, damping: 28 });
+
+  const handleImageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = sectionRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    rawX.set(e.clientX - rect.left);
+    rawY.set(e.clientY - rect.top);
+  };
 
   return (
     <section
       id="work"
-      className="py-24 md:py-36"
+      ref={sectionRef}
+      className="relative py-24 md:py-36"
     >
+      {/* Floating Desktop "VIEW CASE ↗" Cursor */}
+      <motion.div
+        aria-hidden="true"
+        style={{ x: cursorX, y: cursorY }}
+        animate={{
+          opacity: hoveringImage ? 1 : 0,
+          scale: hoveringImage ? 1 : 0.7,
+        }}
+        transition={{ duration: 0.18 }}
+        className="pointer-events-none hidden lg:flex absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 h-[84px] w-[84px] rounded-full bg-[#C99E38] text-[#08111F] items-center justify-center shadow-2xl z-30"
+      >
+        <span className="text-[10px] font-semibold tracking-[0.12em] uppercase text-center leading-tight">
+          VIEW CASE ↗
+        </span>
+      </motion.div>
+
       <div className="mx-auto max-w-[1380px] px-6 md:px-12">
         {/* Minimal Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
@@ -37,10 +92,11 @@ export function CaseStudies({ onOpenBrief }: CaseStudiesProps) {
         {/* Museum-Grade Asymmetric 2-Column Gallery (All 6 Real Clients) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-20 md:gap-y-28 mt-16 md:mt-24">
           {CASE_STUDIES.map((study, index) => {
-            const isStaggered = index % 2 === 1;
+            const isRightColumn = index % 2 === 1;
             return (
-              <article
+              <motion.article
                 key={study.id}
+                style={isRightColumn && isDesktop ? { y: rightColY } : undefined}
                 onClick={() => setSelectedStudy(study)}
                 role="button"
                 tabIndex={0}
@@ -51,11 +107,16 @@ export function CaseStudies({ onOpenBrief }: CaseStudiesProps) {
                   }
                 }}
                 className={`group cursor-pointer ${
-                  isStaggered ? 'md:mt-24' : ''
+                  isRightColumn ? 'md:mt-24' : ''
                 }`}
               >
                 {/* 1. Edge-to-Edge Photograph (Zero Overlaid Text or Pills) */}
-                <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#0E1A2D]">
+                <div
+                  onMouseEnter={() => setHoveringImage(true)}
+                  onMouseLeave={() => setHoveringImage(false)}
+                  onMouseMove={handleImageMouseMove}
+                  className="relative aspect-[16/11] w-full overflow-hidden bg-[#0E1A2D] lg:cursor-none"
+                >
                   <Image
                     src={study.imageUrl}
                     alt={study.imageAlt}
@@ -74,7 +135,7 @@ export function CaseStudies({ onOpenBrief }: CaseStudiesProps) {
                     {study.disciplines}
                   </span>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>
