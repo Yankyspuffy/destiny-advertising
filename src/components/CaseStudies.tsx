@@ -1,229 +1,211 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import Image from 'next/image';
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   CASE_STUDIES,
-  CaseStudy,
   WORK_FILTERS,
-  WorkFilter,
+  type CaseStudy,
+  type WorkFilter,
 } from '@/data/content';
-import { CaseStudyModal } from './CaseStudyModal';
 
 interface CaseStudiesProps {
-  onOpenBrief: (channels?: string[]) => void;
+  onSelectStudy: (study: CaseStudy) => void;
 }
 
-const SPRING = { type: 'spring' as const, stiffness: 180, damping: 24 };
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-interface ParallaxCardProps {
-  study: CaseStudy;
-  index: number;
-  onSelect: (study: CaseStudy) => void;
-  onImageEnter: () => void;
-  onImageLeave: () => void;
-  onImageMove: (e: React.MouseEvent<HTMLDivElement>) => void;
-}
-
-function CaseCard({
+export function CaseStudyVisual({
   study,
-  index,
-  onSelect,
-  onImageEnter,
-  onImageLeave,
-  onImageMove,
-}: ParallaxCardProps) {
-  const frameRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: frameRef,
-    offset: ['start end', 'end start'],
-  });
-  const imageY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+  interactive = false,
+}: {
+  study: CaseStudy;
+  interactive?: boolean;
+}) {
+  if (study.visualMode === 'photo') {
+    return (
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0C2142]/5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={study.imageUrl}
+          alt={study.imageAlt}
+          className={`w-full h-full object-cover scale-[1.06] ${
+            interactive
+              ? 'group-hover:scale-[1.1] transition-transform duration-700 ease-out'
+              : ''
+          }`}
+        />
+      </div>
+    );
+  }
+
+  const isLightMarkCard =
+    study.id === 'apollo-agriculture' || study.id === 'basf';
 
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={SPRING}
-      onClick={() => onSelect(study)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect(study);
-        }
+    <div
+      className="relative aspect-[4/3] w-full overflow-hidden flex flex-col justify-between p-6 md:p-8"
+      style={{
+        backgroundColor: study.posterBg ?? '#0C2142',
+        color: study.posterInk ?? '#FFFFFF',
       }}
-      className={`group cursor-pointer flex flex-col ${
-        index % 2 === 1 ? 'md:mt-16' : ''
-      }`}
     >
-      <div
-        ref={frameRef}
-        onMouseEnter={onImageEnter}
-        onMouseLeave={onImageLeave}
-        onMouseMove={onImageMove}
-        className="relative aspect-[16/10] w-full overflow-hidden bg-[#0E0E10] lg:cursor-none"
-      >
-        <motion.div
-          style={{ y: imageY }}
-          className="relative -top-[7%] h-[114%] w-full will-change-transform"
-        >
-          <Image
-            src={study.imageUrl}
-            alt={study.imageAlt}
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover object-center contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          />
-        </motion.div>
+      <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] opacity-75">
+        <span>{study.posterSub ?? 'Campaign'}</span>
+        <span>{study.region}</span>
       </div>
 
-      <div className="pt-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#0E0E10]/12 pb-4">
-        <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0E0E10] group-hover:text-[#B8860B] transition-colors">
-          {study.client}
-        </h3>
-        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0E0E10]/60">
-          {study.disciplines}
-        </span>
+      <div className="flex-1 flex items-center justify-center py-4 min-h-0">
+        {isLightMarkCard ? (
+          <div
+            className={`bg-white px-7 py-5 shadow-sm max-w-[82%] max-h-full flex items-center justify-center ${
+              interactive
+                ? 'group-hover:scale-[1.04] transition-transform duration-500 ease-out'
+                : ''
+            }`}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={study.imageUrl}
+              alt={study.imageAlt}
+              className="max-h-28 md:max-h-36 w-auto object-contain"
+            />
+          </div>
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={study.imageUrl}
+            alt={study.imageAlt}
+            className={`max-h-[82%] max-w-[88%] object-contain ${
+              interactive
+                ? 'group-hover:scale-[1.04] transition-transform duration-500 ease-out'
+                : ''
+            }`}
+          />
+        )}
       </div>
-    </motion.article>
+
+      <div
+        className="pt-3.5 border-t flex items-baseline justify-between gap-4"
+        style={{
+          borderColor:
+            study.posterInk === '#0A0D12'
+              ? 'rgba(10,13,18,0.2)'
+              : 'rgba(255,255,255,0.22)',
+        }}
+      >
+        <p className="font-display font-bold text-base md:text-lg tracking-[-0.02em] leading-tight">
+          {study.posterTagline}
+        </p>
+      </div>
+    </div>
   );
 }
 
-export function CaseStudies({ onOpenBrief }: CaseStudiesProps) {
+export function CaseStudies({ onSelectStudy }: CaseStudiesProps) {
   const [activeFilter, setActiveFilter] = useState<WorkFilter>('All');
-  const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
-  const [hoveringImage, setHoveringImage] = useState(false);
-
-  const sectionRef = useRef<HTMLElement>(null);
-  const rawX = useMotionValue(-100);
-  const rawY = useMotionValue(-100);
-  const cursorX = useSpring(rawX, { stiffness: 300, damping: 28 });
-  const cursorY = useSpring(rawY, { stiffness: 300, damping: 28 });
-
-  const handleImageMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = sectionRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    rawX.set(e.clientX - rect.left);
-    rawY.set(e.clientY - rect.top);
-  };
 
   const filtered =
     activeFilter === 'All'
       ? CASE_STUDIES
-      : CASE_STUDIES.filter((s) => s.filterTags.includes(activeFilter));
+      : CASE_STUDIES.filter((c) => c.filterTags.includes(activeFilter));
 
   return (
     <section
       id="work"
-      ref={sectionRef}
-      className="relative bg-[#F4F1EA] text-[#0E0E10] py-20 md:py-28"
+      className="bg-white text-[#0A0D12] border-b border-[#0C2142]/10"
     >
-      {/* Desktop Floating VIEW CASE ↗ Hover Circle */}
-      <motion.div
-        aria-hidden="true"
-        style={{ x: cursorX, y: cursorY }}
-        animate={{
-          opacity: hoveringImage ? 1 : 0,
-          scale: hoveringImage ? 1 : 0.72,
-        }}
-        transition={{ duration: 0.18 }}
-        className="pointer-events-none hidden lg:flex absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 h-[88px] w-[88px] rounded-full bg-[#F2B705] text-[#0E0E10] items-center justify-center shadow-2xl z-30"
-      >
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-center leading-tight">
-          VIEW CASE ↗
-        </span>
-      </motion.div>
-
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        {/* Header + Filter Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#0E0E10]/12">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#0E0E10]/60">
-              01 / SELECTED WORK
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-20 md:py-28">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#0C2142]/12">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0C2142]/60">
+              Our Case Studies
             </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.035em] leading-[0.98] text-[#0E0E10]">
-              Six brands moving{' '}
-              <span className="font-serif italic font-normal">Kenya</span>
-              <span className="text-[#F2B705]">.</span>
+            <h2 className="mt-3 font-display font-bold tracking-[-0.04em] leading-[0.98] text-[clamp(2.3rem,5vw,4.35rem)] text-[#0C2142]">
+              Real brands. Real campaigns.
             </h2>
           </div>
 
-          {/* Filter Pills with Spring layoutId */}
           <div
-            className="flex flex-wrap gap-2"
             role="tablist"
-            aria-label="Filter case studies by channel"
+            aria-label="Filter case studies"
+            className="flex flex-wrap gap-2"
           >
             {WORK_FILTERS.map((filter) => {
-              const isActive = activeFilter === filter;
+              const active = activeFilter === filter;
               return (
                 <button
                   key={filter}
                   type="button"
                   role="tab"
-                  aria-selected={isActive}
+                  aria-selected={active}
                   onClick={() => setActiveFilter(filter)}
-                  className={`relative px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] border transition-colors ${
-                    isActive
-                      ? 'text-[#F4F1EA] border-[#0E0E10]'
-                      : 'text-[#0E0E10]/75 border-[#0E0E10]/15 hover:border-[#0E0E10]'
+                  className={`px-4 h-10 text-xs font-semibold uppercase tracking-[0.08em] border transition-colors ${
+                    active
+                      ? 'bg-[#0C2142] text-white border-[#0C2142]'
+                      : 'bg-white text-[#0C2142] border-[#0C2142]/18 hover:border-[#0C2142]'
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="workFilterActive"
-                      transition={SPRING}
-                      className="absolute inset-0 bg-[#0E0E10]"
-                    />
-                  )}
-                  <span className="relative z-10">{filter}</span>
+                  {filter}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Asymmetric Filterable Gallery */}
         <motion.div
           layout
-          className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-14 md:gap-y-16"
+          className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-14 md:gap-y-20"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((study, idx) => (
-              <CaseCard
+              <motion.article
                 key={study.id}
-                study={study}
-                index={idx}
-                onSelect={setSelectedStudy}
-                onImageEnter={() => setHoveringImage(true)}
-                onImageLeave={() => setHoveringImage(false)}
-                onImageMove={handleImageMove}
-              />
+                layout
+                initial={{
+                  opacity: 0,
+                  clipPath: 'inset(10% 0% 0% 0%)',
+                }}
+                whileInView={{
+                  opacity: 1,
+                  clipPath: 'inset(0% 0% 0% 0%)',
+                }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.58, delay: (idx % 2) * 0.08, ease: EASE }}
+                className={idx % 2 === 1 ? 'md:mt-14' : ''}
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelectStudy(study)}
+                  className="group block w-full text-left focus:outline-none"
+                >
+                  <div className="border border-[#0C2142]/10">
+                    <CaseStudyVisual study={study} interactive />
+                  </div>
+
+                  <div className="mt-5 flex items-start justify-between gap-4 border-b border-[#0C2142]/14 pb-5">
+                    <div>
+                      <h3 className="font-display text-2xl md:text-[28px] font-bold tracking-[-0.03em] text-[#0C2142] group-hover:text-[#14376D] transition-colors">
+                        {study.client}
+                      </h3>
+                      <p className="mt-1 text-sm text-[#0A0D12]/60">
+                        {study.disciplines}
+                      </p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="font-display text-2xl text-[#0C2142] group-hover:translate-x-1.5 transition-transform duration-200 mt-0.5"
+                    >
+                      →
+                    </span>
+                  </div>
+                </button>
+              </motion.article>
             ))}
           </AnimatePresence>
         </motion.div>
       </div>
-
-      <CaseStudyModal
-        study={selectedStudy}
-        onClose={() => setSelectedStudy(null)}
-        onStartSimilar={(channels) => {
-          setSelectedStudy(null);
-          onOpenBrief(channels);
-        }}
-      />
     </section>
   );
 }

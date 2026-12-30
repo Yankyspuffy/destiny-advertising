@@ -1,53 +1,68 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
+import type { CaseStudy, InsightArticle } from '@/data/content';
+import { useSmoothScroll } from './SmoothScrollProvider';
 import { Navbar } from './Navbar';
-import { EditorialHero } from './EditorialHero';
-import { CampaignPipeline } from './CampaignPipeline';
+import { HeroManifesto } from './HeroManifesto';
+import { StorySequence } from './StorySequence';
 import { CaseStudies } from './CaseStudies';
+import { PartnersWall } from './PartnersWall';
 import { ServicesSection } from './ServicesSection';
-import { ProcessSection } from './ProcessSection';
-import { CultureSection } from './CultureSection';
 import { InsightsSection } from './InsightsSection';
 import { Footer } from './Footer';
+import { CaseStudyModal } from './CaseStudyModal';
+import { InsightDrawer } from './InsightDrawer';
 import { CampaignBriefDrawer } from './CampaignBriefDrawer';
 
 export function DestinyPageClient() {
+  const { setLocked } = useSmoothScroll();
+  const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
+  const [selectedArticle, setSelectedArticle] =
+    useState<InsightArticle | null>(null);
   const [briefOpen, setBriefOpen] = useState(false);
-  const [initialChannels, setInitialChannels] = useState<string[]>([]);
+  const [preselectedChannels, setPreselectedChannels] = useState<string[]>([]);
 
-  const handleOpenBrief = (channels?: string[]) => {
-    setInitialChannels(channels ?? []);
+  const isOverlayOpen = Boolean(selectedStudy || selectedArticle || briefOpen);
+
+  useEffect(() => {
+    setLocked(isOverlayOpen);
+    return () => setLocked(false);
+  }, [isOverlayOpen, setLocked]);
+
+  const openBrief = (channels: string[] = []) => {
+    setPreselectedChannels(channels);
     setBriefOpen(true);
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F1EA] text-[#0E0E10]">
-      {/* Subtle 2.5% Tactile Film-Grain Print Finish */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[60] opacity-[0.025] paper-grain"
-      />
-
-      <Navbar onOpenBrief={() => handleOpenBrief()} />
-
+    <>
+      <Navbar onOpenBrief={() => openBrief()} />
       <main>
-        <EditorialHero onOpenBrief={handleOpenBrief} />
-        <CampaignPipeline />
-        <CaseStudies onOpenBrief={handleOpenBrief} />
-        <ServicesSection onOpenBrief={handleOpenBrief} />
-        <ProcessSection />
-        <CultureSection />
-        <InsightsSection onOpenBrief={handleOpenBrief} />
+        <HeroManifesto onOpenBrief={() => openBrief()} />
+        <StorySequence onOpenBrief={() => openBrief()} />
+        <CaseStudies onSelectStudy={setSelectedStudy} />
+        <PartnersWall />
+        <ServicesSection onBriefChannel={(ch) => openBrief([ch])} />
+        <InsightsSection onSelectArticle={setSelectedArticle} />
       </main>
+      <Footer onOpenBrief={() => openBrief()} />
 
-      <Footer onOpenBrief={() => handleOpenBrief()} />
-
+      <CaseStudyModal
+        study={selectedStudy}
+        onClose={() => setSelectedStudy(null)}
+        onStartBrief={(channels) => openBrief(channels)}
+      />
+      <InsightDrawer
+        article={selectedArticle}
+        onClose={() => setSelectedArticle(null)}
+        onOpenBrief={() => openBrief()}
+      />
       <CampaignBriefDrawer
         isOpen={briefOpen}
+        preselectedChannels={preselectedChannels}
         onClose={() => setBriefOpen(false)}
-        initialChannels={initialChannels}
       />
-    </div>
+    </>
   );
 }

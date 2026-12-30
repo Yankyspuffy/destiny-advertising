@@ -40,4 +40,3 @@ next-env.d.ts
 
 # raw media
 *.mp4
-!public/showreel.mp4

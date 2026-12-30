@@ -3,34 +3,14 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    background-color: #F4F1EA;
-    color: #0E0E10;
+  html,
+  body {
+    background-color: #ffffff;
+    color: #0a0d12;
   }
 
   ::selection {
-    background-color: #F2B705;
-    color: #0E0E10;
+    background-color: #bdbf32;
+    color: #0c2142;
   }
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(14, 14, 16, 0.25);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #F2B705;
-}
-
-.paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
 }

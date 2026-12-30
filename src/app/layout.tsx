@@ -1,25 +1,12 @@
 import type { Metadata } from 'next';
-import {
-  Bricolage_Grotesque,
-  Instrument_Serif,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from 'next/font/google';
+import { Inter_Tight, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 
-const bricolageGrotesque = Bricolage_Grotesque({
+const interTight = Inter_Tight({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-display',
-  display: 'swap',
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-serif',
   display: 'swap',
 });
 
@@ -30,17 +17,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono',
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
   title: 'Destiny Advertising Limited — Nairobi, Kenya',
   description:
-    'Full-service advertising agency in Kilimani, Nairobi. We help businesses co-create memorable experiences across TV, Radio, Out of Home, Roadshows, Digital, Branding, and Strategy.',
+    'We help businesses to co-create memorable experiences that scale their solutions to a wider audience. TV, Radio, Out of Home, Roadshows, Digital, Branding, and Strategy in Kilimani, Nairobi.',
   keywords: [
     'Destiny Advertising Limited',
     'Advertising Agency Nairobi',
@@ -51,9 +31,9 @@ export const metadata: Metadata = {
     'Brand Activations East Africa',
   ],
   openGraph: {
-    title: 'Destiny Advertising Limited — Make your advertising move.',
+    title: 'Destiny Advertising Limited — Make your advertising move with us.',
     description:
-      'Independent strategy, broadcast media buying, outdoor campaigns, and experiential activations across Kenya.',
+      'We deliver bold brand experiences across Africa because businesses thrive when people relate.',
     type: 'website',
     locale: 'en_KE',
   },
@@ -67,9 +47,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolageGrotesque.variable} ${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${interTight.variable} ${plusJakartaSans.variable}`}
     >
-      <body className="bg-[#F4F1EA] text-[#0E0E10] font-sans antialiased overflow-x-clip">
+      <body className="bg-white text-[#0A0D12] font-sans antialiased overflow-x-clip">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

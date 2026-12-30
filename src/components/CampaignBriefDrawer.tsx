@@ -1,76 +1,82 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, MessageCircle, X } from 'lucide-react';
-import { BRIEF_CHANNELS, TIMELINES } from '@/data/content';
-import { useSmoothScroll } from './SmoothScrollProvider';
+import { Check, MessageCircle, X } from 'lucide-react';
+import { AGENCY_COPY, BRIEF_CHANNELS, TIMELINES } from '@/data/content';
 
 interface CampaignBriefDrawerProps {
   isOpen: boolean;
+  preselectedChannels: string[];
   onClose: () => void;
-  initialChannels?: string[];
 }
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function CampaignBriefDrawer({
   isOpen,
+  preselectedChannels,
   onClose,
-  initialChannels = [],
 }: CampaignBriefDrawerProps) {
-  const [organization, setOrganization] = useState('');
-  const [objective, setObjective] = useState('');
-  const [selectedChannels, setSelectedChannels] = useState<string[]>([]);
-  const [timeline, setTimeline] = useState<string>(TIMELINES[1]);
+  const [brand, setBrand] = useState('');
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
-
-  const { setLocked } = useSmoothScroll();
+  const [selectedChannels, setSelectedChannels] = useState<string[]>([]);
+  const [timeline, setTimeline] = useState(TIMELINES[1]);
+  const [details, setDetails] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    setLocked(isOpen);
     if (isOpen) {
-      setSelectedChannels(initialChannels);
-      setSubmittedRef(null);
+      const valid = preselectedChannels.filter((c) =>
+        BRIEF_CHANNELS.includes(c)
+      );
+      if (valid.length > 0) {
+        setSelectedChannels(valid);
+      }
+      setSubmitted(false);
     }
-    return () => {
-      setLocked(false);
-    };
-  }, [isOpen, initialChannels, setLocked]);
+  }, [isOpen, preselectedChannels]);
 
   useEffect(() => {
     if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [isOpen, onClose]);
 
   const toggleChannel = (channel: string) => {
     setSelectedChannels((prev) =>
       prev.includes(channel)
-        ? prev.filter((c) => c !== channel)
+        ? prev.filter((item) => item !== channel)
         : [...prev, channel]
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const ref = `DA-${Math.floor(100000 + Math.random() * 900000)}`;
-    setSubmittedRef(ref);
+    setSubmitted(true);
   };
 
   const whatsappText = encodeURIComponent(
-    `Hello Destiny Advertising,\n` +
-      `Organization: ${organization || 'N/A'}\n` +
-      `Objective: ${objective || 'N/A'}\n` +
-      `Channels: ${
-        selectedChannels.length > 0 ? selectedChannels.join(', ') : 'TBD'
-      }\n` +
-      `Timeline: ${timeline}\n` +
-      `Name: ${name || 'Prospective Partner'}${contact ? ` (${contact})` : ''}`
+    [
+      `Hello Destiny Advertising,`,
+      brand ? `Brand: ${brand}` : '',
+      name ? `Name: ${name}` : '',
+      contact ? `Contact: ${contact}` : '',
+      selectedChannels.length > 0
+        ? `Channels: ${selectedChannels.join(', ')}`
+        : '',
+      `Timeline: ${timeline}`,
+      details ? `Objective: ${details}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n')
   );
+
+  const whatsappHref = `${AGENCY_COPY.contact.whatsappBase}?text=${whatsappText}`;
 
   return (
     <AnimatePresence>
@@ -79,7 +85,7 @@ export function CampaignBriefDrawer({
           className="fixed inset-0 z-50 flex justify-end"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="brief-drawer-title"
+          aria-label="Campaign brief drawer"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -87,225 +93,220 @@ export function CampaignBriefDrawer({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0E0E10]/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#0A0D12]/60 backdrop-blur-[2px]"
           />
 
           <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 h-full w-full max-w-lg overflow-y-auto bg-white text-[#0E0E10] p-7 sm:p-10 shadow-2xl"
+            transition={{ duration: 0.36, ease: EASE }}
+            className="relative z-10 w-full max-w-lg bg-white h-full overflow-y-auto border-l border-[#0C2142]/15 flex flex-col"
           >
-            <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#0E0E10]/12">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#B8860B] font-semibold">
-                  CAMPAIGN BRIEF · NAIROBI
-                </p>
-                <h2
-                  id="brief-drawer-title"
-                  className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0E0E10]"
-                >
-                  Make that Move<span className="text-[#F2B705]">.</span>
-                </h2>
-              </div>
-
+            <div className="sticky top-0 z-10 bg-white border-b border-[#0C2142]/12 px-6 md:px-8 py-4 flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0C2142]/65">
+                Start a Campaign Brief
+              </span>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close brief drawer"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#0E0E10]/20 text-[#0E0E10] hover:bg-[#0E0E10] hover:text-white transition-colors"
+                aria-label="Close campaign brief drawer"
+                className="w-10 h-10 border border-[#0C2142]/15 flex items-center justify-center text-[#0C2142] hover:bg-[#0C2142] hover:text-white transition-colors"
               >
-                <X className="h-5 w-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            {submittedRef ? (
-              <div className="mt-8 space-y-5">
-                <p className="font-mono text-xs font-semibold text-[#B8860B]">
-                  REFERENCE {submittedRef}
-                </p>
-                <h3 className="font-display text-2xl font-bold tracking-[-0.02em]">
-                  Thank you, {name || 'Partner'}.
-                </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-[#0E0E10]/70">
-                  Your campaign brief for{' '}
-                  <strong className="text-[#0E0E10]">
-                    {organization || 'your organization'}
-                  </strong>{' '}
-                  is logged with our Kilimani team. Forward it straight to
-                  WhatsApp below for immediate scheduling.
-                </p>
-
-                <div className="pt-4 flex flex-col gap-3">
-                  <a
-                    href={`https://wa.me/254700029360?text=${whatsappText}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 bg-[#0E0E10] text-[#F4F1EA] hover:bg-[#F2B705] hover:text-[#0E0E10] font-mono text-xs font-semibold uppercase tracking-[0.12em] px-6 py-4 transition-colors"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Send Brief via WhatsApp</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="inline-flex items-center justify-center border border-[#0E0E10]/20 px-6 py-3 font-mono text-xs uppercase tracking-[0.12em] text-[#0E0E10] hover:border-[#0E0E10]"
-                  >
-                    Return to site
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="mt-7 space-y-5">
-                <div>
-                  <label
-                    htmlFor="brief-org"
-                    className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-1.5"
-                  >
-                    Brand / Organization *
-                  </label>
-                  <input
-                    id="brief-org"
-                    type="text"
-                    required
-                    value={organization}
-                    onChange={(e) => setOrganization(e.target.value)}
-                    placeholder="Your company or brand"
-                    className="w-full border border-[#0E0E10]/20 bg-[#F4F1EA]/40 px-3.5 py-2.5 text-sm text-[#0E0E10] focus:border-[#0E0E10] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="brief-objective"
-                    className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-1.5"
-                  >
-                    Campaign Objective *
-                  </label>
-                  <textarea
-                    id="brief-objective"
-                    rows={3}
-                    required
-                    value={objective}
-                    onChange={(e) => setObjective(e.target.value)}
-                    placeholder="Tell us what you want to accomplish"
-                    className="w-full border border-[#0E0E10]/20 bg-[#F4F1EA]/40 px-3.5 py-2.5 text-sm text-[#0E0E10] focus:border-[#0E0E10] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-2">
-                    Channels
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {BRIEF_CHANNELS.map((ch) => {
-                      const active = selectedChannels.includes(ch);
-                      return (
-                        <button
-                          key={ch}
-                          type="button"
-                          onClick={() => toggleChannel(ch)}
-                          className={`flex items-center justify-between gap-2 border px-3 py-2.5 text-left text-xs font-medium transition-colors ${
-                            active
-                              ? 'border-[#0E0E10] bg-[#0E0E10] text-[#F4F1EA]'
-                              : 'border-[#0E0E10]/15 bg-white text-[#0E0E10] hover:border-[#0E0E10]'
-                          }`}
-                        >
-                          <span className="truncate">{ch}</span>
-                          {active && (
-                            <Check className="h-3.5 w-3.5 shrink-0 text-[#F2B705]" />
-                          )}
-                        </button>
-                      );
-                    })}
+            <div className="p-6 md:p-8 flex-1 flex flex-col">
+              {submitted ? (
+                <div className="flex-1 flex flex-col justify-center">
+                  <div className="w-12 h-12 bg-[#BDBF32] text-[#0C2142] flex items-center justify-center">
+                    <Check className="w-6 h-6" />
                   </div>
-                </div>
+                  <h2 className="mt-6 font-display text-3xl font-bold tracking-[-0.03em] text-[#0C2142]">
+                    Brief received.
+                  </h2>
+                  <p className="mt-3 text-base text-[#0A0D12]/75 leading-relaxed">
+                    Thank you{name ? `, ${name}` : ''}. Our team in Kilimani
+                    will review your brief and follow up promptly. For a faster
+                    response, send it directly to us on WhatsApp.
+                  </p>
 
-                <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-2">
-                    Target Timeline
-                  </span>
-                  <div className="grid grid-cols-3 gap-2">
-                    {TIMELINES.map((option) => {
-                      const active = timeline === option;
-                      return (
-                        <button
-                          key={option}
-                          type="button"
-                          onClick={() => setTimeline(option)}
-                          className={`border px-2.5 py-2.5 text-center font-mono text-[10px] uppercase tracking-[0.06em] transition-colors ${
-                            active
-                              ? 'border-[#0E0E10] bg-[#0E0E10] text-[#F2B705]'
-                              : 'border-[#0E0E10]/15 bg-white text-[#0E0E10] hover:border-[#0E0E10]'
-                          }`}
-                        >
-                          {option}
-                        </button>
-                      );
-                    })}
+                  <div className="mt-6 border border-[#0C2142]/12 bg-[#F3F4F1] p-5 text-sm space-y-2 text-[#0A0D12]/80">
+                    {brand && (
+                      <p>
+                        <strong className="text-[#0C2142]">Brand:</strong>{' '}
+                        {brand}
+                      </p>
+                    )}
+                    <p>
+                      <strong className="text-[#0C2142]">Timeline:</strong>{' '}
+                      {timeline}
+                    </p>
+                    {selectedChannels.length > 0 && (
+                      <p>
+                        <strong className="text-[#0C2142]">Channels:</strong>{' '}
+                        {selectedChannels.join(', ')}
+                      </p>
+                    )}
                   </div>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label
-                      htmlFor="brief-name"
-                      className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-1.5"
+                  <div className="mt-8 space-y-3">
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-full h-13 py-3.5 bg-[#0C2142] text-white hover:bg-[#BDBF32] hover:text-[#0C2142] transition-colors font-semibold text-sm flex items-center justify-center gap-2.5"
                     >
-                      Your Name *
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Send Brief via WhatsApp</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="w-full h-12 border border-[#0C2142]/20 text-[#0C2142] hover:border-[#0C2142] text-sm font-semibold transition-colors"
+                    >
+                      Back to Website
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6 flex-1 flex flex-col">
+                  <div>
+                    <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-[#0C2142]">
+                      Make your move.
+                    </h2>
+                    <p className="mt-2 text-sm text-[#0A0D12]/65 leading-relaxed">
+                      Tell us in your language what you want to accomplish.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#0C2142] mb-2">
+                        Your Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Jane Mwangi"
+                        className="w-full h-11 px-3.5 border border-[#0C2142]/20 focus:border-[#0C2142] outline-none text-sm bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#0C2142] mb-2">
+                        Brand / Company
+                      </label>
+                      <input
+                        type="text"
+                        value={brand}
+                        onChange={(e) => setBrand(e.target.value)}
+                        placeholder="Organization name"
+                        className="w-full h-11 px-3.5 border border-[#0C2142]/20 focus:border-[#0C2142] outline-none text-sm bg-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#0C2142] mb-2">
+                      Work Email or Phone *
                     </label>
                     <input
-                      id="brief-name"
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Your name"
-                      className="w-full border border-[#0E0E10]/20 bg-[#F4F1EA]/40 px-3.5 py-2.5 text-sm text-[#0E0E10] focus:border-[#0E0E10] focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="brief-contact"
-                      className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-1.5"
-                    >
-                      Email / Phone *
-                    </label>
-                    <input
-                      id="brief-contact"
                       type="text"
                       required
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
-                      placeholder="you@brand.co.ke"
-                      className="w-full border border-[#0E0E10]/20 bg-[#F4F1EA]/40 px-3.5 py-2.5 text-sm text-[#0E0E10] focus:border-[#0E0E10] focus:outline-none"
+                      placeholder="name@company.co.ke or +254..."
+                      className="w-full h-11 px-3.5 border border-[#0C2142]/20 focus:border-[#0C2142] outline-none text-sm bg-white"
                     />
                   </div>
-                </div>
 
-                <div className="pt-2 flex flex-col gap-2.5">
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#0E0E10] text-[#F4F1EA] hover:bg-[#F2B705] hover:text-[#0E0E10] font-mono text-xs font-semibold uppercase tracking-[0.14em] px-6 py-4 transition-colors"
-                  >
-                    <span>Submit Brief</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </button>
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#0C2142] mb-2">
+                      Select Channels
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {BRIEF_CHANNELS.map((channel) => {
+                        const active = selectedChannels.includes(channel);
+                        return (
+                          <button
+                            key={channel}
+                            type="button"
+                            onClick={() => toggleChannel(channel)}
+                            className={`text-left px-3 py-2.5 text-xs font-semibold border transition-colors ${
+                              active
+                                ? 'bg-[#0C2142] text-white border-[#0C2142]'
+                                : 'bg-[#F3F4F1] text-[#0C2142] border-[#0C2142]/15 hover:border-[#0C2142]'
+                            }`}
+                          >
+                            {channel}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
 
-                  <a
-                    href={`https://wa.me/254700029360?text=${whatsappText}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 border border-[#0E0E10]/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#0E0E10] hover:border-[#0E0E10] transition-colors"
-                  >
-                    <MessageCircle className="h-4 w-4 text-emerald-600" />
-                    <span>WhatsApp Direct (+254 700 029 360)</span>
-                  </a>
-                </div>
-              </form>
-            )}
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#0C2142] mb-2">
+                      Target Timeline
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      {TIMELINES.map((item) => {
+                        const active = timeline === item;
+                        return (
+                          <button
+                            key={item}
+                            type="button"
+                            onClick={() => setTimeline(item)}
+                            className={`px-3 py-2.5 text-xs font-semibold border transition-colors ${
+                              active
+                                ? 'bg-[#BDBF32] text-[#0C2142] border-[#BDBF32]'
+                                : 'bg-white text-[#0C2142] border-[#0C2142]/15 hover:border-[#0C2142]'
+                            }`}
+                          >
+                            {item}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#0C2142] mb-2">
+                      Project Objective
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={details}
+                      onChange={(e) => setDetails(e.target.value)}
+                      placeholder="Campaign goals, target regions, or launch details..."
+                      className="w-full p-3.5 border border-[#0C2142]/20 focus:border-[#0C2142] outline-none text-sm bg-white resize-none"
+                    />
+                  </div>
+
+                  <div className="mt-auto pt-4 space-y-2.5">
+                    <button
+                      type="submit"
+                      className="w-full h-13 py-3.5 bg-[#0C2142] text-white hover:bg-[#BDBF32] hover:text-[#0C2142] transition-colors font-semibold text-sm flex items-center justify-center gap-2"
+                    >
+                      <span>Submit Campaign Brief</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-full h-11 border border-[#0C2142]/20 text-[#0C2142] hover:border-[#0C2142] transition-colors text-xs font-semibold flex items-center justify-center gap-2"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>Or chat directly on WhatsApp ({AGENCY_COPY.contact.phoneDisplay})</span>
+                    </a>
+                  </div>
+                </form>
+              )}
+            </div>
           </motion.aside>
         </div>
       )}

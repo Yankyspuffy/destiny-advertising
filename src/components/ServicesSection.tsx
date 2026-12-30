@@ -1,176 +1,160 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Minus, Plus } from 'lucide-react';
-import { CAPABILITY_TABS, SERVICES } from '@/data/content';
+import { CORE_COMPETENCIES, SERVICES } from '@/data/content';
 
 interface ServicesSectionProps {
-  onOpenBrief: (channels?: string[]) => void;
+  onBriefChannel: (channel: string) => void;
 }
 
-export function ServicesSection({ onOpenBrief }: ServicesSectionProps) {
-  const [openId, setOpenId] = useState<string | null>(SERVICES[0].id);
-  const [activeTabId, setActiveTabId] = useState<string>(CAPABILITY_TABS[0].id);
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-  const activeTab =
-    CAPABILITY_TABS.find((t) => t.id === activeTabId) ?? CAPABILITY_TABS[0];
+export function ServicesSection({ onBriefChannel }: ServicesSectionProps) {
+  const [activeId, setActiveId] = useState(SERVICES[0].id);
+  const activeService =
+    SERVICES.find((s) => s.id === activeId) ?? SERVICES[0];
 
   return (
     <section
       id="services"
-      className="bg-[#0E0E10] text-[#F4F1EA] py-20 md:py-28"
+      className="bg-white text-[#0A0D12] border-b border-[#0C2142]/10"
     >
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2B705]">
-              02 / SERVICES INDEX
-            </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.035em] leading-[0.98] text-[#F4F1EA]">
-              Six core{' '}
-              <span className="font-serif italic font-normal text-[#F2B705]">
-                disciplines
-              </span>
-              .
-            </h2>
-          </div>
-
-          <p className="max-w-md text-sm sm:text-base text-white/65 leading-relaxed">
-            Strategy, media buying, creative systems, and measurable field
-            activations built under one roof in Nairobi.
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-20 md:py-28">
+        {/* Part A: 6 Core Services Interactive Split */}
+        <div className="mb-12 md:mb-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0C2142]/60">
+            Services
           </p>
+          <h2 className="mt-3 font-display font-bold tracking-[-0.04em] leading-[0.98] text-[clamp(2.3rem,5vw,4.25rem)] text-[#0C2142] max-w-3xl">
+            Six disciplines. One cohesive push.
+          </h2>
         </div>
 
-        {/* Electric Ochre Hover-Flip Rows */}
-        <div className="border-t border-white/15">
-          {SERVICES.map((service) => {
-            const isOpen = openId === service.id;
-            return (
-              <div
-                key={service.id}
-                className="group border-b border-white/15 transition-colors duration-200 hover:bg-[#F2B705] hover:text-[#0E0E10]"
-              >
-                <button
-                  type="button"
-                  onClick={() =>
-                    setOpenId((prev) => (prev === service.id ? null : service.id))
-                  }
-                  aria-expanded={isOpen}
-                  className="w-full py-6 md:py-7 px-3 md:px-5 text-left flex items-center justify-between gap-6"
-                >
-                  <div className="flex items-baseline gap-5 md:gap-10">
-                    <span className="font-mono text-xs font-semibold text-[#F2B705] group-hover:text-[#0E0E10] transition-colors">
-                      {service.number}
-                    </span>
-                    <span className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.025em]">
-                      {service.title}
-                    </span>
-                  </div>
-
-                  <span className="shrink-0">
-                    {isOpen ? (
-                      <Minus className="h-5 w-5" />
-                    ) : (
-                      <Plus className="h-5 w-5" />
-                    )}
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      key="content"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-3 md:px-5 pb-7 md:pl-[4.75rem] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                        <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-white/75 group-hover:text-[#0E0E10]/85 transition-colors">
-                          {service.description}
-                        </p>
-
-                        <button
-                          type="button"
-                          onClick={() => onOpenBrief([service.channelName])}
-                          className="shrink-0 inline-flex items-center gap-2 border border-[#F2B705] group-hover:border-[#0E0E10] text-[#F2B705] group-hover:text-[#0E0E10] px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors"
-                        >
-                          <span>Brief this channel</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* 6-Tab Capabilities Matrix */}
-        <div className="mt-16 pt-12 border-t border-white/15">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2B705]">
-            CAPABILITIES MATRIX
-          </p>
-
-          <div
-            className="mt-6 flex flex-wrap gap-2 border-b border-white/15 pb-4"
-            role="tablist"
-            aria-label="Capabilities Matrix"
-          >
-            {CAPABILITY_TABS.map((tab) => {
-              const isActive = tab.id === activeTab.id;
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left selector rows */}
+          <div className="lg:col-span-6 border-t border-[#0C2142]/14 divide-y divide-[#0C2142]/14 border-b">
+            {SERVICES.map((service) => {
+              const isActive = service.id === activeId;
               return (
                 <button
-                  key={tab.id}
+                  key={service.id}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTabId(tab.id)}
-                  className={`relative px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                  onClick={() => setActiveId(service.id)}
+                  className={`w-full text-left px-5 md:px-6 py-5 md:py-6 flex items-center justify-between gap-4 transition-colors duration-200 border-l-[4px] ${
                     isActive
-                      ? 'bg-[#F2B705] text-[#0E0E10]'
-                      : 'text-white/70 hover:text-white border border-white/15'
+                      ? 'bg-[#0C2142] text-white border-l-[#BDBF32]'
+                      : 'bg-white text-[#0C2142] border-l-transparent hover:bg-[#F3F4F1]'
                   }`}
                 >
-                  {tab.label}
+                  <span className="flex items-baseline gap-4">
+                    <span
+                      className={`text-xs font-semibold tracking-[0.12em] ${
+                        isActive ? 'text-[#BDBF32]' : 'text-[#0C2142]/50'
+                      }`}
+                    >
+                      {service.number}
+                    </span>
+                    <span className="font-display text-xl md:text-2xl font-bold tracking-[-0.025em]">
+                      {service.title}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`text-lg transition-transform duration-200 ${
+                      isActive ? 'text-[#BDBF32] translate-x-1' : 'text-[#0C2142]/40'
+                    }`}
+                  >
+                    →
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22 }}
-              className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
-            >
-              <p className="lg:col-span-5 text-base sm:text-lg text-white/80 leading-relaxed">
-                {activeTab.tagline}
-              </p>
-
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {activeTab.items.map((item, idx) => (
-                  <div
-                    key={item}
-                    className="border border-white/12 px-4 py-3.5 flex items-center justify-between gap-4 hover:border-[#F2B705] transition-colors"
-                  >
-                    <span className="text-sm font-medium text-[#F4F1EA]">
-                      {item}
-                    </span>
-                    <span className="font-mono text-[10px] text-[#F2B705]">
-                      0{idx + 1}
-                    </span>
+          {/* Right sticky detail panel */}
+          <div className="lg:col-span-6 lg:sticky lg:top-28">
+            <div className="bg-[#F3F4F1] border border-[#0C2142]/10 p-8 md:p-12 min-h-[300px] flex flex-col justify-between">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeService.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.22, ease: EASE }}
+                  className="flex-1 flex flex-col justify-between"
+                >
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0C2142]/60">
+                      Service {activeService.number} / 06
+                    </p>
+                    <h3 className="mt-3 font-display text-3xl md:text-4xl font-bold tracking-[-0.03em] text-[#0C2142]">
+                      {activeService.title}
+                    </h3>
+                    <p className="mt-5 text-base md:text-[17px] leading-[1.7] text-[#0A0D12]/80">
+                      {activeService.description}
+                    </p>
                   </div>
-                ))}
+
+                  <div className="mt-10 pt-6 border-t border-[#0C2142]/12">
+                    <button
+                      type="button"
+                      onClick={() => onBriefChannel(activeService.channelName)}
+                      className="inline-flex items-center gap-2.5 bg-[#0C2142] text-white hover:bg-[#BDBF32] hover:text-[#0C2142] transition-colors px-6 h-12 text-sm font-semibold"
+                    >
+                      <span>Get in Touch About {activeService.title}</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+
+        {/* Part B: All 9 Core Competencies Matrix */}
+        <div className="mt-20 md:mt-24 pt-16 border-t border-[#0C2142]/12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0C2142]/60">
+                Full Scope
+              </p>
+              <h3 className="mt-2 font-display text-2xl md:text-4xl font-bold tracking-[-0.03em] text-[#0C2142]">
+                Core Competencies.
+              </h3>
+            </div>
+            <p className="text-sm text-[#0A0D12]/65 max-w-sm">
+              Every capability required to take a brief from strategy through
+              reconciliation and post-campaign ROI.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#0C2142]/12 border border-[#0C2142]/12">
+            {CORE_COMPETENCIES.map((group) => (
+              <div
+                key={group.id}
+                className="bg-white p-7 md:p-8 flex flex-col justify-between"
+              >
+                <h4 className="font-display text-xl font-bold tracking-[-0.02em] text-[#0C2142] pb-3 border-b-2 border-[#BDBF32] self-start">
+                  {group.title}
+                </h4>
+                <ul className="mt-5 space-y-2.5">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="text-[14px] leading-snug text-[#0A0D12]/75 flex items-start gap-2.5"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-[7px] w-1.5 h-1.5 bg-[#0C2142] shrink-0"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </motion.div>
-          </AnimatePresence>
+            ))}
+          </div>
         </div>
       </div>
     </section>

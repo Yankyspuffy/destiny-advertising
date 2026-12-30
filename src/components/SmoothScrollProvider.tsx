@@ -54,7 +54,7 @@ export function SmoothScrollProvider({
       const dest = document.querySelector(hash);
       if (dest) {
         e.preventDefault();
-        lenis.scrollTo(dest as HTMLElement, { offset: -64 });
+        lenis.scrollTo(dest as HTMLElement, { offset: -80 });
       }
     };
 
@@ -70,7 +70,7 @@ export function SmoothScrollProvider({
 
   const scrollTo = useCallback((target: string | number | HTMLElement) => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -64 });
+      lenisRef.current.scrollTo(target, { offset: -80 });
     } else if (typeof target === 'string') {
       const el = document.querySelector(target);
       if (el) el.scrollIntoView({ behavior: 'smooth' });

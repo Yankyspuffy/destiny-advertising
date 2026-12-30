@@ -1,37 +1,32 @@
 'use client';
 
-import React, { useEffect } from 'react';
-import Image from 'next/image';
+import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, X } from 'lucide-react';
-import { CaseStudy } from '@/data/content';
-import { useSmoothScroll } from './SmoothScrollProvider';
+import { X } from 'lucide-react';
+import type { CaseStudy } from '@/data/content';
+import { CaseStudyVisual } from './CaseStudies';
 
 interface CaseStudyModalProps {
   study: CaseStudy | null;
   onClose: () => void;
-  onStartSimilar: (channels: string[]) => void;
+  onStartBrief: (channels: string[]) => void;
 }
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function CaseStudyModal({
   study,
   onClose,
-  onStartSimilar,
+  onStartBrief,
 }: CaseStudyModalProps) {
-  const { setLocked } = useSmoothScroll();
-
   useEffect(() => {
-    setLocked(Boolean(study));
     if (!study) return;
-    const onKeyDown = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      setLocked(false);
-    };
-  }, [study, onClose, setLocked]);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [study, onClose]);
 
   return (
     <AnimatePresence>
@@ -40,7 +35,7 @@ export function CaseStudyModal({
           className="fixed inset-0 z-50 flex justify-end"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="case-study-modal-title"
+          aria-label={`${study.client} case study`}
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -48,84 +43,78 @@ export function CaseStudyModal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0E0E10]/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#0A0D12]/60 backdrop-blur-[2px]"
           />
 
-          <motion.div
+          <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 h-full w-full max-w-xl overflow-y-auto bg-[#F4F1EA] text-[#0E0E10] p-7 sm:p-11 shadow-2xl"
+            transition={{ duration: 0.36, ease: EASE }}
+            className="relative z-10 w-full max-w-2xl bg-white h-full overflow-y-auto border-l border-[#0C2142]/15 flex flex-col"
           >
-            <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#0E0E10]/12">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0E0E10]/60">
-                  {study.region}
-                </p>
-                <h3
-                  id="case-study-modal-title"
-                  className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0E0E10]"
-                >
-                  {study.client}
-                </h3>
-              </div>
-
+            <div className="sticky top-0 z-10 bg-white border-b border-[#0C2142]/12 px-6 md:px-10 h-18 py-4 flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0C2142]/60">
+                Case Study — {study.region}
+              </span>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#0E0E10]/20 text-[#0E0E10] hover:bg-[#0E0E10] hover:text-[#F4F1EA] transition-colors"
+                className="w-10 h-10 border border-[#0C2142]/15 flex items-center justify-center text-[#0C2142] hover:bg-[#0C2142] hover:text-white transition-colors"
               >
-                <X className="h-5 w-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="mt-7 relative aspect-[16/10] w-full overflow-hidden bg-[#0E0E10]">
-              <Image
-                src={study.imageUrl}
-                alt={study.imageAlt}
-                fill
-                sizes="(max-width: 768px) 100vw, 576px"
-                className="object-cover object-center"
-              />
-            </div>
+            <div className="p-6 md:p-10 flex-1 flex flex-col">
+              <div className="border border-[#0C2142]/10">
+                <CaseStudyVisual study={study} />
+              </div>
 
-            <p className="mt-6 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B8860B]">
-              {study.disciplines}
-            </p>
+              <div className="mt-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0C2142]/60">
+                  {study.disciplines}
+                </p>
+                <h2 className="mt-2 font-display text-3xl md:text-5xl font-bold tracking-[-0.04em] text-[#0C2142]">
+                  {study.client}
+                </h2>
+                <p className="mt-5 text-base md:text-[17px] leading-[1.7] text-[#0A0D12]/80">
+                  {study.summary}
+                </p>
+              </div>
 
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#0E0E10]/85">
-              {study.summary}
-            </p>
+              <div className="mt-8 pt-6 border-t border-[#0C2142]/12">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0C2142]/60 mb-3">
+                  Channels &amp; Disciplines
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {study.channels.map((ch) => (
+                    <span
+                      key={ch}
+                      className="px-3.5 py-2 text-xs font-semibold border border-[#0C2142]/15 bg-[#F3F4F1] text-[#0C2142]"
+                    >
+                      {ch}
+                    </span>
+                  ))}
+                </div>
+              </div>
 
-            <div className="mt-8 pt-6 border-t border-[#0E0E10]/12">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-3">
-                Channels Deployed
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {study.channels.map((ch) => (
-                  <span
-                    key={ch}
-                    className="border border-[#0E0E10]/18 bg-white px-3 py-1.5 font-mono text-[11px] text-[#0E0E10]"
-                  >
-                    {ch}
-                  </span>
-                ))}
+              <div className="mt-auto pt-10">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onStartBrief(study.channels);
+                  }}
+                  className="w-full h-14 bg-[#0C2142] text-white hover:bg-[#BDBF32] hover:text-[#0C2142] transition-colors font-semibold text-sm flex items-center justify-between px-6"
+                >
+                  <span>Brief a Similar Campaign</span>
+                  <span aria-hidden="true">→</span>
+                </button>
               </div>
             </div>
-
-            <div className="mt-10 pt-6 border-t border-[#0E0E10]/12">
-              <button
-                type="button"
-                onClick={() => onStartSimilar(study.channels)}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#0E0E10] text-[#F4F1EA] hover:bg-[#F2B705] hover:text-[#0E0E10] font-mono text-xs font-semibold uppercase tracking-[0.14em] px-6 py-4 transition-colors"
-              >
-                <span>Start a similar brief</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </button>
-            </div>
-          </motion.div>
+          </motion.aside>
         </div>
       )}
     </AnimatePresence>

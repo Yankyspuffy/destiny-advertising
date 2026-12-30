@@ -1,11 +1,9 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 import { DestinyLogo } from './DestinyLogo';
-import { Magnetic } from './Magnetic';
-import { useSmoothScroll } from './SmoothScrollProvider';
 
 interface NavbarProps {
   onOpenBrief: () => void;
@@ -13,129 +11,112 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Work', href: '#work' },
+  { label: 'How We Move', href: '#story' },
   { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
+  { label: 'Partners', href: '#partners' },
   { label: 'Insights', href: '#insights' },
-  { label: 'Culture', href: '#culture' },
 ];
 
 export function Navbar({ onOpenBrief }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { scrollTo, setLocked } = useSmoothScroll();
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    setLocked(mobileOpen);
-    return () => setLocked(false);
-  }, [mobileOpen, setLocked]);
-
-  const handleLinkClick = (href: string) => {
-    setMobileOpen(false);
-    scrollTo(href);
-  };
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <>
-      <header className="sticky top-0 z-40 h-20 bg-[#F4F1EA]/85 backdrop-blur-md border-b border-[#0E0E10]/10">
-        <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-5 md:px-10">
-          <a
-            href="#top"
-            aria-label="Destiny Advertising Home"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileOpen(false);
-              scrollTo(0);
-            }}
-          >
-            <DestinyLogo variant="light" />
-          </a>
+    <header
+      className={`sticky top-0 z-40 h-20 w-full transition-colors duration-300 ${
+        scrolled
+          ? 'bg-white/95 backdrop-blur-md border-b border-[#0C2142]/12'
+          : 'bg-white border-b border-[#0C2142]/10'
+      }`}
+    >
+      <div className="max-w-[1400px] mx-auto h-full px-6 md:px-10 flex items-center justify-between gap-6">
+        <a
+          href="#top"
+          aria-label="Destiny Advertising Home"
+          className="focus:outline-none"
+        >
+          <DestinyLogo variant="dark" />
+        </a>
 
-          <nav
-            className="hidden md:flex items-center gap-8 lg:gap-10"
-            aria-label="Primary Navigation"
-          >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLinkClick(link.href);
-                }}
-                className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#0E0E10]/70 hover:text-[#0E0E10] transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <Magnetic maxOffset={6} className="hidden sm:inline-block">
-              <button
-                type="button"
-                onClick={onOpenBrief}
-                className="inline-flex items-center gap-2 bg-[#0E0E10] text-[#F4F1EA] hover:bg-[#F2B705] hover:text-[#0E0E10] font-mono text-[11px] font-semibold uppercase tracking-[0.12em] px-5 py-3 transition-colors"
-              >
-                <span>Make that Move</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </Magnetic>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              className="md:hidden inline-flex h-10 w-10 items-center justify-center border border-[#0E0E10]/20 text-[#0E0E10] hover:bg-[#0E0E10] hover:text-[#F4F1EA] transition-colors"
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-8"
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-[13px] font-medium text-[#0C2142]/75 hover:text-[#0C2142] transition-colors relative py-1 after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#BDBF32] hover:after:w-full after:transition-all after:duration-200"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={onOpenBrief}
+            className="hidden sm:inline-flex items-center gap-2 bg-[#0C2142] text-white hover:bg-[#BDBF32] hover:text-[#0C2142] transition-colors duration-200 px-5 h-11 text-[13px] font-semibold tracking-[-0.01em]"
+          >
+            <span>Make that Move</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-[#0C2142] border border-[#0C2142]/15"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
-      </header>
+      </div>
 
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-30 flex flex-col justify-between bg-[#0E0E10] text-[#F4F1EA] px-6 pt-28 pb-12 md:hidden"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden absolute inset-x-0 top-20 bg-white border-b border-[#0C2142]/15 px-6 py-6 shadow-lg"
           >
-            <nav className="flex flex-col gap-6" aria-label="Mobile Navigation">
+            <nav className="flex flex-col divide-y divide-[#0C2142]/10">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleLinkClick(link.href);
-                  }}
-                  className="font-display text-3xl font-bold tracking-[-0.03em] text-[#F4F1EA] hover:text-[#F2B705] transition-colors"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-4 font-display text-xl font-semibold text-[#0C2142] hover:text-[#14376D]"
                 >
                   {link.label}
                 </a>
               ))}
             </nav>
-
-            <div className="border-t border-white/15 pt-8 flex flex-col gap-4">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenBrief();
-                }}
-                className="inline-flex items-center justify-center gap-2 bg-[#F2B705] text-[#0E0E10] font-mono text-xs font-semibold uppercase tracking-[0.14em] px-5 py-3.5"
-              >
-                <span>Make that Move</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </button>
-              <p className="font-mono text-[11px] text-white/60">
-                Zarafa Towers, 3rd Floor, Kilimani, Nairobi
-              </p>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenBrief();
+              }}
+              className="mt-6 w-full h-12 bg-[#0C2142] text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#BDBF32] hover:text-[#0C2142] transition-colors"
+            >
+              <span>Make that Move</span>
+              <span aria-hidden="true">→</span>
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }
