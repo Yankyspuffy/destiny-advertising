@@ -9,7 +9,7 @@ import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
 });
@@ -60,7 +60,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#F5F4EF] text-[#08111F] font-sans antialiased overflow-x-clip">
+      <body className="bg-[#0B1F3A] text-white font-sans antialiased overflow-x-clip">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

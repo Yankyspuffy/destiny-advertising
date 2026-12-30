@@ -4,13 +4,13 @@
 
 @layer base {
   html {
-    background-color: #F5F4EF;
-    color: #08111F;
+    background-color: #0B1F3A;
+    color: #FFFFFF;
   }
 
   ::selection {
-    background-color: #C99E38;
-    color: #08111F;
+    background-color: #F2B705;
+    color: #0B1F3A;
   }
 }
 

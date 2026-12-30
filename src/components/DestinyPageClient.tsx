@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { useInView } from 'framer-motion';
+import React, { useState } from 'react';
 import { StudioPreloader } from './StudioPreloader';
 import { Navbar } from './Navbar';
 import { EditorialHero } from './EditorialHero';
+import { ClientMarquee } from './ClientMarquee';
 import { CaseStudies } from './CaseStudies';
 import { ServicesSection } from './ServicesSection';
 import { ProcessSection } from './ProcessSection';
@@ -18,51 +18,40 @@ export function DestinyPageClient() {
   const [briefOpen, setBriefOpen] = useState(false);
   const [initialChannels, setInitialChannels] = useState<string[]>([]);
 
-  const darkZoneRef = useRef<HTMLDivElement>(null);
-  const isDarkCanvas = useInView(darkZoneRef, {
-    margin: '-25% 0px -25% 0px',
-  });
-
   const handleOpenBrief = (channels?: string[]) => {
     setInitialChannels(channels ?? []);
     setBriefOpen(true);
   };
 
   return (
-    <div
-      className={`min-h-screen transition-colors duration-700 ease-out ${
-        isDarkCanvas
-          ? 'bg-[#08111F] text-[#F5F4EF]'
-          : 'bg-[#F5F4EF] text-[#08111F]'
-      }`}
-    >
+    <div className="min-h-screen bg-[#0B1F3A] text-white">
       {/* 0.85s Once-Per-Session Architectural Shutter */}
       <StudioPreloader onComplete={() => setHeroReady(true)} />
 
-      {/* Tactile Paper Finish Overlay */}
+      {/* Tactile Grain Overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[60] opacity-[0.03] paper-grain"
+        className="pointer-events-none fixed inset-0 z-[60] opacity-[0.025] paper-grain"
       />
 
-      <Navbar isDark={isDarkCanvas} onOpenBrief={() => handleOpenBrief()} />
+      <Navbar onOpenBrief={() => handleOpenBrief()} />
 
       <main>
-        <EditorialHero
-          onOpenBrief={() => handleOpenBrief()}
-          ready={heroReady}
-        />
+        <EditorialHero onOpenBrief={handleOpenBrief} ready={heroReady} />
 
-        {/* Dark Cinema Canvas Zone: Selected Work + Capabilities */}
-        <div ref={darkZoneRef}>
+        {/* Smooth Dark-to-Dark Transition into Selected Work & Capabilities */}
+        <div className="bg-[#0B1F3A] text-[#F5F4EF]">
           <CaseStudies onOpenBrief={handleOpenBrief} />
           <ServicesSection onOpenBrief={handleOpenBrief} />
         </div>
 
-        {/* Returns smoothly to Warm Alabaster Canvas */}
-        <ProcessSection />
-        <CultureSection />
-        <InsightsSection onOpenBrief={handleOpenBrief} />
+        {/* Light Editorial Sections */}
+        <div className="bg-[#F5F4EF] text-[#08111F]">
+          <ClientMarquee />
+          <ProcessSection />
+          <CultureSection />
+          <InsightsSection onOpenBrief={handleOpenBrief} />
+        </div>
       </main>
 
       <Footer onOpenBrief={() => handleOpenBrief()} />
