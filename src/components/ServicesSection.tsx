@@ -74,37 +74,50 @@ export function ServicesSection({ onBriefChannel }: ServicesSectionProps) {
 
           {/* Right sticky detail panel */}
           <div className="lg:col-span-6 lg:sticky lg:top-28">
-            <div className="bg-[#F3F4F1] border border-[#0C2142]/10 p-8 md:p-12 min-h-[300px] flex flex-col justify-between">
+            <div className="bg-[#F3F4F1] border border-[#0C2142]/10 overflow-hidden flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeService.id}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.22, ease: EASE }}
+                  transition={{ duration: 0.24, ease: EASE }}
                   className="flex-1 flex flex-col justify-between"
                 >
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0C2142]/60">
-                      Service {activeService.number} / 06
-                    </p>
-                    <h3 className="mt-3 font-display text-3xl md:text-4xl font-bold tracking-[-0.03em] text-[#0C2142]">
-                      {activeService.title}
-                    </h3>
-                    <p className="mt-5 text-base md:text-[17px] leading-[1.7] text-[#0A0D12]/80">
-                      {activeService.description}
-                    </p>
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0C2142]/10 border-b border-[#0C2142]/10">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={activeService.imageUrl}
+                      alt={activeService.imageAlt}
+                      className={`w-full h-full object-cover ${
+                        activeService.cropRoundedEdges ? 'scale-[1.06]' : ''
+                      }`}
+                    />
                   </div>
 
-                  <div className="mt-10 pt-6 border-t border-[#0C2142]/12">
-                    <button
-                      type="button"
-                      onClick={() => onBriefChannel(activeService.channelName)}
-                      className="inline-flex items-center gap-2.5 bg-[#0C2142] text-white hover:bg-[#BDBF32] hover:text-[#0C2142] transition-colors px-6 h-12 text-sm font-semibold"
-                    >
-                      <span>Get in Touch About {activeService.title}</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
+                  <div className="p-8 md:p-10 flex-1 flex flex-col justify-between">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0C2142]/60">
+                        Service {activeService.number} / 06
+                      </p>
+                      <h3 className="mt-3 font-display text-3xl md:text-4xl font-bold tracking-[-0.03em] text-[#0C2142]">
+                        {activeService.title}
+                      </h3>
+                      <p className="mt-4 text-base md:text-[17px] leading-[1.7] text-[#0A0D12]/80">
+                        {activeService.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-8 pt-6 border-t border-[#0C2142]/12">
+                      <button
+                        type="button"
+                        onClick={() => onBriefChannel(activeService.channelName)}
+                        className="inline-flex items-center gap-2.5 bg-[#0C2142] text-white hover:bg-[#BDBF32] hover:text-[#0C2142] transition-colors px-6 h-12 text-sm font-semibold"
+                      >
+                        <span>Get in Touch About {activeService.title}</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
                   </div>
                 </motion.div>
               </AnimatePresence>

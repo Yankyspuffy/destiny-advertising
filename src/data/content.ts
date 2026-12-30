@@ -21,13 +21,10 @@ export interface CaseStudy {
   summary: string;
   channels: string[];
   region: string;
-  visualMode: 'photo' | 'poster';
   imageUrl: string;
   imageAlt: string;
-  posterBg?: string;
-  posterInk?: string;
-  posterTagline?: string;
-  posterSub?: string;
+  logoUrl?: string;
+  cropRoundedEdges?: boolean;
 }
 
 export interface PartnerLogo {
@@ -42,6 +39,9 @@ export interface ServicePillar {
   title: string;
   description: string;
   channelName: string;
+  imageUrl: string;
+  imageAlt: string;
+  cropRoundedEdges?: boolean;
 }
 
 export interface CompetencyGroup {
@@ -89,7 +89,7 @@ export const HERO_TRIPTYCH = [
     caption: 'Retail roadshow & Capwell Duka activation',
     imageUrl: '/work/capwell-duka.webp',
     imageAlt: 'Capwell Duka retail activation booth and branded yellow tuk-tuk in Kenya',
-    mode: 'photo' as const,
+    cropRoundedEdges: true,
   },
   {
     id: 'homes-expo',
@@ -97,16 +97,15 @@ export const HERO_TRIPTYCH = [
     caption: 'Outdoor banner & KICC exhibition branding',
     imageUrl: '/work/kenya-homes-expo.webp',
     imageAlt: 'Kenya Homes Expo banner and branded entrance at KICC Nairobi',
-    mode: 'photo' as const,
+    cropRoundedEdges: true,
   },
   {
-    id: 'sun-king',
-    client: 'Sun King',
-    caption: 'Solar energy product & rural awareness push',
-    imageUrl: '/work/sun-king.webp',
-    imageAlt: 'Sun King yellow solar home lighting unit and panel',
-    mode: 'poster' as const,
-    bg: '#FFCF00',
+    id: 'eabl',
+    client: 'EABL',
+    caption: 'National TV, radio & Tusker brand visibility',
+    imageUrl: '/work/eabl-tusker.webp',
+    imageAlt: 'Cold Tusker Lager bottles and poured glass at a bar in Rongai, Nairobi',
+    cropRoundedEdges: false,
   },
 ];
 
@@ -159,9 +158,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Capwell Industries tapped into our full-spectrum services—from strategic design and roadshows to in-store activations and market research—to help reposition their brand, elevate product visibility, and drive strong consumer recall in retail-heavy markets.',
     channels: ['Roadshows', 'TV Advertising', 'Radio Advertising', 'Media Strategy'],
     region: 'Retail-Heavy Markets, Kenya',
-    visualMode: 'photo',
     imageUrl: '/work/capwell-duka.webp',
     imageAlt: 'Capwell Duka exhibition booth with branded tuk-tuk and stacked product displays',
+    logoUrl: '/partners/capwell.webp',
+    cropRoundedEdges: true,
   },
   {
     id: 'kenya-homes-expo',
@@ -172,9 +172,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       "To boost attendance and brand engagement for Kenya's premier property showcase, we developed a multi-layered media strategy. This included billboards, on-ground activations, and media buying across digital and radio platforms.",
     channels: ['Billboards', 'Branding', 'TV Advertising', 'Media Buying'],
     region: 'Nairobi, Kenya',
-    visualMode: 'photo',
     imageUrl: '/work/kenya-homes-expo.webp',
     imageAlt: 'Kenya Homes Expo outdoor orange banner and branded entrance tent in Nairobi',
+    logoUrl: '/partners/homes-expo.webp',
+    cropRoundedEdges: true,
   },
   {
     id: 'sun-king',
@@ -185,13 +186,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       'We helped Sun King amplify their solar energy brand life through strategic outdoor placements and channel activations. The goal was to drive rural awareness and product recall by leveraging physical touchpoints, including roadshows and billboard campaigns.',
     channels: ['Energy', 'Branding', 'Design', 'Out of Home & On Ground'],
     region: 'Rural & Regional Markets, Kenya',
-    visualMode: 'poster',
     imageUrl: '/work/sun-king.webp',
-    imageAlt: 'Sun King yellow solar home lighting unit',
-    posterBg: '#FFCF00',
-    posterInk: '#0A0D12',
-    posterTagline: 'Outdoor Placements & Rural Roadshows',
-    posterSub: 'Solar Energy Brand Recall',
+    imageAlt: 'Sun King yellow solar home lighting unit and lamp',
+    logoUrl: '/partners/sun-king.webp',
   },
   {
     id: 'eabl',
@@ -202,13 +199,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       'We ran multiple campaigns, leveraging paid media investment and channels to drive national visibility for EABL. The focus was on cross-platform consistency, blending product messaging and creative to reach retail buyers and consumers.',
     channels: ['Radio Advertising', 'TV Advertising', 'Media Buying'],
     region: 'Nationwide, Kenya',
-    visualMode: 'poster',
-    imageUrl: '/work/eabl-brand.webp',
-    imageAlt: 'EABL official brand mark on deep crimson ground',
-    posterBg: '#9A2520',
-    posterInk: '#FFFFFF',
-    posterTagline: 'National TV, Radio & Paid Media',
-    posterSub: 'Cross-Platform Visibility',
+    imageUrl: '/work/eabl-tusker.webp',
+    imageAlt: 'Cold Tusker Lager bottles and poured glass at a bar in Rongai, Nairobi',
+    logoUrl: '/partners/eabl.webp',
   },
   {
     id: 'apollo-agriculture',
@@ -219,13 +212,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       'We supported Apollo Agriculture in reaching smallholder farmers through targeted radio campaigns. Our cross-channel media buying strategy ensured optimal airtime placement and maximum reach, helping to drive awareness and adoption of their agricultural solutions in key rural markets.',
     channels: ['Agriculture', 'Radio Advertising', 'Media Buying'],
     region: 'Key Rural Markets, Kenya',
-    visualMode: 'poster',
-    imageUrl: '/work/apollo-brand.webp',
-    imageAlt: 'Apollo Agriculture official brand logo',
-    posterBg: '#123120',
-    posterInk: '#FFFFFF',
-    posterTagline: 'Targeted Vernacular & Rural Radio Buying',
-    posterSub: 'Smallholder Farmer Reach',
+    imageUrl: '/work/apollo-farmers.webp',
+    imageAlt: 'Kenyan women smallholder farmers tending maize crops in a rural shamba',
+    logoUrl: '/partners/apollo.webp',
   },
   {
     id: 'basf',
@@ -236,13 +225,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       'We supported BASF in driving market education and brand awareness through media activation and digital visibility campaigns. This included media buying across multiple outlets and engagement through social media awareness, driving brand perception and engagement.',
     channels: ['TV Advertising', 'Media Buying', 'Digital Marketing', 'Awareness'],
     region: 'Kenya',
-    visualMode: 'poster',
-    imageUrl: '/work/basf-brand.webp',
-    imageAlt: 'BASF official brand logo',
-    posterBg: '#004A96',
-    posterInk: '#FFFFFF',
-    posterTagline: 'Market Education, TV & Digital Visibility',
-    posterSub: 'Multi-Outlet Media Activation',
+    imageUrl: '/work/basf-field.webp',
+    imageAlt: 'Kenyan farmer applying crop protection in a green maize field',
+    logoUrl: '/partners/basf.webp',
   },
 ];
 
@@ -306,6 +291,8 @@ export const SERVICES: ServicePillar[] = [
     description:
       'From media planning and buying to ROI analysis, we manage end-to-end TV campaigns. Our strength lies in strategic implementation, optimized placement, and delivering value through negotiation and measurement.',
     channelName: 'TV Advertising',
+    imageUrl: '/services/tv-broadcast.webp',
+    imageAlt: 'Nairobi skyline and KICC at sunset representing national broadcast reach',
   },
   {
     id: 'radio',
@@ -314,6 +301,9 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We plan and execute targeted radio campaigns across channels—backed by data, strong media relationships, and performance tracking. Expect smart strategy, efficient buying, and transparent billing.',
     channelName: 'Radio Advertising',
+    imageUrl: '/services/radio-studio.webp',
+    imageAlt: 'Radio presenter speaking into a studio microphone with headphones',
+    cropRoundedEdges: true,
   },
   {
     id: 'digital',
@@ -322,6 +312,8 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We blend social media, SEM, and display ads with creative content and analytics. From strategy to conversion, we drive results across the digital ecosystem—measuring everything that matters.',
     channelName: 'Digital Marketing',
+    imageUrl: '/services/digital-marketing.webp',
+    imageAlt: 'Digital strategist planning campaign performance at a laptop desk',
   },
   {
     id: 'ooh',
@@ -330,6 +322,8 @@ export const SERVICES: ServicePillar[] = [
     description:
       "Whether it's billboards, roadshows, or branded experiences, we bring outdoor campaigns to life. We combine creative execution with smart location strategy and post-campaign impact tracking.",
     channelName: 'Out of Home & On Ground',
+    imageUrl: '/services/ooh-nairobi.webp',
+    imageAlt: 'Wide view of Nairobi CBD skyline and highway corridors for outdoor visibility',
   },
   {
     id: 'branding',
@@ -338,6 +332,8 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We develop brands through compelling visuals, immersive events, and consistent touchpoints. From collateral design to on-ground experiences—we make your brand unforgettable.',
     channelName: 'Branding',
+    imageUrl: '/services/branding-studio.webp',
+    imageAlt: 'Graphic designer reviewing printed brand identity collateral in a design studio',
   },
   {
     id: 'consultancy',
@@ -346,6 +342,8 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We partner with brands to align goals with execution—from market entry strategies to capacity building and digital transformation. Our insights turn ambition into action.',
     channelName: 'Consultancy',
+    imageUrl: '/services/consultancy.webp',
+    imageAlt: 'Kenyan farmer inspecting maize crop illustrating grounded market insight',
   },
 ];
 

@@ -22,82 +22,22 @@ export function CaseStudyVisual({
   study: CaseStudy;
   interactive?: boolean;
 }) {
-  if (study.visualMode === 'photo') {
-    return (
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0C2142]/5">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={study.imageUrl}
-          alt={study.imageAlt}
-          className={`w-full h-full object-cover scale-[1.06] ${
-            interactive
-              ? 'group-hover:scale-[1.1] transition-transform duration-700 ease-out'
-              : ''
-          }`}
-        />
-      </div>
-    );
-  }
-
-  const isLightMarkCard =
-    study.id === 'apollo-agriculture' || study.id === 'basf';
-
   return (
-    <div
-      className="relative aspect-[4/3] w-full overflow-hidden flex flex-col justify-between p-6 md:p-8"
-      style={{
-        backgroundColor: study.posterBg ?? '#0C2142',
-        color: study.posterInk ?? '#FFFFFF',
-      }}
-    >
-      <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] opacity-75">
-        <span>{study.posterSub ?? 'Campaign'}</span>
-        <span>{study.region}</span>
-      </div>
-
-      <div className="flex-1 flex items-center justify-center py-4 min-h-0">
-        {isLightMarkCard ? (
-          <div
-            className={`bg-white px-7 py-5 shadow-sm max-w-[82%] max-h-full flex items-center justify-center ${
-              interactive
-                ? 'group-hover:scale-[1.04] transition-transform duration-500 ease-out'
-                : ''
-            }`}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={study.imageUrl}
-              alt={study.imageAlt}
-              className="max-h-28 md:max-h-36 w-auto object-contain"
-            />
-          </div>
-        ) : (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
-            src={study.imageUrl}
-            alt={study.imageAlt}
-            className={`max-h-[82%] max-w-[88%] object-contain ${
-              interactive
-                ? 'group-hover:scale-[1.04] transition-transform duration-500 ease-out'
-                : ''
-            }`}
-          />
-        )}
-      </div>
-
-      <div
-        className="pt-3.5 border-t flex items-baseline justify-between gap-4"
-        style={{
-          borderColor:
-            study.posterInk === '#0A0D12'
-              ? 'rgba(10,13,18,0.2)'
-              : 'rgba(255,255,255,0.22)',
-        }}
-      >
-        <p className="font-display font-bold text-base md:text-lg tracking-[-0.02em] leading-tight">
-          {study.posterTagline}
-        </p>
-      </div>
+    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0C2142]/5">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={study.imageUrl}
+        alt={study.imageAlt}
+        className={`w-full h-full object-cover ${
+          study.cropRoundedEdges ? 'scale-[1.06]' : ''
+        } ${
+          interactive
+            ? study.cropRoundedEdges
+              ? 'group-hover:scale-[1.1] transition-transform duration-700 ease-out'
+              : 'group-hover:scale-[1.05] transition-transform duration-700 ease-out'
+            : ''
+        }`}
+      />
     </div>
   );
 }

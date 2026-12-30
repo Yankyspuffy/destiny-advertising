@@ -76,9 +76,19 @@ export function CaseStudyModal({
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0C2142]/60">
                   {study.disciplines}
                 </p>
-                <h2 className="mt-2 font-display text-3xl md:text-5xl font-bold tracking-[-0.04em] text-[#0C2142]">
-                  {study.client}
-                </h2>
+                <div className="mt-2 flex items-center justify-between gap-4 flex-wrap">
+                  <h2 className="font-display text-3xl md:text-5xl font-bold tracking-[-0.04em] text-[#0C2142]">
+                    {study.client}
+                  </h2>
+                  {study.logoUrl && (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={study.logoUrl}
+                      alt={`${study.client} logo`}
+                      className="h-7 md:h-9 w-auto object-contain shrink-0"
+                    />
+                  )}
+                </div>
                 <p className="mt-5 text-base md:text-[17px] leading-[1.7] text-[#0A0D12]/80">
                   {study.summary}
                 </p>

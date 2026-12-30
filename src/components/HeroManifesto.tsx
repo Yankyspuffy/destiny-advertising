@@ -154,31 +154,17 @@ export function HeroManifesto({ onOpenBrief }: HeroManifestoProps) {
                   style={{ y: parallaxY }}
                   className="group"
                 >
-                  <div
-                    className="relative aspect-[4/3] w-full overflow-hidden border border-white/10"
-                    style={
-                      item.mode === 'poster'
-                        ? { backgroundColor: item.bg }
-                        : undefined
-                    }
-                  >
-                    {item.mode === 'photo' ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={item.imageUrl}
-                        alt={item.imageAlt}
-                        className="w-full h-full object-cover scale-[1.06] group-hover:scale-[1.1] transition-transform duration-700 ease-out"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center p-6">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={item.imageUrl}
-                          alt={item.imageAlt}
-                          className="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-700 ease-out"
-                        />
-                      </div>
-                    )}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden border border-white/10 bg-[#08162E]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.imageUrl}
+                      alt={item.imageAlt}
+                      className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+                        item.cropRoundedEdges
+                          ? 'scale-[1.06] group-hover:scale-[1.1]'
+                          : 'group-hover:scale-[1.05]'
+                      }`}
+                    />
                   </div>
                   <figcaption className="mt-3.5 flex items-baseline justify-between gap-4 border-t border-white/12 pt-3">
                     <span className="font-display font-semibold text-base text-white">

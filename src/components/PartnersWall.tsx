@@ -1,17 +1,55 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { CLIENT_LOGOS, MEDIA_PARTNER_LOGOS } from '@/data/content';
+import {
+  CLIENT_LOGOS,
+  MEDIA_PARTNER_LOGOS,
+  type PartnerLogo,
+} from '@/data/content';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+function MarqueeRow({
+  logos,
+  direction,
+}: {
+  logos: PartnerLogo[];
+  direction: 'left' | 'right';
+}) {
+  const doubled = [...logos, ...logos];
+  const trackClass =
+    direction === 'left' ? 'marquee-track-left' : 'marquee-track-right';
+
+  return (
+    <div className="marquee-group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
+      <div className={`flex w-max ${trackClass}`}>
+        {doubled.map((logo, idx) => (
+          <div
+            key={`${logo.id}-${idx}`}
+            title={logo.name}
+            aria-hidden={idx >= logos.length}
+            className="group w-44 md:w-52 h-24 shrink-0 mr-4 bg-white border border-[#0C2142]/12 flex items-center justify-center p-5 overflow-hidden"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={logo.src}
+              alt={idx < logos.length ? logo.name : ''}
+              className="max-h-11 md:max-h-12 max-w-[85%] w-auto object-contain opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function PartnersWall() {
   return (
     <section
       id="partners"
-      className="bg-[#F3F4F1] text-[#0A0D12] border-b border-[#0C2142]/10"
+      className="bg-[#F3F4F1] text-[#0A0D12] border-b border-[#0C2142]/10 overflow-hidden"
     >
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-20 md:py-28">
+      <div className="py-20 md:py-28">
         {/* Tier 1: Real Clients */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -19,7 +57,7 @@ export function PartnersWall() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: EASE }}
         >
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0C2142]/60">
                 Clients
@@ -30,26 +68,11 @@ export function PartnersWall() {
             </div>
             <p className="text-sm text-[#0A0D12]/65 max-w-sm">
               {CLIENT_LOGOS.length} brands across energy, agriculture, FMCG,
-              real estate, and education.
+              real estate, and education. Hover to pause.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 gap-px bg-[#0C2142]/10 border border-[#0C2142]/10">
-            {CLIENT_LOGOS.map((logo) => (
-              <div
-                key={logo.id}
-                title={logo.name}
-                className="group bg-white p-4 h-20 md:h-24 flex items-center justify-center overflow-hidden"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={logo.src}
-                  alt={logo.name}
-                  className="max-h-11 md:max-h-12 max-w-[85%] w-auto object-contain opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
-                />
-              </div>
-            ))}
-          </div>
+          <MarqueeRow logos={CLIENT_LOGOS} direction="left" />
         </motion.div>
 
         {/* Tier 2: Kenyan Media Buying Network */}
@@ -60,7 +83,7 @@ export function PartnersWall() {
           transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
           className="mt-16 md:mt-20"
         >
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0C2142]/60">
                 Media Relationships
@@ -76,22 +99,7 @@ export function PartnersWall() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-px bg-[#0C2142]/10 border border-[#0C2142]/10">
-            {MEDIA_PARTNER_LOGOS.map((logo) => (
-              <div
-                key={logo.id}
-                title={logo.name}
-                className="group bg-white p-4 h-20 flex items-center justify-center overflow-hidden"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={logo.src}
-                  alt={logo.name}
-                  className="max-h-10 md:max-h-11 max-w-[85%] w-auto object-contain opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
-                />
-              </div>
-            ))}
-          </div>
+          <MarqueeRow logos={MEDIA_PARTNER_LOGOS} direction="right" />
         </motion.div>
       </div>
     </section>
