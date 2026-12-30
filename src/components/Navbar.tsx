@@ -35,8 +35,8 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-40 h-20 bg-[#0B1F3A]/85 backdrop-blur-md border-b border-white/10 text-white">
-        <div className="mx-auto flex h-full max-w-[1380px] items-center justify-between px-6 md:px-12">
+      <header className="sticky top-0 z-40 h-20 bg-[#F4F1EA]/85 backdrop-blur-md border-b border-[#0E0E10]/10">
+        <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-5 md:px-10">
           <a
             href="#top"
             aria-label="Destiny Advertising Home"
@@ -46,7 +46,7 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
               scrollTo(0);
             }}
           >
-            <DestinyLogo />
+            <DestinyLogo variant="light" />
           </a>
 
           <nav
@@ -61,7 +61,7 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
                   e.preventDefault();
                   handleLinkClick(link.href);
                 }}
-                className="text-xs font-medium uppercase tracking-[0.12em] text-white/80 hover:text-[#F2B705] transition-colors"
+                className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#0E0E10]/70 hover:text-[#0E0E10] transition-colors"
               >
                 {link.label}
               </a>
@@ -69,13 +69,13 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Magnetic className="hidden sm:inline-block">
+            <Magnetic maxOffset={6} className="hidden sm:inline-block">
               <button
                 type="button"
                 onClick={onOpenBrief}
-                className="inline-flex items-center gap-1.5 bg-[#F2B705] text-[#0B1F3A] hover:bg-white font-semibold text-xs tracking-[0.08em] uppercase px-5 py-3 transition-colors"
+                className="inline-flex items-center gap-2 bg-[#0E0E10] text-[#F4F1EA] hover:bg-[#F2B705] hover:text-[#0E0E10] font-mono text-[11px] font-semibold uppercase tracking-[0.12em] px-5 py-3 transition-colors"
               >
-                <span>Get in Touch</span>
+                <span>Make that Move</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
             </Magnetic>
@@ -83,8 +83,8 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden inline-flex h-10 w-10 items-center justify-center border border-white/20 text-white hover:border-[#F2B705] hover:text-[#F2B705] transition-colors"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              className="md:hidden inline-flex h-10 w-10 items-center justify-center border border-[#0E0E10]/20 text-[#0E0E10] hover:bg-[#0E0E10] hover:text-[#F4F1EA] transition-colors"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -98,8 +98,8 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-30 flex flex-col justify-between bg-[#0B1F3A] text-white px-6 pt-28 pb-12 md:hidden"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-30 flex flex-col justify-between bg-[#0E0E10] text-[#F4F1EA] px-6 pt-28 pb-12 md:hidden"
           >
             <nav className="flex flex-col gap-6" aria-label="Mobile Navigation">
               {NAV_LINKS.map((link) => (
@@ -110,7 +110,7 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
                     e.preventDefault();
                     handleLinkClick(link.href);
                   }}
-                  className="text-2xl font-bold uppercase tracking-[0.06em] text-white hover:text-[#F2B705] transition-colors"
+                  className="font-display text-3xl font-bold tracking-[-0.03em] text-[#F4F1EA] hover:text-[#F2B705] transition-colors"
                 >
                   {link.label}
                 </a>
@@ -124,12 +124,12 @@ export function Navbar({ onOpenBrief }: NavbarProps) {
                   setMobileOpen(false);
                   onOpenBrief();
                 }}
-                className="inline-flex items-center justify-center gap-2 bg-[#F2B705] text-[#0B1F3A] hover:bg-white font-semibold text-xs tracking-[0.08em] uppercase px-5 py-3.5 transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-[#F2B705] text-[#0E0E10] font-mono text-xs font-semibold uppercase tracking-[0.14em] px-5 py-3.5"
               >
-                <span>Get in Touch</span>
+                <span>Make that Move</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
-              <p className="text-xs text-white/60">
+              <p className="font-mono text-[11px] text-white/60">
                 Zarafa Towers, 3rd Floor, Kilimani, Nairobi
               </p>
             </div>

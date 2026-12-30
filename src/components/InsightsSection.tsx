@@ -17,30 +17,43 @@ export function InsightsSection({ onOpenBrief }: InsightsSectionProps) {
   return (
     <section
       id="insights"
-      className="py-24 md:py-32"
+      className="bg-[#F4F1EA] text-[#0E0E10] py-20 md:py-28"
     >
-      <div className="mx-auto max-w-[1380px] px-6 md:px-12">
-        <h2 className="text-3xl md:text-5xl font-medium tracking-[-0.03em] text-[#08111F]">
-          Insights.
-        </h2>
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#0E0E10]/60">
+              04 / INSIGHTS DESK
+            </p>
+            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[0.98] text-[#0E0E10]">
+              Thinking from{' '}
+              <span className="font-serif italic font-normal">Nairobi</span>
+              <span className="text-[#F2B705]">.</span>
+            </h2>
+          </div>
 
-        <div className="border-t border-[#08111F]/12 mt-12">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0E0E10]/60">
+            EDITORIAL ARCHIVE
+          </span>
+        </div>
+
+        <div className="border-t border-[#0E0E10]/14 mt-10">
           {INSIGHTS.map((article) => (
             <button
               key={article.id}
               type="button"
               onClick={() => setSelectedArticle(article)}
-              className="group w-full border-b border-[#08111F]/12 py-7 md:py-9 text-left flex flex-col md:flex-row md:items-baseline justify-between gap-3 md:gap-8"
+              className="group w-full border-b border-[#0E0E10]/14 py-6 md:py-8 px-1 text-left flex flex-col md:flex-row md:items-baseline justify-between gap-3 md:gap-8 hover:bg-white/60 transition-colors"
             >
-              <span className="text-xl md:text-2xl font-normal tracking-[-0.02em] text-[#08111F] transition-transform duration-300 ease-out group-hover:translate-x-[6px]">
+              <span className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0E0E10] transition-transform duration-300 group-hover:translate-x-1.5">
                 {article.title}
               </span>
 
-              <div className="flex items-center justify-between md:justify-end gap-6 shrink-0">
-                <span className="text-xs md:text-sm text-[#5E6673]">
+              <div className="flex items-center justify-between md:justify-end gap-5 shrink-0">
+                <span className="font-mono text-xs text-[#0E0E10]/60">
                   {article.meta}
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-[#08111F]/50 group-hover:text-[#08111F] transition-colors" />
+                <ArrowUpRight className="h-4 w-4 text-[#0E0E10]/50 group-hover:text-[#F2B705] transition-colors" />
               </div>
             </button>
           ))}

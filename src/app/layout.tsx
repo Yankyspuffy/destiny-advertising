@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import {
+  Bricolage_Grotesque,
   Instrument_Serif,
   JetBrains_Mono,
   Plus_Jakarta_Sans,
@@ -7,10 +8,10 @@ import {
 import './globals.css';
 import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-sans',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-display',
   display: 'swap',
 });
 
@@ -22,9 +23,16 @@ const instrumentSerif = Instrument_Serif({
   display: 'swap',
 });
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['400', '500', '600'],
   variable: '--font-mono',
   display: 'swap',
 });
@@ -32,7 +40,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Destiny Advertising Limited — Nairobi, Kenya',
   description:
-    'We help businesses co-create memorable experiences that scale their solutions to a wider audience. Strategy, media buying, experiential activations, and brand craft in Nairobi.',
+    'Full-service advertising agency in Kilimani, Nairobi. We help businesses co-create memorable experiences across TV, Radio, Out of Home, Roadshows, Digital, Branding, and Strategy.',
   keywords: [
     'Destiny Advertising Limited',
     'Advertising Agency Nairobi',
@@ -40,11 +48,12 @@ export const metadata: Metadata = {
     'Out of Home Advertising Kenya',
     'Radio Advertising Nairobi',
     'TV Campaigns Kenya',
+    'Brand Activations East Africa',
   ],
   openGraph: {
     title: 'Destiny Advertising Limited — Make your advertising move.',
     description:
-      'Independent advertising, media buying, and brand strategy headquartered in Kilimani, Nairobi.',
+      'Independent strategy, broadcast media buying, outdoor campaigns, and experiential activations across Kenya.',
     type: 'website',
     locale: 'en_KE',
   },
@@ -58,9 +67,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolageGrotesque.variable} ${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#0B1F3A] text-white font-sans antialiased overflow-x-clip">
+      <body className="bg-[#F4F1EA] text-[#0E0E10] font-sans antialiased overflow-x-clip">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

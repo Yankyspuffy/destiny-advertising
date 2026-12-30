@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { DestinyLogo } from './DestinyLogo';
+import { Magnetic } from './Magnetic';
 
 interface FooterProps {
   onOpenBrief: () => void;
@@ -19,45 +21,56 @@ export function Footer({ onOpenBrief }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#08111F] text-[#F5F4EF] pt-24 pb-12">
-      <div className="mx-auto max-w-[1380px] px-6 md:px-12">
-        {/* Massive, Unhurried Closing CTA */}
-        <div className="max-w-4xl">
-          <h2 className="text-[clamp(2.5rem,5.5vw,4.75rem)] font-medium tracking-[-0.04em] leading-[1.0] text-[#F5F4EF]">
-            Ready to make your move?
-          </h2>
+    <footer className="bg-[#0E0E10] text-[#F4F1EA] pt-20 pb-12 border-t border-white/10">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-14 border-b border-white/12">
+          <div className="max-w-3xl">
+            <DestinyLogo variant="dark" />
+            <h2 className="mt-8 font-display text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98] text-[#F4F1EA]">
+              Ready to make your{' '}
+              <span className="font-serif italic font-normal text-[#F2B705]">
+                move
+              </span>
+              ?
+            </h2>
+          </div>
 
-          <button
-            type="button"
-            onClick={onOpenBrief}
-            className="mt-8 inline-flex items-center gap-2 text-base font-medium text-[#C99E38] border-b border-[#C99E38]/40 pb-1 hover:border-[#C99E38] transition-colors"
-          >
-            <span>Start a conversation</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </button>
+          <Magnetic maxOffset={6}>
+            <button
+              type="button"
+              onClick={onOpenBrief}
+              className="inline-flex shrink-0 items-center gap-2 bg-[#F2B705] text-[#0E0E10] hover:bg-white font-mono text-xs font-semibold uppercase tracking-[0.14em] px-7 py-4 transition-colors"
+            >
+              <span>Start a Conversation</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </Magnetic>
         </div>
 
-        {/* Clean 3-Column Bottom Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mt-20 pt-10 border-t border-white/10 text-sm text-[#94A0B2]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pt-12 pb-14 text-sm text-white/70">
           <div>
-            <p className="text-xs text-white/50 mb-3">Office</p>
-            <p className="text-[#F5F4EF]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2B705] mb-3">
+              Office
+            </p>
+            <p className="text-[#F4F1EA]">
               Zarafa Towers, 3rd Floor, Kilimani, Nairobi
             </p>
           </div>
 
           <div>
-            <p className="text-xs text-white/50 mb-3">Contact</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2B705] mb-3">
+              Contact
+            </p>
             <div className="flex flex-col gap-1.5">
               <a
                 href="tel:+254700029360"
-                className="text-[#F5F4EF] hover:text-[#C99E38] transition-colors"
+                className="text-[#F4F1EA] hover:text-[#F2B705] transition-colors"
               >
                 +254 700 029 360
               </a>
               <a
                 href="mailto:info@destinyadvertising.org"
-                className="text-[#F5F4EF] hover:text-[#C99E38] transition-colors"
+                className="text-[#F4F1EA] hover:text-[#F2B705] transition-colors"
               >
                 info@destinyadvertising.org
               </a>
@@ -65,7 +78,7 @@ export function Footer({ onOpenBrief }: FooterProps) {
                 href="https://x.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#94A0B2] hover:text-[#F5F4EF] transition-colors pt-1"
+                className="text-white/65 hover:text-[#F2B705] transition-colors pt-1"
               >
                 X (Twitter)
               </a>
@@ -73,42 +86,45 @@ export function Footer({ onOpenBrief }: FooterProps) {
           </div>
 
           <div>
-            <p className="text-xs text-white/50 mb-3">Newsletter</p>
-            <p className="mb-4 text-[#94A0B2]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2B705] mb-3">
+              Newsletter
+            </p>
+            <p className="mb-3 text-white/70">
               Be the first to know what we are cooking for you!
             </p>
 
             {subscribed ? (
-              <p className="text-sm text-[#C99E38]">
-                Thank you. You&apos;re on our list.
+              <p className="font-mono text-xs text-[#F2B705]">
+                Subscribed. Watch your inbox.
               </p>
             ) : (
               <form onSubmit={handleSubscribe} className="flex items-center gap-3">
-                <label htmlFor="newsletter-input" className="sr-only">
-                  Email address
+                <label htmlFor="newsletter-email" className="sr-only">
+                  Work email address
                 </label>
                 <input
-                  id="newsletter-input"
+                  id="newsletter-email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your email address"
-                  className="flex-1 border-b border-white/25 bg-transparent py-2 text-sm text-[#F5F4EF] placeholder:text-[#94A0B2]/60 focus:border-[#C99E38] focus:outline-none"
+                  className="flex-1 border-b border-white/25 bg-transparent py-2 text-sm text-[#F4F1EA] placeholder:text-white/40 focus:border-[#F2B705] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="text-xs font-medium text-[#F5F4EF] hover:text-[#C99E38] transition-colors shrink-0"
+                  className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B705] hover:text-white transition-colors shrink-0"
                 >
-                  Subscribe
+                  Join
                 </button>
               </form>
             )}
           </div>
         </div>
 
-        <div className="mt-16 text-xs text-white/40">
-          © 2026 Destiny Advertising Limited.
+        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
+          <p>© 2026 Destiny Advertising Limited.</p>
+          <p>Kilimani, Nairobi · Kenya</p>
         </div>
       </div>
     </footer>

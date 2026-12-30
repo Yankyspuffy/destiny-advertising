@@ -1,7 +1,35 @@
+export type WorkFilter =
+  | 'All'
+  | 'TV & Radio'
+  | 'Out of Home'
+  | 'Branding & Events'
+  | 'Digital & Strategy';
+
+export interface HeroAccordionPanel {
+  id: string;
+  index: string;
+  label: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  mediaType: 'video' | 'image';
+  mediaSrc: string;
+  mediaAlt?: string;
+  channels?: string[];
+}
+
+export interface PipelineStage {
+  number: string;
+  title: string;
+  subtitle: string;
+  detail: string;
+}
+
 export interface CaseStudy {
   id: string;
   client: string;
   disciplines: string;
+  filterTags: Exclude<WorkFilter, 'All'>[];
   summary: string;
   channels: string[];
   region: string;
@@ -15,12 +43,12 @@ export interface ServicePillar {
   title: string;
   description: string;
   channelName: string;
-  previewImage: string;
-  previewAlt: string;
 }
 
-export interface CapabilityColumn {
-  title: string;
+export interface CapabilityTab {
+  id: string;
+  label: string;
+  tagline: string;
   items: string[];
 }
 
@@ -38,16 +66,92 @@ export interface InsightArticle {
   paragraphs: string[];
 }
 
-export const HERO_CINEMA_IMAGE =
-  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85';
+export const WORK_FILTERS: WorkFilter[] = [
+  'All',
+  'TV & Radio',
+  'Out of Home',
+  'Branding & Events',
+  'Digital & Strategy',
+];
 
-export const PRESTIGE_CLIENTS = [
-  'EABL',
-  'BASF',
-  'Sun King',
-  'Capwell Industries',
-  'Apollo Agriculture',
-  'Kenya Homes Expo',
+export const HERO_ACCORDION_PANELS: HeroAccordionPanel[] = [
+  {
+    id: 'agency',
+    index: '01',
+    label: 'The Agency',
+    eyebrow: 'DESTINY ADVERTISING · NAIROBI',
+    title: 'Showreel 2026',
+    subtitle: 'Strategy, broadcast media, outdoor & activations across Kenya.',
+    mediaType: 'video',
+    mediaSrc: '/showreel.mp4',
+  },
+  {
+    id: 'sun-king',
+    index: '02',
+    label: 'Sun King',
+    eyebrow: 'ENERGY · OOH & ROADSHOWS',
+    title: 'Sun King',
+    subtitle: 'Rural solar awareness through outdoor placements & activations.',
+    mediaType: 'image',
+    mediaSrc: '/images/cases/sun-king.webp',
+    mediaAlt: 'Kenyan rural homestead with roof solar panel and yellow activation vehicle at golden hour',
+    channels: ['Out of Home & On Ground', 'Branding'],
+  },
+  {
+    id: 'eabl',
+    index: '03',
+    label: 'EABL',
+    eyebrow: 'TV · RADIO · ACTIVATIONS',
+    title: 'EABL',
+    subtitle: 'National live brand activations & cross-platform media buying.',
+    mediaType: 'image',
+    mediaSrc: '/images/cases/eabl.webp',
+    mediaAlt: 'Outdoor night concert and brand activation stage crowd in Nairobi',
+    channels: ['TV Advertising', 'Radio Advertising'],
+  },
+  {
+    id: 'kenya-homes-expo',
+    index: '04',
+    label: 'Kenya Homes Expo',
+    eyebrow: 'BILLBOARDS · EVENTS · TV',
+    title: 'Kenya Homes Expo',
+    subtitle: "Driving attendance for Kenya's premier property showcase.",
+    mediaType: 'image',
+    mediaSrc: '/images/cases/kenya-homes-expo.webp',
+    mediaAlt: 'Bustling real estate exhibition hall in Nairobi with architectural scale models',
+    channels: ['Out of Home & On Ground', 'TV Advertising', 'Branding'],
+  },
+];
+
+export const PIPELINE_STAGES: PipelineStage[] = [
+  {
+    number: '01',
+    title: 'Strategy',
+    subtitle: 'Briefs · Insights · Rationales',
+    detail:
+      'Synchronizing commercial goals, regional audience truth, and disciplined media architecture before a single shilling is committed.',
+  },
+  {
+    number: '02',
+    title: 'TV & Radio Broadcast',
+    subtitle: 'Planning · Buying · Negotiation',
+    detail:
+      'Data-backed national and vernacular airtime buying powered by strong Kenyan media house relationships and transparent billing.',
+  },
+  {
+    number: '03',
+    title: 'OOH & Roadshows',
+    subtitle: 'Billboards · Activations · Events',
+    detail:
+      'Strategic highway sightlines, branded market-day convoys, and tactile field activations engineered for unmistakable recall.',
+  },
+  {
+    number: '04',
+    title: 'Digital & ROI',
+    subtitle: 'SEM · Tracking · Measurement',
+    detail:
+      'Full-funnel social, search, display, live campaign monitoring, and verifiable post-campaign ROI reporting.',
+  },
 ];
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -55,73 +159,73 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'eabl',
     client: 'EABL',
     disciplines: 'Radio · TV · Media Buying',
+    filterTags: ['TV & Radio', 'Branding & Events'],
     summary:
       'We ran multiple campaigns, leveraging paid media investment and channels to drive national visibility for EABL. The focus was on cross-platform consistency, blending product messaging and creative to reach retail buyers and consumers.',
     channels: ['TV Advertising', 'Radio Advertising', 'Media Buying'],
     region: 'Nationwide, Kenya',
-    imageUrl:
-      'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'Moody hospitality and lifestyle interior lighting',
+    imageUrl: '/images/cases/eabl.webp',
+    imageAlt: 'High-energy outdoor music concert and festival brand activation in Nairobi at night',
   },
   {
     id: 'sun-king',
     client: 'Sun King',
     disciplines: 'Energy · Branding · Design',
+    filterTags: ['Out of Home', 'Branding & Events'],
     summary:
       'We helped Sun King amplify their solar energy brand life through strategic outdoor placements and channel activations. The goal was to drive rural awareness and product recall by leveraging physical touchpoints, including roadshows and billboard campaigns.',
     channels: ['Out of Home & On Ground', 'Branding'],
     region: 'Peri-Urban & Rural Corridors, Kenya',
-    imageUrl:
-      'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=85',
-    imageAlt: 'Architectural solar energy panels at golden hour',
-  },
-  {
-    id: 'basf',
-    client: 'BASF',
-    disciplines: 'TV · Media Buying · Digital',
-    summary:
-      'We supported BASF in driving market education and brand awareness through media activation and digital visibility campaigns. This included media buying across multiple outlets and engagement through social media awareness, driving brand perception and engagement.',
-    channels: ['TV Advertising', 'Digital Marketing', 'Media Buying'],
-    region: 'National & Digital, Kenya',
-    imageUrl:
-      'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'Precision scientific and agricultural research imagery',
+    imageUrl: '/images/cases/sun-king.webp',
+    imageAlt: 'Kenyan family outside homestead with rooftop solar panel and yellow activation truck at golden hour',
   },
   {
     id: 'apollo-agriculture',
     client: 'Apollo Agriculture',
     disciplines: 'Agriculture · Radio · Media Buying',
+    filterTags: ['TV & Radio', 'Digital & Strategy'],
     summary:
       'We supported Apollo Agriculture in reaching smallholder farmers through targeted radio campaigns. Our cross-channel media buying strategy ensured optimal airtime placement and maximum reach, helping to drive awareness and adoption of their agricultural solutions in key rural markets.',
     channels: ['Radio Advertising', 'Consultancy'],
     region: '40+ Agricultural Counties, Kenya',
-    imageUrl:
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85',
-    imageAlt: 'Sunlit agricultural fields across rural Kenya',
-  },
-  {
-    id: 'capwell-industries',
-    client: 'Capwell Industries',
-    disciplines: 'Roadshows · TV · Radio · Media Strategy',
-    summary:
-      'Capwell Industries tapped into our full-spectrum services—from strategic design and roadshows to in-store activations and market research—to help reposition their brand, elevate product visibility, and drive strong consumer recall in retail-heavy markets.',
-    channels: ['Out of Home & On Ground', 'TV Advertising', 'Radio Advertising'],
-    region: 'Retail-Heavy Urban & Regional Markets',
-    imageUrl:
-      'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'Golden grain harvest representing food manufacturing scale',
+    imageUrl: '/images/cases/apollo.webp',
+    imageAlt: 'Kenyan smallholder farmers conversing with a field agent beside farm inputs and radio in highland maize fields',
   },
   {
     id: 'kenya-homes-expo',
     client: 'Kenya Homes Expo',
     disciplines: 'Billboards · Branding · TV · Media Buying',
+    filterTags: ['Out of Home', 'Branding & Events', 'TV & Radio'],
     summary:
       "To boost attendance and brand engagement for Kenya's premier property showcase, we developed a multi-layered media strategy. This included billboards, on-ground activations, and media buying across digital and radio platforms.",
     channels: ['Out of Home & On Ground', 'Branding', 'TV Advertising'],
     region: 'Nairobi Metropolitan',
-    imageUrl:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'Contemporary architectural residence exterior',
+    imageUrl: '/images/cases/kenya-homes-expo.webp',
+    imageAlt: 'Bustling Nairobi property exhibition hall with attendees around architectural scale models',
+  },
+  {
+    id: 'basf',
+    client: 'BASF East Africa',
+    disciplines: 'TV · Media Buying · Digital',
+    filterTags: ['TV & Radio', 'Digital & Strategy'],
+    summary:
+      'We supported BASF in driving market education and brand awareness through media activation and digital visibility campaigns. This included media buying across multiple outlets and engagement through social media awareness, driving brand perception and engagement.',
+    channels: ['TV Advertising', 'Digital Marketing', 'Media Buying'],
+    region: 'National & Rural Kenya',
+    imageUrl: '/images/cases/basf.webp',
+    imageAlt: 'East African agronomist leading a crop science field demonstration with Kenyan smallholder farmers',
+  },
+  {
+    id: 'capwell-industries',
+    client: 'Capwell Industries',
+    disciplines: 'Roadshows · TV · Radio · Media Strategy',
+    filterTags: ['Out of Home', 'TV & Radio', 'Digital & Strategy'],
+    summary:
+      'Capwell Industries tapped into our full-spectrum services—from strategic design and roadshows to in-store activations and market research—to help reposition their brand, elevate product visibility, and drive strong consumer recall in retail-heavy markets.',
+    channels: ['Out of Home & On Ground', 'TV Advertising', 'Radio Advertising'],
+    region: 'Retail-Heavy Trading Centers, Kenya',
+    imageUrl: '/images/cases/capwell.webp',
+    imageAlt: 'Energetic outdoor retail brand roadshow truck surrounded by shoppers on market day in Kenya',
   },
 ];
 
@@ -133,9 +237,6 @@ export const SERVICES: ServicePillar[] = [
     description:
       'From media planning and buying to ROI analysis, we manage end-to-end TV campaigns. Our strength lies in strategic implementation, optimized placement, and delivering value through negotiation and measurement.',
     channelName: 'TV Advertising',
-    previewImage:
-      'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80',
-    previewAlt: 'Broadcast television production studio',
   },
   {
     id: 'radio',
@@ -144,9 +245,6 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We plan and execute targeted radio campaigns across channels—backed by data, strong media relationships, and performance tracking. Expect smart strategy, efficient buying, and transparent billing.',
     channelName: 'Radio Advertising',
-    previewImage:
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
-    previewAlt: 'Nationwide Kenyan radio audience reach',
   },
   {
     id: 'digital',
@@ -155,9 +253,6 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We blend social media, SEM, and display ads with creative content and analytics. From strategy to conversion, we drive results across the digital ecosystem—measuring everything that matters.',
     channelName: 'Digital Marketing',
-    previewImage:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    previewAlt: 'Digital campaign performance analytics',
   },
   {
     id: 'ooh',
@@ -166,9 +261,6 @@ export const SERVICES: ServicePillar[] = [
     description:
       "Whether it's billboards, roadshows, or branded experiences, we bring outdoor campaigns to life. We combine creative execution with smart location strategy and post-campaign impact tracking.",
     channelName: 'Out of Home & On Ground',
-    previewImage:
-      'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=80',
-    previewAlt: 'Illuminated metropolitan corridors and outdoor media',
   },
   {
     id: 'branding',
@@ -177,9 +269,6 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We develop brands through compelling visuals, immersive events, and consistent touchpoints. From collateral design to on-ground experiences—we make your brand unforgettable.',
     channelName: 'Branding',
-    previewImage:
-      'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=80',
-    previewAlt: 'Editorial brand identity and visual systems',
   },
   {
     id: 'consultancy',
@@ -188,15 +277,15 @@ export const SERVICES: ServicePillar[] = [
     description:
       'We partner with brands to align goals with execution—from market entry strategies to capacity building and digital transformation. Our insights turn ambition into action.',
     channelName: 'Consultancy',
-    previewImage:
-      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
-    previewAlt: 'Executive brand and market entry consultancy',
   },
 ];
 
-export const CAPABILITY_COLUMNS: CapabilityColumn[] = [
+export const CAPABILITY_TABS: CapabilityTab[] = [
   {
-    title: 'Experiential',
+    id: 'experiential',
+    label: 'Experiential',
+    tagline:
+      'Physical brand encounters engineered to command attention and spark real-world adoption.',
     items: [
       'Events Planning & Execution',
       'Roadshows',
@@ -206,7 +295,10 @@ export const CAPABILITY_COLUMNS: CapabilityColumn[] = [
     ],
   },
   {
-    title: 'Strategy',
+    id: 'strategy',
+    label: 'Strategy',
+    tagline:
+      'Commercial clarity turning brand objectives into disciplined media and launch roadmaps.',
     items: [
       'Media & Communication Strategy',
       'Briefs (analysis/synchronizing)',
@@ -216,7 +308,10 @@ export const CAPABILITY_COLUMNS: CapabilityColumn[] = [
     ],
   },
   {
-    title: 'Post Campaign Analysis',
+    id: 'post-campaign',
+    label: 'Post Campaign Analysis',
+    tagline:
+      'Verifiable accountability connecting media spend to real business outcomes.',
     items: [
       'Campaign measurement (ROI)',
       'Post Campaign Analytics',
@@ -224,15 +319,24 @@ export const CAPABILITY_COLUMNS: CapabilityColumn[] = [
     ],
   },
   {
-    title: 'Production',
+    id: 'production',
+    label: 'Production',
+    tagline:
+      'Broadcast-ready visual storytelling crafted for TV, digital feeds, and live events.',
     items: ['Photography & Videography', 'Livestreams'],
   },
   {
-    title: 'Design',
+    id: 'design',
+    label: 'Design',
+    tagline:
+      'Architectural visual craft across digital interfaces, previews, and physical touchpoints.',
     items: ['UI/UX', 'Mock-ups & Renders', 'Branding Collateral'],
   },
   {
-    title: 'Technology Support',
+    id: 'technology',
+    label: 'Technology Support',
+    tagline:
+      'Digital performance infrastructure built for discovery, tracking, and attribution.',
     items: ['SEM', 'SEO', 'Website Tracking'],
   },
 ];

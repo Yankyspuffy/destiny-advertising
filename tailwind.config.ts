@@ -9,16 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
         serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {
-        alabaster: '#F5F4EF',
-        navy: '#08111F',
-        gold: '#C99E38',
-        'muted-light': '#5E6673',
-        'muted-dark': '#94A0B2',
+        bone: '#F4F1EA',
+        obsidian: '#0E0E10',
+        ochre: '#F2B705',
       },
     },
   },

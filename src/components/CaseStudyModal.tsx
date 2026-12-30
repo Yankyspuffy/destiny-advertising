@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { CaseStudy } from '@/data/content';
 import { useSmoothScroll } from './SmoothScrollProvider';
 
@@ -46,24 +46,26 @@ export function CaseStudyModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#08111F]/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0E0E10]/75 backdrop-blur-sm"
           />
 
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 h-full w-full max-w-xl overflow-y-auto bg-[#F5F4EF] text-[#08111F] p-8 sm:p-12 shadow-2xl"
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 h-full w-full max-w-xl overflow-y-auto bg-[#F4F1EA] text-[#0E0E10] p-7 sm:p-11 shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 pb-8 border-b border-[#08111F]/10">
+            <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#0E0E10]/12">
               <div>
-                <p className="text-xs text-[#5E6673]">{study.region}</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0E0E10]/60">
+                  {study.region}
+                </p>
                 <h3
                   id="case-study-modal-title"
-                  className="mt-2 text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#08111F]"
+                  className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0E0E10]"
                 >
                   {study.client}
                 </h3>
@@ -73,13 +75,13 @@ export function CaseStudyModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study"
-                className="inline-flex h-10 w-10 items-center justify-center text-[#08111F]/70 hover:text-[#08111F] transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center border border-[#0E0E10]/20 text-[#0E0E10] hover:bg-[#0E0E10] hover:text-[#F4F1EA] transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-8 relative aspect-[16/10] w-full overflow-hidden bg-[#08111F]">
+            <div className="mt-7 relative aspect-[16/10] w-full overflow-hidden bg-[#0E0E10]">
               <Image
                 src={study.imageUrl}
                 alt={study.imageAlt}
@@ -89,31 +91,38 @@ export function CaseStudyModal({
               />
             </div>
 
-            <p className="mt-8 text-xs font-mono uppercase tracking-[0.12em] text-[#C99E38]">
+            <p className="mt-6 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B8860B]">
               {study.disciplines}
             </p>
 
-            <p className="mt-4 text-base sm:text-lg leading-[1.7] text-[#08111F]">
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#0E0E10]/85">
               {study.summary}
             </p>
 
-            <div className="mt-10 pt-8 border-t border-[#08111F]/10">
-              <p className="text-xs text-[#5E6673] mb-3">Channels deployed</p>
-              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[#08111F]">
-                {study.channels.map((channel) => (
-                  <span key={channel}>{channel}</span>
+            <div className="mt-8 pt-6 border-t border-[#0E0E10]/12">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-3">
+                Channels Deployed
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {study.channels.map((ch) => (
+                  <span
+                    key={ch}
+                    className="border border-[#0E0E10]/18 bg-white px-3 py-1.5 font-mono text-[11px] text-[#0E0E10]"
+                  >
+                    {ch}
+                  </span>
                 ))}
               </div>
             </div>
 
-            <div className="mt-12 pt-8 border-t border-[#08111F]/10">
+            <div className="mt-10 pt-6 border-t border-[#0E0E10]/12">
               <button
                 type="button"
                 onClick={() => onStartSimilar(study.channels)}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#08111F] border-b border-[#08111F]/35 pb-1 hover:border-[#08111F] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#0E0E10] text-[#F4F1EA] hover:bg-[#F2B705] hover:text-[#0E0E10] font-mono text-xs font-semibold uppercase tracking-[0.14em] px-6 py-4 transition-colors"
               >
                 <span>Start a similar brief</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-4 w-4" />
               </button>
             </div>
           </motion.div>

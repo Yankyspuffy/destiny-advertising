@@ -4,13 +4,13 @@
 
 @layer base {
   html {
-    background-color: #0B1F3A;
-    color: #FFFFFF;
+    background-color: #F4F1EA;
+    color: #0E0E10;
   }
 
   ::selection {
     background-color: #F2B705;
-    color: #0B1F3A;
+    color: #0E0E10;
   }
 }
 
@@ -23,50 +23,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 160, 178, 0.35);
+  background: rgba(14, 14, 16, 0.25);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C99E38;
+  background: #F2B705;
 }
 
 .paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 200px 200px;
-}
-
-@keyframes clientMarquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-client-marquee {
-  display: flex;
-  width: max-content;
-  animation: clientMarquee 40s linear infinite;
-}
-
-.animate-client-marquee:hover {
-  animation-play-state: paused;
-}
-
-.marquee-edge-mask {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 10%,
-    black 90%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 10%,
-    black 90%,
-    transparent
-  );
 }

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Check, X } from 'lucide-react';
+import { ArrowUpRight, Check, MessageCircle, X } from 'lucide-react';
 import { BRIEF_CHANNELS, TIMELINES } from '@/data/content';
 import { useSmoothScroll } from './SmoothScrollProvider';
 
@@ -66,7 +66,7 @@ export function CampaignBriefDrawer({
       `Organization: ${organization || 'N/A'}\n` +
       `Objective: ${objective || 'N/A'}\n` +
       `Channels: ${
-        selectedChannels.length > 0 ? selectedChannels.join(', ') : 'General'
+        selectedChannels.length > 0 ? selectedChannels.join(', ') : 'TBD'
       }\n` +
       `Timeline: ${timeline}\n` +
       `Name: ${name || 'Prospective Partner'}${contact ? ` (${contact})` : ''}`
@@ -85,56 +85,56 @@ export function CampaignBriefDrawer({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#08111F]/65 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0E0E10]/70 backdrop-blur-sm"
           />
 
           <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 h-full w-full max-w-lg overflow-y-auto bg-white text-[#08111F] p-8 sm:p-10 shadow-2xl"
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 h-full w-full max-w-lg overflow-y-auto bg-white text-[#0E0E10] p-7 sm:p-10 shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#08111F]/10">
+            <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#0E0E10]/12">
               <div>
-                <p className="text-xs text-[#C99E38] font-medium">
-                  Destiny Advertising · Nairobi
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#B8860B] font-semibold">
+                  CAMPAIGN BRIEF · NAIROBI
                 </p>
                 <h2
                   id="brief-drawer-title"
-                  className="mt-1.5 text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[#08111F]"
+                  className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0E0E10]"
                 >
-                  Start a conversation.
+                  Make that Move<span className="text-[#F2B705]">.</span>
                 </h2>
               </div>
 
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close campaign brief drawer"
-                className="inline-flex h-10 w-10 items-center justify-center text-[#08111F]/70 hover:text-[#08111F] transition-colors"
+                aria-label="Close brief drawer"
+                className="inline-flex h-10 w-10 items-center justify-center border border-[#0E0E10]/20 text-[#0E0E10] hover:bg-[#0E0E10] hover:text-white transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {submittedRef ? (
-              <div className="mt-10 space-y-6">
-                <p className="font-mono text-xs text-[#C99E38]">
-                  Reference {submittedRef}
+              <div className="mt-8 space-y-5">
+                <p className="font-mono text-xs font-semibold text-[#B8860B]">
+                  REFERENCE {submittedRef}
                 </p>
-                <h3 className="text-2xl font-medium tracking-[-0.02em] text-[#08111F]">
+                <h3 className="font-display text-2xl font-bold tracking-[-0.02em]">
                   Thank you, {name || 'Partner'}.
                 </h3>
-                <p className="text-[15px] leading-relaxed text-[#5E6673]">
-                  We have received your campaign brief for{' '}
-                  <span className="text-[#08111F] font-medium">
+                <p className="text-sm sm:text-base leading-relaxed text-[#0E0E10]/70">
+                  Your campaign brief for{' '}
+                  <strong className="text-[#0E0E10]">
                     {organization || 'your organization'}
-                  </span>
-                  . Our Kilimani strategy desk will reach out shortly, or you can
-                  continue directly via WhatsApp below.
+                  </strong>{' '}
+                  is logged with our Kilimani team. Forward it straight to
+                  WhatsApp below for immediate scheduling.
                 </p>
 
                 <div className="pt-4 flex flex-col gap-3">
@@ -142,27 +142,27 @@ export function CampaignBriefDrawer({
                     href={`https://wa.me/254700029360?text=${whatsappText}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 bg-[#08111F] text-[#F5F4EF] hover:bg-[#C99E38] hover:text-[#08111F] px-6 py-3.5 text-sm font-medium transition-colors"
+                    className="inline-flex items-center justify-center gap-2 bg-[#0E0E10] text-[#F4F1EA] hover:bg-[#F2B705] hover:text-[#0E0E10] font-mono text-xs font-semibold uppercase tracking-[0.12em] px-6 py-4 transition-colors"
                   >
-                    <span>Send via WhatsApp</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Send Brief via WhatsApp</span>
                   </a>
 
                   <button
                     type="button"
                     onClick={onClose}
-                    className="inline-flex items-center justify-center border border-[#08111F]/20 px-6 py-3 text-sm font-medium text-[#08111F] hover:border-[#08111F] transition-colors"
+                    className="inline-flex items-center justify-center border border-[#0E0E10]/20 px-6 py-3 font-mono text-xs uppercase tracking-[0.12em] text-[#0E0E10] hover:border-[#0E0E10]"
                   >
                     Return to site
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+              <form onSubmit={handleSubmit} className="mt-7 space-y-5">
                 <div>
                   <label
                     htmlFor="brief-org"
-                    className="block text-xs text-[#5E6673] mb-2"
+                    className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-1.5"
                   >
                     Brand / Organization *
                   </label>
@@ -172,15 +172,15 @@ export function CampaignBriefDrawer({
                     required
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
-                    placeholder="Your company or organization"
-                    className="w-full border border-[#08111F]/18 bg-[#F5F4EF]/40 px-4 py-3 text-sm text-[#08111F] placeholder:text-[#5E6673]/60 focus:border-[#08111F] focus:outline-none"
+                    placeholder="Your company or brand"
+                    className="w-full border border-[#0E0E10]/20 bg-[#F4F1EA]/40 px-3.5 py-2.5 text-sm text-[#0E0E10] focus:border-[#0E0E10] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="brief-objective"
-                    className="block text-xs text-[#5E6673] mb-2"
+                    className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-1.5"
                   >
                     Campaign Objective *
                   </label>
@@ -191,30 +191,32 @@ export function CampaignBriefDrawer({
                     value={objective}
                     onChange={(e) => setObjective(e.target.value)}
                     placeholder="Tell us what you want to accomplish"
-                    className="w-full border border-[#08111F]/18 bg-[#F5F4EF]/40 px-4 py-3 text-sm text-[#08111F] placeholder:text-[#5E6673]/60 focus:border-[#08111F] focus:outline-none"
+                    className="w-full border border-[#0E0E10]/20 bg-[#F4F1EA]/40 px-3.5 py-2.5 text-sm text-[#0E0E10] focus:border-[#0E0E10] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <span className="block text-xs text-[#5E6673] mb-2.5">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-2">
                     Channels
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {BRIEF_CHANNELS.map((channel) => {
-                      const active = selectedChannels.includes(channel);
+                    {BRIEF_CHANNELS.map((ch) => {
+                      const active = selectedChannels.includes(ch);
                       return (
                         <button
-                          key={channel}
+                          key={ch}
                           type="button"
-                          onClick={() => toggleChannel(channel)}
-                          className={`flex items-center justify-between gap-2 border px-3.5 py-2.5 text-left text-xs font-medium transition-colors ${
+                          onClick={() => toggleChannel(ch)}
+                          className={`flex items-center justify-between gap-2 border px-3 py-2.5 text-left text-xs font-medium transition-colors ${
                             active
-                              ? 'border-[#08111F] bg-[#08111F] text-[#F5F4EF]'
-                              : 'border-[#08111F]/15 bg-white text-[#08111F] hover:border-[#08111F]'
+                              ? 'border-[#0E0E10] bg-[#0E0E10] text-[#F4F1EA]'
+                              : 'border-[#0E0E10]/15 bg-white text-[#0E0E10] hover:border-[#0E0E10]'
                           }`}
                         >
-                          <span className="truncate">{channel}</span>
-                          {active && <Check className="h-3.5 w-3.5 shrink-0 text-[#C99E38]" />}
+                          <span className="truncate">{ch}</span>
+                          {active && (
+                            <Check className="h-3.5 w-3.5 shrink-0 text-[#F2B705]" />
+                          )}
                         </button>
                       );
                     })}
@@ -222,7 +224,7 @@ export function CampaignBriefDrawer({
                 </div>
 
                 <div>
-                  <span className="block text-xs text-[#5E6673] mb-2.5">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-2">
                     Target Timeline
                   </span>
                   <div className="grid grid-cols-3 gap-2">
@@ -233,10 +235,10 @@ export function CampaignBriefDrawer({
                           key={option}
                           type="button"
                           onClick={() => setTimeline(option)}
-                          className={`border px-2.5 py-2.5 text-center text-xs font-medium transition-colors ${
+                          className={`border px-2.5 py-2.5 text-center font-mono text-[10px] uppercase tracking-[0.06em] transition-colors ${
                             active
-                              ? 'border-[#08111F] bg-[#08111F] text-[#F5F4EF]'
-                              : 'border-[#08111F]/15 bg-white text-[#08111F] hover:border-[#08111F]'
+                              ? 'border-[#0E0E10] bg-[#0E0E10] text-[#F2B705]'
+                              : 'border-[#0E0E10]/15 bg-white text-[#0E0E10] hover:border-[#0E0E10]'
                           }`}
                         >
                           {option}
@@ -246,13 +248,13 @@ export function CampaignBriefDrawer({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label
                       htmlFor="brief-name"
-                      className="block text-xs text-[#5E6673] mb-2"
+                      className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-1.5"
                     >
-                      Name *
+                      Your Name *
                     </label>
                     <input
                       id="brief-name"
@@ -261,13 +263,13 @@ export function CampaignBriefDrawer({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full border border-[#08111F]/18 bg-[#F5F4EF]/40 px-4 py-3 text-sm text-[#08111F] placeholder:text-[#5E6673]/60 focus:border-[#08111F] focus:outline-none"
+                      className="w-full border border-[#0E0E10]/20 bg-[#F4F1EA]/40 px-3.5 py-2.5 text-sm text-[#0E0E10] focus:border-[#0E0E10] focus:outline-none"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="brief-contact"
-                      className="block text-xs text-[#5E6673] mb-2"
+                      className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#0E0E10]/60 mb-1.5"
                     >
                       Email / Phone *
                     </label>
@@ -277,28 +279,29 @@ export function CampaignBriefDrawer({
                       required
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
-                      placeholder="you@company.co.ke"
-                      className="w-full border border-[#08111F]/18 bg-[#F5F4EF]/40 px-4 py-3 text-sm text-[#08111F] placeholder:text-[#5E6673]/60 focus:border-[#08111F] focus:outline-none"
+                      placeholder="you@brand.co.ke"
+                      className="w-full border border-[#0E0E10]/20 bg-[#F4F1EA]/40 px-3.5 py-2.5 text-sm text-[#0E0E10] focus:border-[#0E0E10] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                <div className="pt-2 flex flex-col gap-3">
+                <div className="pt-2 flex flex-col gap-2.5">
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#08111F] text-[#F5F4EF] hover:bg-[#C99E38] hover:text-[#08111F] px-6 py-3.5 text-sm font-medium transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#0E0E10] text-[#F4F1EA] hover:bg-[#F2B705] hover:text-[#0E0E10] font-mono text-xs font-semibold uppercase tracking-[0.14em] px-6 py-4 transition-colors"
                   >
-                    <span>Submit brief</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <span>Submit Brief</span>
+                    <ArrowUpRight className="h-4 w-4" />
                   </button>
 
                   <a
                     href={`https://wa.me/254700029360?text=${whatsappText}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center border border-[#08111F]/18 px-6 py-3 text-xs font-medium text-[#08111F] hover:border-[#08111F] transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 border border-[#0E0E10]/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#0E0E10] hover:border-[#0E0E10] transition-colors"
                   >
-                    WhatsApp direct (+254 700 029 360)
+                    <MessageCircle className="h-4 w-4 text-emerald-600" />
+                    <span>WhatsApp Direct (+254 700 029 360)</span>
                   </a>
                 </div>
               </form>
